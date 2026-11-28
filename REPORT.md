@@ -64,6 +64,8 @@ The records that do not end in a plain pass line:
 
 No record holds a failed check. On 28 November 2026 the health route on the live link answered ok, with the store as Postgres and a model key present.
 
+The staff page with the clinic's real desk code was tried by the clinic owner on the live link on 28 November 2026: every device's tickets showed and a staff reply went through (the server log shows the ticket and message saves at the time).
+
 ## Requirement and feature map
 
 One row per requirement of the specification and per feature beyond it. R1 to R9 are the required items, B1 to B6 the optional ones, M the quality line for light and dark, and N/A a feature the specification does not ask for. "Pass" means a saved record from the live link proves it; "Yes" means the feature is in place without a live record of its own. The last column names the record in the table above.
@@ -141,7 +143,6 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 
 ## Not tested
 
-- The staff view of every device's tickets with the clinic's real desk code on today's store. The code is the clinic owner's.
 - Saving the clinic file for every device with the real desk code on the live link.
 - A real phone in the hand. The phone checks run in a desktop browser set to phone widths.
 - A native speaker's read of the Hindi and Telugu text.
