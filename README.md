@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.7.4, the version on the live link.
+This page describes version 1.7.5, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -12,7 +12,7 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
-| Versions | 1.7.4.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.7.5.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -107,6 +107,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 | N/A | The queue at a glance: open now, urgent, over 2 hours, answered, average wait, helpful or not | Yes |
 | N/A | Ready-made replies | Yes, four |
 | N/A | A private note on a ticket | Yes, kept in that browser only |
+| N/A | Who replied: an optional "Your name" on the staff page, shown as "by" and the name on each reply, found by search and in the CSV's "Replied by" column | Yes, for staff only; the patient sees "From the clinic team" |
 | N/A | Export CSV | Yes |
 | N/A | Urgent alerts: a sound, a count in the tab title and a browser notification | Yes, off until staff turn them on |
 | N/A | "To call back" and "Passed to the team" lists | Yes |
@@ -139,7 +140,7 @@ The acceptance criteria and the test behind each row are in [the epics](docs/epi
 ## Privacy
 
 - **What is kept.** Each question with its reply as a ticket, every message of the chat, and a name and phone number only if the patient chooses to leave them for a call back. The chat asks patients not to type medical records.
-- **Where.** On the clinic's server in Postgres, and a working copy in the patient's own browser. A private staff note stays in the staff member's browser and is never sent. The full table is in [the data model](docs/data-model.md#where-data-is-kept).
+- **Where.** On the clinic's server in Postgres, and a working copy in the patient's own browser. A private staff note stays in the staff member's browser and is never sent. A staff member's name, if they type one, stays in their browser and is kept on each reply they send for staff to read; the server removes it from every ticket it gives a patient's browser, so a patient never receives it. The full table is in [the data model](docs/data-model.md#where-data-is-kept).
 - **Who can read it.** A patient's tickets and chat can be read only from the browser that made them, which holds a private key the server stores only as a hash, or by staff who enter the clinic's desk code. A ticket number or a patient id alone opens nothing. Until the clinic sets a desk code, nobody can list every device's tickets.
 - **How long.** Tickets and messages are deleted from the server after 7 days. The clinic file saved by staff stays until staff change it or put the original back.
 - **What the model sees.** Only the answer the rules drafted and the clinic file, never the patient's message. The model key stays on the server.

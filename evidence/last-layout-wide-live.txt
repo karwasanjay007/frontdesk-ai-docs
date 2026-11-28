@@ -46,7 +46,7 @@ PASS 1280 dark Tab from the chat box reaches Send, not the panel | chat-send
 PASS 1280 dark Escape leaves the panel shown
 PASS 1280 dark Escape does not move focus out of the chat box | chat-input
 PASS 1280 dark no sideways scroll | 0
-PASS 1280 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1019.046875,"r":1143,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1280 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1019.0625,"r":1143,"t":14,"b":58,"w":123.9375,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
 PASS 1280 dark #staff-link-top is at least 44 px tall and wide | 124 x 44
 PASS 1280 dark #staff-link-top has the accessible name "Staff page" | staff-link-top,staff-link
 PASS 1280 dark #staff-link-top has the address and target of #staff-link
@@ -64,7 +64,7 @@ PASS 1440 dark Tab from the chat box reaches Send, not the panel | chat-send
 PASS 1440 dark Escape leaves the panel shown
 PASS 1440 dark Escape does not move focus out of the chat box | chat-input
 PASS 1440 dark no sideways scroll | 0
-PASS 1440 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1179.0625,"r":1303,"t":14,"b":58,"w":123.9375,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1440 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1179.046875,"r":1303,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
 PASS 1440 dark #staff-link-top is at least 44 px tall and wide | 124 x 44
 PASS 1440 dark #staff-link-top has the accessible name "Staff page" | staff-link-top,staff-link
 PASS 1440 dark #staff-link-top has the address and target of #staff-link
@@ -98,11 +98,5 @@ PASS 375 Escape still closes the drawer below 1024 px
 PASS 375 after three messages the chat box and Send are inside the viewport | replies 3
 PASS 375 no sideways scroll | 0
 PASS 375 no page error | 
-PASS resize at 800 the panel unpins: closed, the Clinic info button back, nothing dimmed
-PASS resize at 800 the chat box and Send are in view, no sideways scroll | 0
-PASS resize at 800 the drawer opens from the button
-PASS resize back at 1280 the panel pins again beside the chat (the drawer was left open)
-PASS resize back at 1280 a question is sent and answered | replies 2
-PASS resize narrowed once more the panel is closed and the chat is free
-PASS resize no page error | 
-ALL PASS (107 checks)
+FAIL the run broke: browserContext.newPage: Target crashed 
+1 FAILED

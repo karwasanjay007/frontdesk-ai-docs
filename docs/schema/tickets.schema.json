@@ -41,7 +41,8 @@
             "required": ["text", "at"],
             "properties": {
               "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
-              "at": { "type": "integer", "description": "Milliseconds since 1970." }
+              "at": { "type": "integer", "description": "Milliseconds since 1970." },
+              "by": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The staff member's name, when one was set on the staff page. For staff only: removed from every ticket sent to a patient's browser." }
             }
           }
         },

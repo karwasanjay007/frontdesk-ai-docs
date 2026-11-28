@@ -1,6 +1,6 @@
 # FrontDesk AI: the data model
 
-This page describes version 1.7.4, the version on the live link.
+This page describes version 1.7.5, the version on the live link.
 
 The server keeps the shared copy of everything that must reach more than one device: chat messages, tickets
 and the edited clinic file, in three Postgres tables on Neon. Each browser also keeps its own copy of its
@@ -21,6 +21,7 @@ tickets and of the clinic file, so a page draws at once and still works when the
 | The browser's private key | Browser: `localStorage` key `frontdesk.synckey`; the server stores only its SHA-256 hash, as `owner` | That browser only | Until the site's data is cleared |
 | The desk code as typed | Browser: `sessionStorage` key `frontdesk.deskcode`; the real code is the server's `FRONTDESK_DESK_CODE` | That tab only | Until the tab closes |
 | Private staff notes | Browser: `localStorage` key `frontdesk.notes`; never sent | That browser only | Until removed |
+| The staff member's name, as typed | Browser: `localStorage` key `frontdesk.staffname`; also kept as `by` on each staff reply in the ticket | The name field: that browser only. On a reply: staff only; the server removes it from every ticket sent to a patient's browser | The field: until it is emptied. On a reply: as long as the ticket |
 | Request counts | Server memory of one instance (or Redis when its variables are set) | Nobody | One minute |
 
 The browser keeps its own copy for three reasons: the chat shows a reply without waiting for the server, the
@@ -105,6 +106,7 @@ A reset deletes the row, and the shipped file is used again.
 | `frontdesk.alldevices` | localStorage | `sync.js` | The staff switch "Show tickets from all devices": `1` or `0` |
 | `frontdesk.notes` | localStorage | `staff/tools.js` | Private staff notes per ticket |
 | `frontdesk.alerts` | localStorage | `staff/tools.js` | Urgent alerts on: `1` |
+| `frontdesk.staffname` | localStorage | `staff/tools.js` | The name typed in "Your name (optional)", trimmed, at most 60 characters; removed when the field is emptied |
 | `frontdesk.deskcode` | sessionStorage | `sync.js` (read by `shared.js`) | The desk code, sent as the header `x-desk-code` |
 
 The search, filters and sort on the staff page are kept in memory only. There is no offline cache. The name
@@ -123,10 +125,13 @@ One ticket is made per question. Its fields and limits are in
 | `answer`, `refuse` | answered |
 
 A staff reply moves urgent and needs human to answered, and answered to closed. "Close ticket" sets closed.
+A staff reply holds its text, its time and, when the staff member typed a name, `by` with that name. `by` is
+for staff: the server removes it from every ticket it sends to a patient's browser.
 The staff page lists urgent first, then needs human, answered and closed, newest first within each.
 
 When a browser's copy and the server's copy of one ticket meet, they are merged: every staff reply of both is
-kept, the status further along wins, and a contact or feedback that either side has is kept. The patient, the
+kept, the status further along wins, and a contact or feedback that either side has is kept. A reply's name is
+kept when the other copy of the same reply has none. The patient, the
 question, the bot's reply, the time it was made and the owner never change once stored. A new ticket belongs
 to the key that sent it; staff cannot create tickets.
 

@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.4, the version on the live link.
+This page describes version 1.7.5, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -55,6 +55,9 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | sync-scale | A full store | ALL PASS, 9 checks |
 | sync-staff-real-store | A reply typed on another device reaches the patient's chat | 2 PASS lines and "ALL PASS", then the runner's exit line; no check count |
 | tickets-api | Who can read and change what on the ticket route | ALL PASS, 11 checks |
+| staff-name | The optional staff name: kept in the browser, "by" and the name in the thread, search, the CSV's "Replied by", never in the patient's chat | ALL PASS, 21 checks, 28 November 2026; no saved record |
+| tickets-staffname | The name kept for staff on the ticket route, removed from what a patient's browser gets, kept through a merge; run without a browser | ALL PASS, 8 checks |
+| engine-langs-fixes | The Telugu word for medicine and the word for "only" in the guard; a closed day in Hindi and Telugu; run without a browser | ALL PASS, 10 checks |
 
 The records that do not end in a plain pass line:
 
@@ -132,7 +135,8 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 
 ## Known limits
 
-- Staff share one desk code. There are no named staff accounts and no record of who replied.
+- Staff share one desk code. There are no named staff accounts: the name on a reply is what the staff member typed
+  on that browser, with no sign-in behind it.
 - Without the desk code the staff page shows only the tickets of the browser it is opened in.
 - The chat never confirms a slot. A booking is a ticket with the requested time, and the team confirms it.
 - Tickets and messages are deleted from the server after 7 days. "Clear all tickets" empties this browser's list only.
@@ -145,6 +149,8 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 
 - Saving the clinic file for every device with the real desk code on the live link.
 - A real phone in the hand. The phone checks run in a desktop browser set to phone widths.
-- A native speaker's read of the Hindi and Telugu text.
+- A native speaker's read of the Hindi and Telugu text. The text was checked by translating it back into English
+  and corrected, but no native speaker has read it yet.
+- The staff name between two devices through the real store: a reply named on one device, read on another.
 - Clinic files other than the two tried, and wordings beyond those in the tests.
 - There is no saved live record under their own names for the tests of the shared store in the browser, or the answers changed by the last five fixes. The engine and server tests run without a browser and have no live record.

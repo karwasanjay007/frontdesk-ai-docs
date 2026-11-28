@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.4, the version on the live link.
+This page describes version 1.7.5, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -17,20 +17,20 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | --- | --- | --- |
 | [E1 Patient chat](#e1-patient-chat) | 6 | 29 |
 | [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 23 |
-| [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 12 |
+| [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 14 |
 | [E4 Safety replies](#e4-safety-replies) | 4 | 16 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
-| [E6 Languages and voice](#e6-languages-and-voice) | 3 | 14 |
+| [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
 | [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 27 |
 | [E8 Tickets](#e8-tickets) | 5 | 20 |
-| [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 10 | 39 |
+| [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 43 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 26 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **68** | **305** |
+| **Total** | **69** | **319** |
 
-60 of the 305 criteria are checked by hand; the rest name the script that checks them.
+60 of the 319 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -194,6 +194,8 @@ As the clinic owner, I want the model's text checked so that a wrong price or na
 | AC-E3.F2.3 | A model reply adds a risky word the draft did not hold, such as "free", "discount", "%", "guarantee" or "refund" | It is checked | It is rejected | `tests/engine.cjs` |
 | AC-E3.F2.4 | A model reply drops a fact the answer held, such as the phone number | It is checked | It is rejected; the same text with the fact kept passes | `tests/review-answers.mjs` |
 | AC-E3.F2.5 | A model reply fails the guard on the server | The server answers | The text is not returned to the browser, which runs the same guard again on any text it does get | `tests/model-step.cjs` |
+| AC-E3.F2.6 | A Telugu answer that passes the guard | "నొప్పికి ఈ మందు వేసుకోండి." ("take this medicine") or "ఒక మాత్ర వేసుకోండి." ("take a tablet") is added to it | It is rejected | `tests/engine-langs-fixes.cjs` |
+| AC-E3.F2.7 | The Telugu answer to "ఆదివారం మీరు తెరిచి ఉంటారా?", which holds "మాత్రమే" ("only") | It is checked as the engine wrote it | It passes; "only" is not read as the word for a tablet | `tests/engine-langs-fixes.cjs` |
 
 ### E3.F3 Limits, timeouts and the run without the model
 
@@ -318,6 +320,8 @@ As a patient, I want to read and write in my own language.
 | AC-E6.F1.4 | A fresh browser on the chat page | The patient asks timings or prices in other words in Hindi, Roman-script Hindi or Telugu | The reply carries the figure from the clinic file, and no ticket waits for a person | `tests/wording.mjs` |
 | AC-E6.F1.5 | An emergency written in Hindi | It is sent | The reply is in Hindi with the emergency number first | `tests/bonus.mjs` |
 | AC-E6.F1.6 | A language was picked | The page is reloaded | The same language is still picked | checked by hand |
+| AC-E6.F1.7 | The clinic file gives Sunday as "Closed" | The patient asks whether the clinic is open on Sunday in Hindi or in Telugu | The reply says the clinic is closed (बंद, మూసి) and never that it is open; with the standard file the same question still reads as open | `tests/engine-langs-fixes.cjs` |
+| AC-E6.F1.8 | The clinic file gives Sunday as "Closed, emergency line open" | The patient asks in Hindi | The reply says the clinic is closed, with the rest of the line in brackets | `tests/engine-langs-fixes.cjs` |
 
 ### E6.F2 The microphone
 
@@ -557,7 +561,7 @@ As a clinic owner, I want the tickets as a file so that I can keep or count them
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E9.F9.1 | Tickets in the queue | Staff press "Export CSV" | A file named `tickets-` with today's date downloads, with one row per ticket under a header | `tests/tools2.mjs` |
-| AC-E9.F9.2 | The file is opened | The header is read | The columns are id, status, kind, created, question, bot reply, contact name, contact phone, requested time and staff replies | checked by hand |
+| AC-E9.F9.2 | The file is opened | The header is read | The columns are id, status, kind, created, question, bot reply, contact name, contact phone, requested time, staff replies and Replied by | checked by hand |
 | AC-E9.F9.3 | A ticket whose text starts with `=`, `+`, `-` or `@`, or holds quotes | It is exported | The cell is written as text, with a leading apostrophe, and the quotes are doubled | `tests/tools2.mjs` |
 
 ### E9.F10 Clear all with Undo
@@ -571,6 +575,23 @@ As front-desk staff, I want to empty the queue in one press and take it back so 
 | AC-E9.F10.3 | The tickets were cleared | Staff press "Undo" within 10 seconds | The tickets and the patient chat come back, and any ticket that arrived meanwhile is kept | `tests/staffclear.mjs` |
 | AC-E9.F10.4 | The queue is empty | Staff press "Clear all tickets" | The page says "There are no tickets to clear." | checked by hand |
 | AC-E9.F10.5 | Tickets are also kept on the clinic's server | Staff press "Clear all tickets" | Only this browser's list is emptied; the button sends nothing to the server, so the server's copies, private notes and the clinic file are untouched | checked by hand |
+
+### E9.F11 Your name on a reply
+
+As front-desk staff, I want my name on the replies I send so that the team can see who answered a patient, while the patient still hears from the clinic as a whole.
+
+| ID | Given | When | Then | Test |
+| --- | --- | --- | --- | --- |
+| AC-E9.F11.1 | The staff page | It opens | A field "Your name (optional)" with the example "e.g. SanjayKarwa" sits above the ticket queue, empty; no password is asked for and the name is not required | `tests/staff-name.mjs` |
+| AC-E9.F11.2 | The name field | Staff type a name | It is kept in this browser, trimmed, at most 60 characters, and is still there after a reload; emptying the field removes it | `tests/staff-name.mjs` |
+| AC-E9.F11.3 | A name is set | Staff send a reply | The reply is stored with that name, and the ticket's thread shows "by" and the name after the reply's time | `tests/staff-name.mjs` |
+| AC-E9.F11.4 | A ticket answered with a name | It is folded, or another ticket of the same patient is opened | The last reply of the folded ticket, and the other ticket's chat so far, show "by" and the name | `tests/staff-name.mjs` |
+| AC-E9.F11.5 | No name is set | Staff send a reply | The reply is sent and stored without a name, and no "by" shows | `tests/staff-name.mjs` |
+| AC-E9.F11.6 | A ticket answered with a name | Staff type the name in "Search tickets" | That ticket is found | `tests/staff-name.mjs` |
+| AC-E9.F11.7 | Replies with and without a name | Staff press "Export CSV" | The last column is "Replied by", with the name for a named reply and an empty cell for the rest | `tests/staff-name.mjs` |
+| AC-E9.F11.8 | A reply sent with a name | The patient's chat is read | The reply is headed "From the clinic team" and the name shows nowhere on the page | `tests/staff-name.mjs` |
+| AC-E9.F11.9 | A reply with a name is kept on the clinic's server | Staff with the desk code read the ticket, then the patient's own browser reads it | Staff get the name; the patient's browser gets the reply without the name anywhere in what it receives | `tests/tickets-staffname.cjs` |
+| AC-E9.F11.10 | A reply with a name is kept on the clinic's server | The patient's browser sends the ticket back without the name (for example with feedback), or staff send a name longer than 60 characters | The stored reply keeps its name, and a long name is cut to 60 characters | `tests/tickets-staffname.cjs` |
 
 ## E10 Clinic file editing
 

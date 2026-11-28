@@ -37,6 +37,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * at : number <<PK>>
     --
     * text : string
+      by : string, 60 at most <<NULL>>
   }
   entity "frontdesk.clinic" as kclinic <<key>> {
     * value : ClinicFile, JSON
@@ -88,6 +89,11 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * value : string, "1"
     --
     staff: urgent alerts on
+  }
+  entity "frontdesk.staffname" as kstaff <<key>> {
+    * value : string, 60 at most
+    --
+    staff: "Your name (optional)"
   }
 }
 
@@ -180,10 +186,14 @@ ticket |o..o{ knotes : "by ticket id"
 knotes -[hidden]down- kall
 klang -[hidden]down- kalerts
 ktheme -[hidden]down- kdesk
+' row 6: kstaff under kalerts
+kalerts -[hidden]down- kstaff
+kstaff ||..o{ sreply : "by = this name"
 
 ' the clinic file: three per row
 kall -[hidden]down- cf
 kdesk -[hidden]down- cf
+kstaff -[hidden]down- cf
 kclinic |o..|| cf : "a copy of the file\nor of an edit"
 cf ||--|| cclinic : "clinic"
 cf ||--|| chours : "hours"
@@ -208,7 +218,9 @@ note bottom of ticket
   status: urgent | needs human |
   answered | closed. remote marks, on a
   staff browser, a ticket from another
-  device.
+  device. A reply's by is for staff:
+  the server removes it from every
+  ticket a patient's browser gets.
 end note
 
 note bottom of kclinic

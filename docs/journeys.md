@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.7.4, the version on the live link.
+This page describes version 1.7.5, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -195,7 +195,8 @@ used. Across devices this needs the desk code on the staff page.
    key. It asks every ten seconds for ten minutes after the patient's last message, then once a minute up to
    half an hour.
 8. The server reads that patient's tickets.
-9. It returns the ticket with the staff reply.
+9. It returns the ticket with the staff reply. The name of the staff member who replied, if one was typed on
+   the staff page, is left out: it is for staff only.
 10. The chat merges it into the browser's own ticket and redraws.
 11. The patient sees the reply, headed "From the clinic team".
 12. The chat sends the staff reply to the server as a message, once.
@@ -209,6 +210,8 @@ the chat tab through the browser, and steps 12 and 13 still run.
 - Two tabs of one browser: ask "Do you do Invisalign?" in the chat, reply on the staff page, and the reply
   appears in the chat under "From the clinic team".
 - The ticket's badge on the staff page changes from "Needs human" to "Answered".
+- With a name typed in "Your name (optional)", the reply on the staff page shows "by" and the name; the chat
+  still shows only "From the clinic team".
 - With the desk code, a question asked on a phone can be answered from a computer and the reply appears on the
   phone within about ten seconds.
 

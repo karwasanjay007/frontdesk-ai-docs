@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.7.4, the version on the live link.
+This page describes version 1.7.5, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -67,7 +67,7 @@ reach OpenRouter.
 | `icon.svg`, `brand-mark.svg` | The page icon and the brand mark |
 | `staff/index.html` | The staff page |
 | `staff/staff.js` | The ticket queue, the reply box, "Clear all tickets" with Undo, the clinic JSON editor |
-| `staff/tools.js` | Search, filters, sort, figures, "Export CSV", ready-made replies, the private note, urgent alerts |
+| `staff/tools.js` | Search, filters, sort, figures, "Export CSV", ready-made replies, the private note, urgent alerts, the optional staff name on a reply |
 | `staff/form.js` | "Edit with a form", generated from the JSON box |
 | `staff/tools.css`, `staff/form.css` | Styles for the two staff add-ons |
 | `api/_store.js` | Not a route. Chooses the store, creates the tables, reads and writes tickets, messages and the clinic file, counts requests |

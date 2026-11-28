@@ -28,7 +28,7 @@ note left of Store : every staff reply is kept;\nthe status further along wins
 loop every 10 s while the chat is open
   Chat -> Tix : sync.js: GET /api/tickets\n?patient=<id> (with\nthis browser's key)
   Tix -> Store : read this patient's tickets
-  Tix --> Chat : the ticket with\nthe staff reply
+  Tix --> Chat : the ticket with\nthe staff reply\n(no staff name)
 end
 Chat -> Chat : sync.js merges it into\nthis browser's tickets;\nchat.js redraws
 Chat --> Patient : the reply, headed\n"From the clinic team"

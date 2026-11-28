@@ -6,27 +6,40 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.4.0 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.5.0 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.4.0 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.5.0 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; staff see every device's tickets with a desk code |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device with the desk code |
 | The chat's messages | In the browser only | Also kept on the server for 7 days, so staff see the whole chat in a ticket |
 | Asking for a person | The not-sure reply | Its own reply, ticket and quick reply |
 | Staff queue tools | A list in priority order | Search, filters, sort, figures, ready-made replies, private notes, CSV export, urgent alerts |
+| Who replied | Not recorded | An optional staff name on each reply, seen by staff only |
 | Editing the clinic file | A JSON box | A form as well, with the assistant's name and quick replies |
 | Tickets | No numbers | Ticket numbers, the chat thread, Helpful and Not helpful |
 | Phone chat | Controls round the message box | The quick replies as one row above a slim message box from the first visit, a "+" menu |
 | Desktop chat | A clinic information drawer | Clinic information pinned on the right, answers in a column |
 | The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit |
 | A doctor the clinic does not have | Could be answered with another doctor | Said so in English, Hindi and Telugu, with the clinic's own doctors |
+| Hindi and Telugu wording | As first written | Checked by translating back into English and corrected; a closed day reads as closed |
 | Mixed questions such as timings and prices | Not answered together | Both parts in one reply |
 
 The versions follow, newest first.
+
+## Version 1.7.5.0 (28 November 2026)
+
+- The staff page has an optional "Your name" field. Each reply sent with a name set records it; staff see "by" and
+  the name in the thread, can search for it, and the CSV export has a "Replied by" column. The patient still sees
+  "From the clinic team", and the name is never sent to a patient's browser.
+- The Hindi and Telugu replies were checked by translating them back into English, and 20 were corrected: the
+  medical reply names no medicine, the call back is "within 2 working hours", the emergency number comes with
+  "call", and the doctor lines no longer assume a gender.
+- The guard knows the Telugu word for medicine, and no longer reads the Telugu word for "only" as a tablet.
+- A day the clinic file marks closed reads as closed in Hindi and Telugu.
 
 ## Version 1.7.4.0 (28 November 2026)
 

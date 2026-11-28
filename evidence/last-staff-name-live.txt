@@ -1,0 +1,22 @@
+PASS the field "Your name (optional)" is on the staff page with a real label
+PASS the field sits above the ticket queue
+PASS empty by default, nothing stored
+PASS no password is asked for and the name is not required
+PASS the name is kept in this browser under frontdesk.staffname (trimmed)
+PASS the stored reply records by = Priya and the ticket is answered
+PASS the thread shows "by Priya" after the time | Team · just now · by PriyaYes, we offer Invisalign. We will call you.
+PASS the page says the reply was sent
+PASS the same patient's other ticket shows "by Priya" in its chat so far
+PASS a folded ticket shows its last reply with "by Priya"
+PASS searching for the name finds the ticket it answered
+PASS the name is still there after a reload
+PASS clearing the field removes frontdesk.staffname
+PASS with no name the reply is still sent and stored with no by
+PASS with no name the thread shows no "by" | Team · just nowParking is behind the clinic.
+PASS #staff-reply and #staff-send are still on each ticket, with data-status
+PASS the CSV header ends with "Replied by" and keeps its first columns
+PASS the CSV gives Priya for the named reply and an empty cell for the unnamed one
+PASS the patient sees the reply headed "From the clinic team" | From the clinic teamYes, we offer Invisalign. We will call you.
+PASS the patient's chat never shows the staff name
+PASS no page errors
+ALL PASS (21 checks)
