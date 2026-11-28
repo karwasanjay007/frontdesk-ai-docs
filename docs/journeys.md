@@ -54,7 +54,8 @@ hour.
 11. The page sends the draft, its facts, the language and the clinic file to `POST /api/chat`.
 12. The server asks the model at OpenRouter to reword the draft. The patient's own message is not sent.
 13. The model returns the reworded text.
-14. The server runs the guard: every number, name and fact must be in the draft or the file.
+14. The server runs the guard: every number, name and fact must be in the draft or the file. In Hindi or Telugu
+    every number must be in the draft itself, and the days named must be the draft's days.
 15. It returns the checked text.
 16. The browser runs the same guard again.
 17. The page makes one ticket for the question, with the status "Answered".
@@ -347,7 +348,8 @@ tools, then ask.
 7. If it has a key, it asks the model once and waits 8 seconds.
 8. A model error or a slow model comes back as 502 or 504.
 9. If the model does answer, the server's guard checks the text. It rejects a number or a name that is in
-   neither the draft nor the file, a promise the draft did not make, and a missing fact.
+   neither the draft nor the file, a promise the draft did not make, and a missing fact. In Hindi or Telugu it
+   also rejects a number that is not in the draft itself and a day the draft does not name, or one it leaves out.
 10. A rejected text comes back as 422 "failed the check".
 11. In every one of these cases the page makes the ticket with the draft as the reply.
 12. The ticket is saved in this browser. It goes to the server as in the first journey.

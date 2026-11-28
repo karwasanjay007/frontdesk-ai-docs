@@ -35,8 +35,9 @@ A body the platform has not parsed is read as a stream and refused with 400 past
 3. Makes one call to `https://openrouter.ai/api/v1/chat/completions` with the model in `OPENROUTER_MODEL`
    (default `deepseek/deepseek-v4.1-flash`), `temperature` 0, `max_tokens` 700 and reasoning off. The model is
    told to reword the draft in at most three sentences in the chosen language.
-4. Runs the guard (`FD.guard`) on the model's text against the draft and the clinic file. The browser runs the
-   same guard again on what it receives.
+4. Runs the guard (`FD.guard`) on the model's text against the draft and the clinic file. In Hindi or Telugu every
+   number must be in the draft itself and the days named must be the draft's days. The browser runs the same guard
+   again on what it receives.
 
 The whole request has 8 seconds on the server; the browser waits 9 seconds. The key is read from
 `OPENROUTER_API_KEY`, sent only to OpenRouter, and never returned.

@@ -17,7 +17,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | --- | --- | --- |
 | [E1 Patient chat](#e1-patient-chat) | 6 | 29 |
 | [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 23 |
-| [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 14 |
+| [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 17 |
 | [E4 Safety replies](#e4-safety-replies) | 4 | 16 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
@@ -28,7 +28,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 43 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 26 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **319** |
+| **Total** | **69** | **322** |
 
 60 of the 319 criteria are checked by hand; the rest name the script that checks them.
 
@@ -196,6 +196,9 @@ As the clinic owner, I want the model's text checked so that a wrong price or na
 | AC-E3.F2.5 | A model reply fails the guard on the server | The server answers | The text is not returned to the browser, which runs the same guard again on any text it does get | `tests/model-step.cjs` |
 | AC-E3.F2.6 | A Telugu answer that passes the guard | "నొప్పికి ఈ మందు వేసుకోండి." ("take this medicine") or "ఒక మాత్ర వేసుకోండి." ("take a tablet") is added to it | It is rejected | `tests/engine-langs-fixes.cjs` |
 | AC-E3.F2.7 | The Telugu answer to "ఆదివారం మీరు తెరిచి ఉంటారా?", which holds "మాత్రమే" ("only") | It is checked as the engine wrote it | It passes; "only" is not read as the word for a tablet | `tests/engine-langs-fixes.cjs` |
+| AC-E3.F2.8 | A model reply in Hindi or Telugu holds a number that is in the clinic file but not in the draft, such as another service's price or another day's time | It is checked | It is rejected; a true rewording of the same draft passes | `tests/guard-langs.cjs` |
+| AC-E3.F2.9 | A model reply in Hindi or Telugu names a day the draft does not name, or leaves out a day the draft names | It is checked | It is rejected; an English reply is held instead to every fact of the draft, word for word | `tests/guard-langs.cjs` |
+| AC-E3.F2.10 | Twenty Hindi and Telugu answers are sent to the live model step | The model words them | Every reply the server returns also passes the guard in the browser | `tests/guard-langs-live.cjs` |
 
 ### E3.F3 Limits, timeouts and the run without the model
 

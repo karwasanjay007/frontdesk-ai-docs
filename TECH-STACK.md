@@ -58,7 +58,8 @@ nothing to run.
   count requests per caller per minute. The two voice routes have no such count; see
   [known limits](REPORT.md#known-limits).
 - **The model's text.** It is shown only after the guard passes it, on the server and again in the browser:
-  no number, name or promise that is not in the draft or the clinic file.
+  no number, name or promise that is not in the draft or the clinic file. A reply in Hindi or Telugu holds only the
+  draft's own numbers and names the same days as the draft.
 - **Dependencies.** One package on the server. None in the pages.
 
 What the product keeps about a patient, and for how long, is in [the README](README.md#privacy).

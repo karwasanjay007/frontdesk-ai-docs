@@ -1,0 +1,22 @@
+PASS hi 200 What time do you open on Saturday? -> शनिवार को हमारा क्लिनिक 9:00 am to 8:00 pm तक खुला रहता है।
+PASS hi 200 How much is a root canal? -> रूट कैनाल उपचार की कीमत Rs 6,500 to Rs 9,000 है। आमतौर पर दो विज़िट लगती हैं।
+PASS hi 200 Which doctor sees children? -> 14 साल से कम उम्र के बच्चों के लिए Dr. Sneha Rao, जो Paediatric dentist हैं, सिर्फ़ शनिवार को उपलब्ध हैं। साथ में एक माता-पिता का होना ज़रूर
+PASS hi 200 Do you take Niva Bupa insurance? -> जी हाँ, हम Star Health और Niva Bupa के साथ cashless हैं।
+PASS hi 200 What time do you open on Saturday? -> शनिवार को हम 9:00 am to 8:00 pm तक खुले रहते हैं।
+PASS hi 200 How much is teeth whitening? -> टीथ व्हाइटनिंग की कीमत Rs 8,000 है और इसमें 60 मिनट लगते हैं।
+PASS hi 200 Which days is Dr. Sneha Rao available? -> Dr. Sneha Rao (Paediatric dentist, children under 14) सिर्फ़ शनिवार को मरीज़ों के लिए उपलब्ध हैं।
+PASS hi 200 What are your timings? -> हमारा समय सोमवार से शनिवार 9:00 am to 8:00 pm और रविवार 10:00 am to 2:00 pm, सिर्फ़ इमरजेंसी है। लंच ब्रेक 1:30 pm to 2:30 pm रहता है, front
+PASS hi 200 Where are you? -> हमारा पता Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034 है, जो Green Leaf Cafe के सामने और फार्मेसी के ऊपर है।
+PASS hi 200 Are you open on Sunday? -> रविवार को हम सिर्फ़ इमरजेंसी के लिए 10:00 am to 2:00 pm खुले रहते हैं।
+PASS te 200 What time do you open on Saturday? -> శనివారం రోజు మేము 9:00 am to 8:00 pm తెరిచి ఉంటాము.
+PASS te 200 How much is a root canal? -> రూట్ కెనాల్ చికిత్స ధర Rs 6,500 to Rs 9,000. సాధారణంగా రెండు సందర్శనలు అవసరం అవుతాయి.
+PASS te 200 Which doctor sees children? -> పిల్లలను Dr. Sneha Rao (పిల్లల దంతవైద్యురాలు, 14 సంవత్సరాల లోపు పిల్లలు) శనివారం మాత్రమే చూస్తారు. తల్లిదండ్రులలో ఒకరు తప్పనిసరిగా హాజరు కావ
+PASS te 200 Do you take Niva Bupa insurance? -> అవును, Star Health మరియు Niva Bupa తో మా దగ్గర cashless సౌకర్యం ఉంది.
+PASS te 200 What time do you open on Saturday? -> శనివారం రోజు మేము 9:00 am to 8:00 pm తెరిచి ఉంటాము. మీకు ఏ సమయం అనుకూలమో చెప్పండి.
+PASS te 200 How much is teeth whitening? -> టీత్ వైటెనింగ్ ధర Rs 8,000, మరియు ఇది 60 నిమిషాలు పడుతుంది.
+PASS te 200 Which days is Dr. Sneha Rao available? -> Dr. Sneha Rao (పిల్లల దంతవైద్యురాలు, 14 సంవత్సరాల లోపు పిల్లలు) శనివారం మాత్రమే రోగులను చూస్తారు.
+PASS te 200 What are your timings? -> మా సమయాలు: సోమవారం నుండి శనివారం 9:00 am to 8:00 pm; ఆదివారం 10:00 am to 2:00 pm, అత్యవసరాలు మాత్రమే. లంచ్ విరామం 1:30 pm to 2:30 pm, front 
+PASS te 200 Where are you? -> మా చిరునామా: Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034. ఇది Green Leaf Cafe ఎదురుగా, ఫార్మసీ పైన ఉంది.
+PASS te 200 Are you open on Sunday? -> ఆదివారం మేము 10:00 am to 2:00 pm, అత్యవసరాలు మాత్రమే తెరిచి ఉంటాము.
+worded by the model and passing this guard: 20 of 20; sent back to the clinic-file answer: 0; returned by the server but refused here: 0
+ALL PASS (20 answers)

@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.5.0 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.5.1 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.5.0 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.5.1 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; staff see every device's tickets with a desk code |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device with the desk code |
@@ -23,12 +23,19 @@ What today's version has that the first release did not:
 | Tickets | No numbers | Ticket numbers, the chat thread, Helpful and Not helpful |
 | Phone chat | Controls round the message box | The quick replies as one row above a slim message box from the first visit, a "+" menu |
 | Desktop chat | A clinic information drawer | Clinic information pinned on the right, answers in a column |
-| The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit |
+| The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit; a Hindi or Telugu reply holds only the draft's numbers and days |
 | A doctor the clinic does not have | Could be answered with another doctor | Said so in English, Hindi and Telugu, with the clinic's own doctors |
 | Hindi and Telugu wording | As first written | Checked by translating back into English and corrected; a closed day reads as closed |
 | Mixed questions such as timings and prices | Not answered together | Both parts in one reply |
 
 The versions follow, newest first.
+
+## Version 1.7.5.1 (28 November 2026)
+
+- A reply the model words in Hindi or Telugu may hold only the numbers of the clinic's own answer: a price or a time
+  from another line of the clinic file, such as another service or another day, is refused. It must also name the
+  same days as that answer. A refused reply is replaced by the clinic file's answer, as before. English replies are
+  checked as they were.
 
 ## Version 1.7.5.0 (28 November 2026)
 
