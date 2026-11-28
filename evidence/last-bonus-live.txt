@@ -10,7 +10,7 @@ PASS optional 5 quick-reply button asks and gets an answer
 PASS optional 5 at least five quick-reply buttons
 PASS optional 4 staff saved an edited clinic file
 PASS optional 6 timing follows the edit: We're open on Saturday from 9:00 am to 6:30 pm.
-PASS optional 6 price follows the edit: Root canal treatment is Rs 7,000 to Rs 9,500, and it usually takes two visits.
+PASS optional 6 price follows the edit: Root canal treatment costs Rs 7,000 to Rs 9,500 and usually takes two visits.
 PASS optional 4 reset brings the original file back
 PASS no page errors 
 ALL PASS (15 checks)

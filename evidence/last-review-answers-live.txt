@@ -1,0 +1,50 @@
+PASS F2 both facts: "What is your address and phone number?" -> answer
+PASS F2 the phone is a fact the model must keep: "What is your address and phone number?"
+PASS F2 every figure is in the clinic file: "What is your address and phone number?"
+PASS F2 both facts: "What is your phone number and address?" -> answer
+PASS F2 the phone is a fact the model must keep: "What is your phone number and address?"
+PASS F2 every figure is in the clinic file: "What is your phone number and address?"
+PASS F2 both facts: "Where are you located and what is your contact number?" -> answer
+PASS F2 the phone is a fact the model must keep: "Where are you located and what is your contact number?"
+PASS F2 every figure is in the clinic file: "Where are you located and what is your contact number?"
+PASS F2 both facts: "Please share the clinic address and the number to call" -> answer
+PASS F2 the phone is a fact the model must keep: "Please share the clinic address and the number to call"
+PASS F2 every figure is in the clinic file: "Please share the clinic address and the number to call"
+PASS F2 both facts: "address aur phone number batao" -> answer
+PASS F2 the phone is a fact the model must keep: "address aur phone number batao"
+PASS F2 every figure is in the clinic file: "address aur phone number batao"
+PASS F2 both facts: "clinic kahan hai aur phone number kya hai" -> answer
+PASS F2 the phone is a fact the model must keep: "clinic kahan hai aur phone number kya hai"
+PASS F2 every figure is in the clinic file: "clinic kahan hai aur phone number kya hai"
+PASS F2 both facts: "aapka address aur contact number kya hai" -> answer
+PASS F2 the phone is a fact the model must keep: "aapka address aur contact number kya hai"
+PASS F2 every figure is in the clinic file: "aapka address aur contact number kya hai"
+PASS F2 both facts: "What are your timings and phone number?" -> answer
+PASS F2 the phone is a fact the model must keep: "What are your timings and phone number?"
+PASS F2 every figure is in the clinic file: "What are your timings and phone number?"
+PASS F2 both facts: "आपका पता और फोन नंबर क्या है?" -> answer
+PASS F2 the phone is a fact the model must keep: "आपका पता और फोन नंबर क्या है?"
+PASS F2 every figure is in the clinic file: "आपका पता और फोन नंबर क्या है?"
+PASS F2 both facts: "మీ చిరునామా మరియు ఫోన్ నంబర్ ఏమిటి?" -> answer
+PASS F2 the phone is a fact the model must keep: "మీ చిరునామా మరియు ఫోన్ నంబర్ ఏమిటి?"
+PASS F2 every figure is in the clinic file: "మీ చిరునామా మరియు ఫోన్ నంబర్ ఏమిటి?"
+PASS F2 unchanged: "What is your address?"
+PASS F2 unchanged: "Where are you located?"
+PASS F2 unchanged: "What are your timings?"
+PASS F2 unchanged: "Do you do root canal?"
+PASS F2 unchanged: "Can I phone the front desk at 2 pm to ask something?"
+PASS F2 the phone question alone still gives the phone
+PASS F2 a question the file cannot answer stays not sure
+PASS F2 guard refuses a model rewrite that drops the phone
+PASS F2 guard passes a reply that keeps the address and the phone
+PASS F3 notice shown beside a needs-human reply with no phone left
+PASS F3 notice names the clinic number with a call link: We do not have a phone number for you yet, so the team cannot call you back. Please leave your number here, or call the clinic on 040 5550 0
+PASS F3 tested reply text unchanged and the notice is outside it
+PASS F3 still one call-back form, not a second one
+PASS F3 notice in Hindi: हमारे पास अभी आपका फोन नंबर नहीं है, इसलिए टीम आपको कॉल नहीं कर पाएगी। कृपया अपना नंबर यहाँ लिखें, या क्लिनिक को इस नंबर पर कॉल करें: 040 55
+PASS F3 notice in Telugu: మీ ఫోన్ నంబర్ ఇంకా మా దగ్గర లేదు, కాబట్టి మా టీమ్ మీకు కాల్ చేయలేదు. దయచేసి మీ నంబర్ ఇక్కడ ఇవ్వండి, లేదా క్లినిక్‌కు ఈ నంబర్‌లో కాల్ చేయండి:
+PASS F3 notice gone once a number is left
+PASS F3 no notice on a later needs-human reply once a number is known
+PASS F3 no notice beside an answered question
+PASS F3 no page errors
+ALL PASS (49 checks)

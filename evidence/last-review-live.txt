@@ -5,21 +5,21 @@ PASS F4 the line about the desk code is shown
 PASS F5 375 light en: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
 PASS F5 375 light hi: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
 PASS F5 375 light te: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
-PASS F5 1024 light en: the fine print is whole | text 523/523 line 672/672 font 12.48
-PASS F5 1024 light hi: the fine print is whole | text 523/523 line 672/672 font 12.48
-PASS F5 1024 light te: the fine print is whole | text 523/523 line 672/672 font 12.48
-PASS F5 1280 light en: the fine print is whole | text 611/611 line 760/760 font 12.48
-PASS F5 1280 light hi: the fine print is whole | text 611/611 line 760/760 font 12.48
-PASS F5 1280 light te: the fine print is whole | text 611/611 line 760/760 font 12.48
+PASS F5 1024 light en: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 light hi: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 light te: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1280 light en: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 light hi: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 light te: the fine print is whole | text 0/0 line 760/760 font 12.48
 PASS F5 375 dark en: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
 PASS F5 375 dark hi: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
 PASS F5 375 dark te: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
-PASS F5 1024 dark en: the fine print is whole | text 523/523 line 672/672 font 12.48
-PASS F5 1024 dark hi: the fine print is whole | text 523/523 line 672/672 font 12.48
-PASS F5 1024 dark te: the fine print is whole | text 523/523 line 672/672 font 12.48
-PASS F5 1280 dark en: the fine print is whole | text 611/611 line 760/760 font 12.48
-PASS F5 1280 dark hi: the fine print is whole | text 611/611 line 760/760 font 12.48
-PASS F5 1280 dark te: the fine print is whole | text 611/611 line 760/760 font 12.48
+PASS F5 1024 dark en: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 dark hi: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 dark te: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1280 dark en: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 dark hi: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 dark te: the fine print is whole | text 0/0 line 760/760 font 12.48
 PASS F6 en: the old lines are gone from the chat page
 PASS F6 en: the staff link says who it is for | (for clinic staff)
 PASS F6 en: once sent, the fine print says what is kept on the clinic's server and for how long | Your messages go to the clinic's front desk and are kept on the clinic

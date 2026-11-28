@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.3, the version on the live link.
+This page describes version 1.7.4, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -21,16 +21,16 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Safety replies](#e4-safety-replies) | 4 | 16 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 14 |
-| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 23 |
+| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 27 |
 | [E8 Tickets](#e8-tickets) | 5 | 20 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 10 | 39 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 43 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 26 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **68** | **301** |
+| **Total** | **68** | **305** |
 
-58 of the 301 criteria are checked by hand; the rest name the script that checks them.
+60 of the 305 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -131,9 +131,9 @@ As a patient, I want to know who treats what and when, and never to be told abou
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E2.F2.1 | The standard clinic file | The patient asks "Which doctor sees children?" | The reply includes "Sneha Rao" and "Saturday" | `tests/questions.mjs` |
-| AC-E2.F2.2 | The file lists three doctors | The patient asks in English "Is Dr. Ramesh Gupta available on Monday?" | The reply says "We have no Dr. Ramesh Gupta" at the clinic and lists the clinic's own doctors; it never says yes | `tests/engine-doctor.cjs` |
-| AC-E2.F2.3 | The same question | The reply is made | It does not go to the language model for rewording | `tests/engine-doctor.cjs` |
-| AC-E2.F2.4 | A doctor who is not in the file is named in Hindi or Telugu | The question is sent | The not-sure reply is given in that language | checked by hand |
+| AC-E2.F2.2 | The file lists three doctors | The patient asks "Is Dr. Ramesh Gupta available on Monday?" in English, Hindi or Telugu, with the title in Latin letters or in the script ("डॉ.", "డాక్టర్") | In English the reply says "We have no Dr. Ramesh Gupta" at the clinic; in Hindi and Telugu it says the same in that language; each lists the clinic's own doctors, the status is answered, and it never says yes | `tests/engine-doctor.cjs`, `tests/engine-doctor-langs.cjs` |
+| AC-E2.F2.3 | The same question, in any of the three languages | The reply is made | It does not go to the language model for rewording | `tests/engine-doctor.cjs`, `tests/engine-doctor-langs.cjs` |
+| AC-E2.F2.4 | A doctor who is in the file, or a day name after the title, in Hindi or Telugu | The question is sent | The file's doctor is answered; a day name is never taken for a doctor's name | `tests/engine-doctor-langs.cjs` |
 
 ### E2.F3 A question that mixes two subjects, and the phone number
 
@@ -355,6 +355,8 @@ As a patient on a phone, I want the conversation to have the screen and the mess
 | AC-E7.F1.2 | The same phone | The patient taps "+" | A sheet opens from the bottom with New chat, Clinic info, Staff page, Light or dark, English / हिंदी / తెలుగు and a call to the emergency number; every item is at least 44 px tall | `tests/phone-chat.mjs` |
 | AC-E7.F1.3 | The sheet is open | The patient presses Escape | It closes | `tests/phone-chat.mjs` |
 | AC-E7.F1.4 | The chat page and the staff page at 375 px | Each is measured | Nothing scrolls sideways, the message box and Send are in view, and every tap target is 44 px or more in height and width | `tests/widths.mjs` |
+| AC-E7.F1.5 | The chat page on a phone | The header is read | "FrontDesk AI" is shown small above the clinic name | checked by hand |
+| AC-E7.F1.6 | The chat page on a phone | The language box is looked at | It is a bordered round control 44 px tall, with "EN" and its arrow close together | checked by hand |
 
 ### E7.F2 Desktop, and the widths where things change
 
@@ -368,6 +370,7 @@ As a patient on a wide screen, I want the same chat with the clinic's details be
 | AC-E7.F2.4 | Any width | The top bar is read | It carries a link to the staff page at least 44 px tall, in the chosen language | `tests/layout-wide.mjs` |
 | AC-E7.F2.5 | Both pages at 375, 768, 1366, 1920 and 2560 px | Each is measured | Nothing scrolls sideways, the content reaches the right edge and every tap target is 44 px or more | `tests/widths.mjs` |
 | AC-E7.F2.6 | The chat at 375, 1024 and 1280 px, light and dark, in three languages | The small print under the message box is measured | It is never cut and never under 12 px | `tests/review-look.mjs` |
+| AC-E7.F2.7 | A window 768 px or wider | The note under the message box is read | It is one centred sentence, "Answers come only from the clinic's own information. In an emergency call", ending in the red pill with the emergency number | checked by hand |
 
 ### E7.F3 Light and dark, the brand and contrast
 
@@ -379,7 +382,8 @@ As a patient, I want to read the chat in either theme.
 | AC-E7.F3.2 | The theme button | Its name is read | It says which theme is on and what a press does: "Light theme is on. Switch to dark theme", or the reverse | `tests/controls.mjs` |
 | AC-E7.F3.3 | A theme was chosen | The page is reloaded | The choice is kept | `tests/controls.mjs` |
 | AC-E7.F3.4 | Both pages, light and dark | Every text is measured against the background a person really sees | Each is at least 4.5:1 | `tests/contrast-true.mjs` |
-| AC-E7.F3.5 | Every page, light and dark | Each control is hovered in turn | The scan lists any text under 4.5:1 (3:1 for large text) | `tests/contrast.mjs` |
+| AC-E7.F3.5 | Every page, light and dark | Each control is hovered in turn and its text measured against the background a person really sees | No text is under 4.5:1 (3:1 for large text) and the scan ends ALL PASS | `tests/contrast.mjs` |
+| AC-E7.F3.8 | The named texts of both pages, in light and dark, before and after the theme button | Each is measured against the background a person really sees | Every ratio is at least 4.5:1 and the list ends with ALL PASS and the number measured | `tests/contrast-measured.mjs` |
 | AC-E7.F3.6 | Both pages at 375 and 1280 px, light and dark | The brand is read | The brand fonts come first, the brand mark has its clear space, and the emergency link is a button at least 44 px tall | `tests/brand.mjs` |
 | AC-E7.F3.7 | The chat page or the staff page | The mark at the left of the top bar is clicked, then the product name | The mark opens sai4b.com in a new tab; the product name goes to the chat page | `tests/mark-link.mjs` |
 

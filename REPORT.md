@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.3, the version on the live link.
+This page describes version 1.7.4, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -40,8 +40,9 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | layout-wide | The pinned clinic panel and the staff link from 1024 px | ALL PASS, 107 checks |
 | brand | Colours, fonts and mark on both pages | ALL PASS, 92 checks |
 | contrast-true | Contrast against the background a person really sees, light and dark | ALL PASS, 10 checks |
-| contrast | An older contrast scan | Ends "5 PROBLEMS" |
-| contrast-measured | A list of measured contrast ratios | A list, no verdict line |
+| contrast | Each control hovered in turn on every page, light and dark, measured against the background really shown | ALL PASS |
+| contrast-measured | The named texts of both pages, light and dark, before and after the theme button | ALL PASS (92 measured) |
+| engine-doctor-langs | A doctor the clinic does not have, asked in Hindi and Telugu; run without a browser | ALL PASS, 24 checks |
 | review | The record `last-review-live.txt` (the look of both pages to a first-time visitor) | ALL PASS (36) |
 | mark-link | The brand mark in the top bar opens sai4b.com, on both pages | ALL PASS, 14 checks |
 | staffclear | Clear all tickets and Undo; Listen with no Hindi voice | ALL PASS, 7 checks |
@@ -57,8 +58,6 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 
 The records that do not end in a plain pass line:
 
-- **contrast.** The scan's last block lists five lines on the staff page, each white text on a coloured button at 7.61:1 or more, which is above the 4.5:1 that counts as readable; the scan marks them as text on a coloured background. Its chat block also lists two lines measured against a near-black background. The colours in the record are not today's brand colours, so the scan has not been rerun on today's look. The `contrast-true` test, which measures against the background really shown, passes.
-- **contrast-measured.** A list of ratios per element and theme, kept as raw measurements. It has no verdict line and is not a test result.
 - **sync-staff-real-store.** The record shows a reply sent from another device reaching the patient's chat after 183 seconds and the ticket turning answered, then "ALL PASS" and the exit line of the runner. It does not name the version or the store it ran against.
 - **audit.** The closing line counts 0 checks although each record holds 47 lines with PASS.
 - **brief with the model blocked.** Ends ALL PASS and holds one information line with the word FAIL: it reports the blocked network request, not a failed check.
@@ -134,7 +133,6 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 - Staff share one desk code. There are no named staff accounts and no record of who replied.
 - Without the desk code the staff page shows only the tickets of the browser it is opened in.
 - The chat never confirms a slot. A booking is a ticket with the requested time, and the team confirms it.
-- A doctor the clinic does not have is named back only in English; in Hindi and Telugu the not-sure reply is given.
 - Tickets and messages are deleted from the server after 7 days. "Clear all tickets" empties this browser's list only.
 - The test runs on the live link leave test tickets in the store until they expire.
 - The request limit per minute is counted inside one server instance, so it is not exact across instances.
@@ -148,5 +146,4 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 - A real phone in the hand. The phone checks run in a desktop browser set to phone widths.
 - A native speaker's read of the Hindi and Telugu text.
 - Clinic files other than the two tried, and wordings beyond those in the tests.
-- The contrast scan on today's brand colours. The saved scan record was made before the colours were changed.
 - There is no saved live record under their own names for the tests of the shared store in the browser, or the answers changed by the last five fixes. The engine and server tests run without a browser and have no live record.

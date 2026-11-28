@@ -1,6 +1,6 @@
 # FrontDesk AI: specification check
 
-This page describes version 1.7.3, the version on the live link.
+This page describes version 1.7.4, the version on the live link.
 
 The specification is the list of requirements FrontDesk AI was built against. Each table below takes one part of it, line by line, in its own words. "Met" means a test passes on the live link https://frontdesk-ai-xi-gray.vercel.app; the saved output of each test is in [evidence/](evidence/) and the results are summed up in [the report](REPORT.md#latest-results-on-the-live-link).
 
@@ -51,6 +51,6 @@ The first six rows are ids and rules kept stable for automated tests.
 | Phone | No sideways scroll at 375 px wide | Met | No sideways scroll on either page from 375 to 2560 px | `tests/widths.mjs` |
 | Light and dark | Readable in both light and dark | Met | Text measured against the background a person really sees, in both themes | `tests/contrast-true.mjs` |
 
-An older contrast scan is kept beside the passing one and does not end in a pass line; [the report](REPORT.md#latest-results-on-the-live-link) says why.
+Two further contrast scans, one hovering each control and one listing every named text, also end ALL PASS; [the report](REPORT.md#latest-results-on-the-live-link) has their results.
 
 Everything the product does beyond the specification is listed in the README under [What FrontDesk AI supports](README.md#what-frontdesk-ai-supports).

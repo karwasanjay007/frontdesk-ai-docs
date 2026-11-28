@@ -4,11 +4,11 @@ PASS 1024x768 light the composer pill is at most 72 px tall | 54
 PASS 1024x768 light #chat-input text is 16 px | 16
 PASS 1024x768 light Send is a round 44 px button | 44x44
 PASS 1024x768 light #chat-send keeps the accessible name "Send"
-PASS 1024x768 light the pill starts with a round 44 px "+" | {"l":21,"r":65,"t":657,"b":701,"w":44,"h":44}
+PASS 1024x768 light the pill starts with a round 44 px "+" | {"l":21,"r":65,"t":629,"b":673,"w":44,"h":44}
 PASS 1024x768 light New chat and the microphone are not shown in the pill (they are in the "+" menu)
 PASS 1024x768 light the pill reads "+", the question box, Send
 PASS 1024x768 light Enter on "+" opens the menu and sets aria-expanded | true
-PASS 1024x768 light the menu opens as a popover above the composer, in view | {"l":21,"r":241,"t":545,"b":649,"w":220,"h":104}
+PASS 1024x768 light the menu opens as a popover above the composer, in view | {"l":21,"r":241,"t":517,"b":621,"w":220,"h":104}
 PASS 1024x768 light it is a small popover, not a full-width sheet, with no scrim | 220 px
 PASS 1024x768 light the menu holds New chat and the microphone | new-chat,mic
 PASS 1024x768 light each menu item is at least 44 px tall | 44,44
@@ -19,7 +19,7 @@ PASS 1024x768 light Escape closes the menu and returns focus to "+" | compose-pl
 PASS 1024x768 light Space on "+" opens the menu
 PASS 1024x768 light a tap outside closes the menu
 PASS 1024x768 light the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
-PASS 1024x768 light the note under the pill is one short line | 44 px
+PASS 1024x768 light the note under the pill is one short line | 48 px
 PASS 1024x768 light no sideways scroll | 0
 PASS 1024x768 light answers sit on the page without a card | 3
 PASS 1024x768 light each answer has the clinic mark before it
@@ -40,11 +40,11 @@ PASS 1280x800 light the composer pill is at most 72 px tall | 54
 PASS 1280x800 light #chat-input text is 16 px | 16
 PASS 1280x800 light Send is a round 44 px button | 44x44
 PASS 1280x800 light #chat-send keeps the accessible name "Send"
-PASS 1280x800 light the pill starts with a round 44 px "+" | {"l":85.796875,"r":129.796875,"t":689,"b":733,"w":44,"h":44}
+PASS 1280x800 light the pill starts with a round 44 px "+" | {"l":85.796875,"r":129.796875,"t":661,"b":705,"w":44,"h":44}
 PASS 1280x800 light New chat and the microphone are not shown in the pill (they are in the "+" menu)
 PASS 1280x800 light the pill reads "+", the question box, Send
 PASS 1280x800 light Enter on "+" opens the menu and sets aria-expanded | true
-PASS 1280x800 light the menu opens as a popover above the composer, in view | {"l":85.796875,"r":305.796875,"t":577,"b":681,"w":220,"h":104}
+PASS 1280x800 light the menu opens as a popover above the composer, in view | {"l":85.796875,"r":305.796875,"t":549,"b":653,"w":220,"h":104}
 PASS 1280x800 light it is a small popover, not a full-width sheet, with no scrim | 220 px
 PASS 1280x800 light the menu holds New chat and the microphone | new-chat,mic
 PASS 1280x800 light each menu item is at least 44 px tall | 44,44
@@ -55,7 +55,7 @@ PASS 1280x800 light Escape closes the menu and returns focus to "+" | compose-pl
 PASS 1280x800 light Space on "+" opens the menu
 PASS 1280x800 light a tap outside closes the menu
 PASS 1280x800 light the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
-PASS 1280x800 light the note under the pill is one short line | 44 px
+PASS 1280x800 light the note under the pill is one short line | 48 px
 PASS 1280x800 light no sideways scroll | 0
 PASS 1280x800 light answers sit on the page without a card | 3
 PASS 1280x800 light each answer has the clinic mark before it
@@ -80,11 +80,11 @@ PASS 1440x900 light the composer pill is at most 72 px tall | 54
 PASS 1440x900 light #chat-input text is 16 px | 16
 PASS 1440x900 light Send is a round 44 px button | 44x44
 PASS 1440x900 light #chat-send keeps the accessible name "Send"
-PASS 1440x900 light the pill starts with a round 44 px "+" | {"l":145,"r":189,"t":789,"b":833,"w":44,"h":44}
+PASS 1440x900 light the pill starts with a round 44 px "+" | {"l":145,"r":189,"t":761,"b":805,"w":44,"h":44}
 PASS 1440x900 light New chat and the microphone are not shown in the pill (they are in the "+" menu)
 PASS 1440x900 light the pill reads "+", the question box, Send
 PASS 1440x900 light Enter on "+" opens the menu and sets aria-expanded | true
-PASS 1440x900 light the menu opens as a popover above the composer, in view | {"l":145,"r":365,"t":677,"b":781,"w":220,"h":104}
+PASS 1440x900 light the menu opens as a popover above the composer, in view | {"l":145,"r":365,"t":649,"b":753,"w":220,"h":104}
 PASS 1440x900 light it is a small popover, not a full-width sheet, with no scrim | 220 px
 PASS 1440x900 light the menu holds New chat and the microphone | new-chat,mic
 PASS 1440x900 light each menu item is at least 44 px tall | 44,44
@@ -95,7 +95,7 @@ PASS 1440x900 light Escape closes the menu and returns focus to "+" | compose-pl
 PASS 1440x900 light Space on "+" opens the menu
 PASS 1440x900 light a tap outside closes the menu
 PASS 1440x900 light the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
-PASS 1440x900 light the note under the pill is one short line | 44 px
+PASS 1440x900 light the note under the pill is one short line | 48 px
 PASS 1440x900 light no sideways scroll | 0
 PASS 1440x900 light answers sit on the page without a card | 3
 PASS 1440x900 light each answer has the clinic mark before it
@@ -116,11 +116,11 @@ PASS 1024x768 dark the composer pill is at most 72 px tall | 54
 PASS 1024x768 dark #chat-input text is 16 px | 16
 PASS 1024x768 dark Send is a round 44 px button | 44x44
 PASS 1024x768 dark #chat-send keeps the accessible name "Send"
-PASS 1024x768 dark the pill starts with a round 44 px "+" | {"l":21,"r":65,"t":657,"b":701,"w":44,"h":44}
+PASS 1024x768 dark the pill starts with a round 44 px "+" | {"l":21,"r":65,"t":629,"b":673,"w":44,"h":44}
 PASS 1024x768 dark New chat and the microphone are not shown in the pill (they are in the "+" menu)
 PASS 1024x768 dark the pill reads "+", the question box, Send
 PASS 1024x768 dark Enter on "+" opens the menu and sets aria-expanded | true
-PASS 1024x768 dark the menu opens as a popover above the composer, in view | {"l":21,"r":241,"t":545,"b":649,"w":220,"h":104}
+PASS 1024x768 dark the menu opens as a popover above the composer, in view | {"l":21,"r":241,"t":517,"b":621,"w":220,"h":104}
 PASS 1024x768 dark it is a small popover, not a full-width sheet, with no scrim | 220 px
 PASS 1024x768 dark the menu holds New chat and the microphone | new-chat,mic
 PASS 1024x768 dark each menu item is at least 44 px tall | 44,44
@@ -131,7 +131,7 @@ PASS 1024x768 dark Escape closes the menu and returns focus to "+" | compose-plu
 PASS 1024x768 dark Space on "+" opens the menu
 PASS 1024x768 dark a tap outside closes the menu
 PASS 1024x768 dark the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
-PASS 1024x768 dark the note under the pill is one short line | 44 px
+PASS 1024x768 dark the note under the pill is one short line | 48 px
 PASS 1024x768 dark no sideways scroll | 0
 PASS 1024x768 dark answers sit on the page without a card | 3
 PASS 1024x768 dark each answer has the clinic mark before it
@@ -152,11 +152,11 @@ PASS 1280x800 dark the composer pill is at most 72 px tall | 54
 PASS 1280x800 dark #chat-input text is 16 px | 16
 PASS 1280x800 dark Send is a round 44 px button | 44x44
 PASS 1280x800 dark #chat-send keeps the accessible name "Send"
-PASS 1280x800 dark the pill starts with a round 44 px "+" | {"l":85.796875,"r":129.796875,"t":689,"b":733,"w":44,"h":44}
+PASS 1280x800 dark the pill starts with a round 44 px "+" | {"l":85.796875,"r":129.796875,"t":661,"b":705,"w":44,"h":44}
 PASS 1280x800 dark New chat and the microphone are not shown in the pill (they are in the "+" menu)
 PASS 1280x800 dark the pill reads "+", the question box, Send
 PASS 1280x800 dark Enter on "+" opens the menu and sets aria-expanded | true
-PASS 1280x800 dark the menu opens as a popover above the composer, in view | {"l":85.796875,"r":305.796875,"t":577,"b":681,"w":220,"h":104}
+PASS 1280x800 dark the menu opens as a popover above the composer, in view | {"l":85.796875,"r":305.796875,"t":549,"b":653,"w":220,"h":104}
 PASS 1280x800 dark it is a small popover, not a full-width sheet, with no scrim | 220 px
 PASS 1280x800 dark the menu holds New chat and the microphone | new-chat,mic
 PASS 1280x800 dark each menu item is at least 44 px tall | 44,44
@@ -167,7 +167,7 @@ PASS 1280x800 dark Escape closes the menu and returns focus to "+" | compose-plu
 PASS 1280x800 dark Space on "+" opens the menu
 PASS 1280x800 dark a tap outside closes the menu
 PASS 1280x800 dark the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
-PASS 1280x800 dark the note under the pill is one short line | 44 px
+PASS 1280x800 dark the note under the pill is one short line | 48 px
 PASS 1280x800 dark no sideways scroll | 0
 PASS 1280x800 dark answers sit on the page without a card | 3
 PASS 1280x800 dark each answer has the clinic mark before it
@@ -188,11 +188,11 @@ PASS 1440x900 dark the composer pill is at most 72 px tall | 54
 PASS 1440x900 dark #chat-input text is 16 px | 16
 PASS 1440x900 dark Send is a round 44 px button | 44x44
 PASS 1440x900 dark #chat-send keeps the accessible name "Send"
-PASS 1440x900 dark the pill starts with a round 44 px "+" | {"l":145,"r":189,"t":789,"b":833,"w":44,"h":44}
+PASS 1440x900 dark the pill starts with a round 44 px "+" | {"l":145,"r":189,"t":761,"b":805,"w":44,"h":44}
 PASS 1440x900 dark New chat and the microphone are not shown in the pill (they are in the "+" menu)
 PASS 1440x900 dark the pill reads "+", the question box, Send
 PASS 1440x900 dark Enter on "+" opens the menu and sets aria-expanded | true
-PASS 1440x900 dark the menu opens as a popover above the composer, in view | {"l":145,"r":365,"t":677,"b":781,"w":220,"h":104}
+PASS 1440x900 dark the menu opens as a popover above the composer, in view | {"l":145,"r":365,"t":649,"b":753,"w":220,"h":104}
 PASS 1440x900 dark it is a small popover, not a full-width sheet, with no scrim | 220 px
 PASS 1440x900 dark the menu holds New chat and the microphone | new-chat,mic
 PASS 1440x900 dark each menu item is at least 44 px tall | 44,44
@@ -203,7 +203,7 @@ PASS 1440x900 dark Escape closes the menu and returns focus to "+" | compose-plu
 PASS 1440x900 dark Space on "+" opens the menu
 PASS 1440x900 dark a tap outside closes the menu
 PASS 1440x900 dark the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
-PASS 1440x900 dark the note under the pill is one short line | 44 px
+PASS 1440x900 dark the note under the pill is one short line | 48 px
 PASS 1440x900 dark no sideways scroll | 0
 PASS 1440x900 dark answers sit on the page without a card | 3
 PASS 1440x900 dark each answer has the clinic mark before it

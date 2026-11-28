@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.3.0 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.4.0 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.3.0 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.4.0 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; staff see every device's tickets with a desk code |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device with the desk code |
@@ -23,10 +23,20 @@ What today's version has that the first release did not:
 | Phone chat | Controls round the message box | The quick replies as one row above a slim message box from the first visit, a "+" menu |
 | Desktop chat | A clinic information drawer | Clinic information pinned on the right, answers in a column |
 | The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit |
-| A doctor the clinic does not have | Could be answered with another doctor | Said so, with the clinic's own doctors |
+| A doctor the clinic does not have | Could be answered with another doctor | Said so in English, Hindi and Telugu, with the clinic's own doctors |
 | Mixed questions such as timings and prices | Not answered together | Both parts in one reply |
 
 The versions follow, newest first.
+
+## Version 1.7.4.0 (28 November 2026)
+
+- A doctor the clinic does not have ("Is Dr. Ramesh Gupta available on Monday?") is named back in Hindi and Telugu
+  as well, followed by the clinic's own doctors, as in English; the not-sure reply is no longer given.
+- From 768 px the note under the message box reads as one sentence that ends in the red emergency number.
+- On a phone the header shows "FrontDesk AI" small above the clinic name, and the language box is a round
+  control with "EN" and its arrow together.
+- Every text on both pages has been measured against the background a person really sees, in light and dark,
+  and reads at 4.5:1 or more.
 
 ## Version 1.7.3.0 (28 November 2026)
 
