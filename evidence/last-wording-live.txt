@@ -1,5 +1,5 @@
 FrontDesk AI timing and price wordings against https://frontdesk-ai-xi-gray.vercel.app/
-PASS "शनिवार को आप कितने बजे खुलते हैं": reply says "9:00 am to 8:00 pm" | "शनिवार को हम 9:00 am to 8:00 pm खुले रहते हैं।"
+PASS "शनिवार को आप कितने बजे खुलते हैं": reply says "9:00 am to 8:00 pm" | "शनिवार को हमारा क्लिनिक 9:00 am to 8:00 pm तक खुला रहता है।"
 PASS "शनिवार को आप कितने बजे खुलते हैं": no ticket waits for a human | 1 new: answered
 PASS "रविवार को कितने बजे बंद होता है?": reply says "10:00 am to 2:00 pm" | "रविवार को हम सिर्फ़ इमरजेंसी के लिए 10:00 am to 2:00 pm खुले रहते हैं।"
 PASS "रविवार को कितने बजे बंद होता है?": no ticket waits for a human | 1 new: answered

@@ -14,7 +14,7 @@ System_Ext(maps, "Google Maps", "Directions, opened from a link with the clinic 
 System_Ext(phone, "Clinic phone lines", "The phone and emergency numbers in the clinic file")
 
 Rel(patient, frontdesk, "Asks questions, reads replies", "HTTPS")
-Rel(staff, frontdesk, "Reads tickets, replies, edits the clinic file", "HTTPS, desk code")
+Rel(staff, frontdesk, "Reads tickets, replies, edits the clinic file", "HTTPS; the desk code shows every ticket in full")
 Rel(frontdesk, neon, "Stores and reads tickets, messages and the edited clinic file", "SQL over HTTPS, DATABASE_URL on the server only")
 Rel(frontdesk, model, "Draft to reword, 8 s limit; reply audio, 15 s; backup transcription, 12 s", "HTTPS, key on the server only")
 Rel(frontdesk, speechsvc, "Listens and speaks on request")

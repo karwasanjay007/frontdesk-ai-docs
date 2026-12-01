@@ -20,22 +20,28 @@ actor "Staff" as Staff <<person>>
 Patient -> Chat : types "I want to\nbook a check-up\ntomorrow at 5 pm"\nand presses Send
 Chat -> Core : FD.answer(message,\nclinic file, language)
 Core --> Chat : the booking reply\nwith the time asked\nfor, status\n"needs human"
-note over Core, LS : The chat never books a slot;\nit passes the request to the team.
+note over Core, LS : The chat never books\na slot; it passes the\nrequest to the team.
 Chat -> Core : FD.addTicket\n(question, reply,\nrequested time,\ncall back)
 Core -> LS : the ticket joins\nthis browser's tickets
 Chat --> Patient : "Thank you. I have\npassed your request\nfor ... to our team";\nbelow it the form\n"So we can call you\nback (optional)"
 opt the patient fills the call-back form
   Patient -> Chat : fills "Your name" and\n"Phone number"\nand presses Save
   Chat -> Core : FD.updateTicket\n(name, phone with\nits country code)
-  Core -> LS : the ticket now holds\nthe name and the number
+  Core -> LS : the ticket now\nholds the name\nand the number
   Chat --> Patient : "Thank you, <name>.\nWe will call <phone>."
 end
 Chat -> Tix : sync.js: POST /api/tickets\n(the ticket, with\nthis browser's key)
 Tix -> Store : the row in the table\ntickets is added,\nthen updated
 == At the desk ==
-Staff -> SP : opens /staff\nand enters\nthe desk code
-SP -> Tix : sync.js: GET /api/tickets\n(with the desk code)
-Tix --> SP : the tickets of\nevery device
-SP --> Staff : the ticket under\n"To call back"\nwith the name,\nthe phone and\n"requested <time>"
-note left of SP : without the desk code\nthe staff page shows this\nbrowser's tickets only
+Staff -> SP : opens /staff
+alt the desk code is entered
+  SP -> Tix : sync.js: GET /api/tickets\n(with the desk code)
+  Tix --> SP : the tickets of\nevery device, in full
+  SP --> Staff : the ticket under\n"To call back"\nwith the name,\nthe phone and\n"requested <time>"
+else no desk code, on another device
+  SP -> Tix : sync.js: GET /api/tickets\n(no code)
+  Tix --> SP : the open view: tickets\nof the last 30 minutes,\nname and number left out
+  SP --> Staff : the ticket, with\n"Call back:\nName and number\nhidden. Enter\nthe desk code\nto see them."
+end
+note left of SP : the browser that\nmade the ticket\nshows it in full,\nwith no desk code
 @enduml

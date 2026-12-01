@@ -4,7 +4,7 @@ LAYOUT_TOP_DOWN()
 title FrontDesk AI: containers
 
 Person(patient, "Patient", "Phone or desktop browser")
-Person(staff, "Front desk staff", "Any browser, with the desk code")
+Person(staff, "Front desk staff", "Any browser; the desk code shows all")
 
 System_Boundary(browser, "The browser") {
   Container(chat, "Chat page /", "Plain JavaScript", "core.js, chat.js and the add-on scripts")
@@ -33,7 +33,7 @@ Rel_U(static, chat, "Serves", "HTTPS")
 Rel_U(static, staffui, "Serves", "HTTPS")
 Rel_D(chat, aifn, "Draft to reword; speech as backup", "HTTPS, JSON")
 Rel(chat, whatsapp, "Offers a link")
-Rel_D(both, datafn, "x-patient-key or x-desk-code", "HTTPS, JSON")
+Rel_D(both, datafn, "x-patient-key, x-desk-code\nor neither", "HTTPS, JSON")
 Rel_D(both, healthfn, "Is there a store?", "HTTPS, JSON")
 Rel_D(aifn, openrouter, "Model calls", "HTTPS, OPENROUTER_API_KEY")
 Rel_D(datafn, neon, "SQL, 6 s per query", "HTTPS")

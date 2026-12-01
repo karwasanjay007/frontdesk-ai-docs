@@ -6,15 +6,15 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.6.1 | 1 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.7.0 | 1 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.6.1 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.7.0 |
 | --- | --- | --- |
-| Where tickets live | In one browser | In Postgres, shared across devices; staff see every device's tickets with a desk code |
-| The clinic file after a staff edit | Changed in that browser | Saved for every device with the desk code |
+| Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
+| The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
 | The chat's messages | In the browser only | Also kept on the server for 7 days, so staff see the whole chat in a ticket |
 | Asking for a person | The not-sure reply | Its own reply, ticket and quick reply |
 | Staff queue tools | A list in priority order | Search, filters, sort, figures, ready-made replies, private notes, CSV export, urgent alerts |
@@ -31,6 +31,18 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.7.7.0 (1 December 2026)
+
+- The staff page works in any browser with no desk code. A browser with no tickets of its own shows every device's
+  tickets of the last 30 minutes, as they were when the page loaded, without names, phone numbers or staff names;
+  staff can reply to them and move their status forward, and the reply reaches the patient's chat. A browser that
+  has tickets of its own shows those. The desk code still shows every ticket in full.
+- A clinic file saved or reset with no desk code applies to every device for 2 hours, then the shipped file returns;
+  saved with the desk code it stays.
+- While it waits for a reply, the patient's chat asks for news every 2.5 seconds (it was 10).
+- The small print says that for 30 minutes a patient's questions also show on the staff page, without name or
+  phone number.
 
 ## Version 1.7.6.1 (1 December 2026)
 

@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.6.1, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -56,7 +56,10 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | sync-real-store | The same against the real store | ALL PASS, 6 checks |
 | sync-scale | A full store | ALL PASS, 9 checks |
 | sync-staff-real-store | A reply typed on another device reaches the patient's chat | 2 PASS lines and "ALL PASS", then the runner's exit line; no check count |
-| tickets-api | Who can read and change what on the ticket route | ALL PASS, 11 checks |
+| tickets-api | Who can read and change what on the ticket route, the open view included | ALL PASS, 11 checks |
+| two-browser | A patient in one browser and staff in a fresh second browser with no desk code: the ticket is listed, a staff reply reaches the chat within 5 seconds (2.8 s), the status changes, a clinic edit reaches the other browser and a reset brings the file back | ALL PASS, 10 checks |
+| staff-first | The staff page first, then a question in the same browser: the count rises by exactly one | ALL PASS, 5 checks |
+| open-view | The ticket and clinic rules with no desk code; run without a browser | ALL PASS, 26 checks |
 | staff-name | The optional staff name: kept in the browser, "by" and the name in the thread, search, the CSV's "Replied by", never in the patient's chat | ALL PASS, 21 checks, 28 November 2026; no saved record |
 | tickets-staffname | The name kept for staff on the ticket route, removed from what a patient's browser gets, kept through a merge; run without a browser | ALL PASS, 8 checks |
 | engine-langs-fixes | The Telugu word for medicine and the word for "only" in the guard; a closed day in Hindi and Telugu; run without a browser | ALL PASS, 10 checks |
@@ -107,7 +110,7 @@ One row per requirement of the specification and per feature beyond it. R1 to R9
 | N/A | Asking for a person gets its own reply and ticket | Pass | person |
 | N/A | Booking reply states the day's hours | Yes | None of its own |
 | N/A | Patient can leave a name and phone for the call back | Pass | callback |
-| N/A | Tickets shared across devices (kept on a server) | Pass, behind a desk code | sync |
+| N/A | Tickets shared across devices (kept on a server) | Pass: in full with the desk code; the last 30 minutes, without names or numbers, with no code | sync, two-browser |
 | N/A | Status filter with counts | Pass | tools |
 | N/A | Search, and filter by ticket type | Pass | tools |
 | N/A | Sort | Pass | tools |
@@ -140,7 +143,8 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 
 - Staff share one desk code. There are no named staff accounts: the name on a reply is what the staff member typed
   on that browser, with no sign-in behind it.
-- Without the desk code the staff page shows only the tickets of the browser it is opened in.
+- Without the desk code the staff page shows the tickets of its own browser, or, in a browser with none, every
+  device's tickets of the last 30 minutes as they were when the page loaded; a reload shows newer ones.
 - The chat never confirms a slot. A booking is a ticket with the requested time, and the team confirms it.
 - Tickets and messages are deleted from the server after 7 days. "Clear all tickets" empties this browser's list only.
 - The test runs on the live link leave test tickets in the store until they expire.

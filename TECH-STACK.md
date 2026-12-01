@@ -1,6 +1,6 @@
 # FrontDesk AI: tech stack
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 The rule behind every choice: the cheapest ready-made part that meets [the requirements](PRD.md#requirements),
 and nothing that can stop an answer. The answer is worked out in the browser from the clinic file. Every
@@ -49,10 +49,13 @@ nothing to run.
 - **Secrets.** `OPENROUTER_API_KEY`, `DATABASE_URL`, the Redis address and token, and `FRONTDESK_DESK_CODE`
   live only in the host's environment. None is in page code or in the repository. No route returns a key.
 - **Who may read a ticket or a chat.** The browser that created it, with its private key, and staff who give
-  the clinic's desk code. The server keeps a SHA-256 hash of the browser's key, never the key. The desk code is
-  compared in constant time, and the list of every device's tickets is closed until a code has been set.
-- **What a caller may change.** A stored ticket's patient, question and first reply never change. Only staff
-  with the desk code can save the clinic file, and a file with a part missing is refused.
+  the clinic's desk code, who see every ticket in full. Without a code, anyone sees the tickets of the last 30
+  minutes with no name, phone number or staff name ([the open view](ARCHITECTURE.md#the-routes)). The server
+  keeps a SHA-256 hash of the browser's key, never the key. The desk code is compared in constant time, and the
+  full list of every device's tickets is closed until a code has been set.
+- **What a caller may change.** A stored ticket's patient, question and first reply never change. Without a code
+  a caller may only add staff replies and move a recent ticket's status forward. A clinic file saved with the
+  desk code stays; one saved without it serves for 2 hours. A file with a part missing is refused.
 - **SQL.** Every query passes its values as parameters and has a 6 second limit.
 - **Limits.** Each route has a size limit on what it accepts. The chat, ticket, message and clinic routes
   count requests per caller per minute. The two voice routes have no such count; see
@@ -69,7 +72,7 @@ What the product keeps about a patient, and for how long, is in [the README](REA
 - **A framework or a build step.** Nothing it adds is needed for two pages.
 - **An ORM.** Three small tables are read and written with a handful of plain SQL statements.
 - **Named accounts and a sign-in page.** A patient should be able to ask at once, and the specification has
-  the staff page open directly. One desk code guards the shared ticket list.
+  the staff page open directly. One desk code shows the shared ticket list in full and keeps a clinic edit.
 - **A model that answers on its own.** The run with the key removed would fail, and a model can invent a
   price. The rules answer first and the model only rewords.
 - **Streaming the model's reply.** A reply filled in word by word could be read before it is complete.

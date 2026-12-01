@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -25,12 +25,12 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E8 Tickets](#e8-tickets) | 5 | 20 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
-| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 43 |
-| [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 28 |
+| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 50 |
+| [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **325** |
+| **Total** | **69** | **333** |
 
-60 of the 319 criteria are checked by hand; the rest name the script that checks them.
+60 of the 333 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -588,13 +588,13 @@ As front-desk staff, I want my name on the replies I send so that the team can s
 | --- | --- | --- | --- | --- |
 | AC-E9.F11.1 | The staff page | It opens | A field "Your name (optional)" with the example "e.g. SanjayKarwa" sits above the ticket queue, empty; no password is asked for and the name is not required | `tests/staff-name.mjs` |
 | AC-E9.F11.2 | The name field | Staff type a name | It is kept in this browser, trimmed, at most 60 characters, and is still there after a reload; emptying the field removes it | `tests/staff-name.mjs` |
-| AC-E9.F11.3 | A name is set | Staff send a reply | The reply is stored with that name, and the ticket's thread shows "by" and the name after the reply's time | `tests/staff-name.mjs` |
+| AC-E9.F11.3 | A name is set | Staff send a reply | The reply is stored with that name, and the ticket's thread shows "by" and the name after the reply's time; a reply sent from the open staff view, without the desk code, is stored without a name | `tests/staff-name.mjs`, `tests/open-view.cjs` |
 | AC-E9.F11.4 | A ticket answered with a name | It is folded, or another ticket of the same patient is opened | The last reply of the folded ticket, and the other ticket's chat so far, show "by" and the name | `tests/staff-name.mjs` |
 | AC-E9.F11.5 | No name is set | Staff send a reply | The reply is sent and stored without a name, and no "by" shows | `tests/staff-name.mjs` |
 | AC-E9.F11.6 | A ticket answered with a name | Staff type the name in "Search tickets" | That ticket is found | `tests/staff-name.mjs` |
 | AC-E9.F11.7 | Replies with and without a name | Staff press "Export CSV" | The last column is "Replied by", with the name for a named reply and an empty cell for the rest | `tests/staff-name.mjs` |
 | AC-E9.F11.8 | A reply sent with a name | The patient's chat is read | The reply is headed "From the clinic team" and the name shows nowhere on the page | `tests/staff-name.mjs` |
-| AC-E9.F11.9 | A reply with a name is kept on the clinic's server | Staff with the desk code read the ticket, then the patient's own browser reads it | Staff get the name; the patient's browser gets the reply without the name anywhere in what it receives | `tests/tickets-staffname.cjs` |
+| AC-E9.F11.9 | A reply with a name is kept on the clinic's server | Staff with the desk code read the ticket, then the patient's own browser reads it | Staff get the name; the patient's browser, and the open staff view without the desk code, get the reply without the name anywhere in what they receive | `tests/tickets-staffname.cjs`, `tests/open-view.cjs` |
 | AC-E9.F11.10 | A reply with a name is kept on the clinic's server | The patient's browser sends the ticket back without the name (for example with feedback), or staff send a name longer than 60 characters | The stored reply keeps its name, and a long name is cut to 60 characters | `tests/tickets-staffname.cjs` |
 
 ## E10 Clinic file editing
@@ -620,7 +620,7 @@ As front-desk staff, I want a wrong file refused with a reason so that a slip do
 | AC-E10.F2.1 | The box holds text that is not JSON | Staff press "Save clinic file" | The page says "This is not valid JSON: ..." and nothing is changed; no dialog opens | `tests/form.mjs` |
 | AC-E10.F2.2 | The box holds JSON of the wrong shape (no "clinic" section, or "services" not a list) | Staff press "Save clinic file" | The page names the rule that failed and nothing is changed | `tests/engine.cjs` |
 | AC-E10.F2.3 | A file that leaves out a field, such as the phone or the address | It is saved and a patient asks a question | The file loads and no reply prints an empty value | `tests/other-clinic.cjs` |
-| AC-E10.F2.4 | With the desk code entered, a file the server refuses (no doctor, a service without a price, or 100,000 characters or more) | Staff press "Save clinic file" | The page says "Not saved:" with the server's reason and "Nothing was changed.", and the earlier file is put back in this browser | `tests/shared.mjs`, `tests/store.cjs` |
+| AC-E10.F2.4 | With or without the desk code, a file the server refuses (no doctor, a service without a price, or 100,000 characters or more) | Staff press "Save clinic file" | The page says "Not saved:" with the server's reason and "Nothing was changed.", and the earlier file is put back in this browser | `tests/shared.mjs`, `tests/store.cjs` |
 
 ### E10.F3 Edit with a form
 
@@ -682,7 +682,7 @@ As a patient, I want my question to reach the front desk wherever they sit so th
 | AC-E11.F1.2 | The store is in place | The patient asks a question | Within a few seconds the ticket is stored with its status and question, without browser-only fields | `tests/sync.mjs` |
 | AC-E11.F1.3 | A stored ticket has not changed | The chat checks again | It is not sent again | `tests/sync.mjs` |
 | AC-E11.F1.4 | A chat is open | A patient message, a bot reply or a staff reply is shown | Each is also stored as a chat message on the server, once; the answer on screen never waits for this | `tests/shared.mjs` |
-| AC-E11.F1.5 | A patient has asked and then leaves the chat idle | Time passes | The chat asks for news every 10 seconds for ten minutes, then once a minute up to half an hour, then stops | checked by hand |
+| AC-E11.F1.5 | A patient has asked and then leaves the chat idle | Time passes | The chat asks for its tickets every 2.5 seconds for ten minutes after its last change, then once a minute up to half an hour, then stops | `tests/two-browser-live.mjs` (a reply within 5 seconds); the slower rounds checked by hand |
 | AC-E11.F1.6 | The live link | A patient asks a question | The ticket is in the live store and readable with this browser's key | `tests/sync-live.mjs` |
 
 ### E11.F2 The store
@@ -700,16 +700,20 @@ As the clinic owner, I want the shared data in one database so that it survives 
 
 ### E11.F3 The desk code and what the staff page shows
 
-As front-desk staff, I want every patient's ticket on the desk computer, and as the clinic I want strangers to see none of them.
+As front-desk staff, I want every patient's recent ticket on any desk browser, and every ticket in full with the desk code; as the clinic I want a browser without the code never to see a patient's name or phone number.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E11.F3.1 | A visitor without the desk code, the store in place | The staff page loads | The whole page shows with this browser's own tickets only; "Desk code" and "Use code" are at the top of the queue with the line "Enter the desk code to see tickets from every device..."; no request for the full list is sent and the console shows no error | `tests/review-look.mjs` |
-| AC-E11.F3.2 | A wrong desk code is entered | The page asks the server | Nothing from other devices is shown, the code is asked for again, and the page does not keep asking the server | `tests/sync.mjs` |
+| AC-E11.F3.1 | A browser with no tickets of its own and no desk code, the store in place | The staff page loads | It shows the open staff view: every device's tickets of the last 30 minutes, without names or phone numbers; the line above the queue reads "N from other devices in the last 30 minutes, without names or phone numbers. Reload the page to see newer ones. Enter the desk code to see every ticket in full."; "Desk code" and "Use code" are shown and the console shows no error | `tests/two-browser-live.mjs`, `tests/review-look.mjs` |
+| AC-E11.F3.2 | A wrong desk code is entered | The page asks the server | The server refuses it with 401, the code is asked for again with the line "Enter the desk code to see tickets from every device. Until then this page shows this browser's tickets.", and the page does not keep asking the server | `tests/sync.mjs` |
 | AC-E11.F3.3 | With the desk code entered | The page asks the server | Tickets from every device appear with their statuses, the line says how many came from other devices, and the code is remembered for this tab only | `tests/shared.mjs` |
 | AC-E11.F3.4 | With the desk code entered; the switch is on unless staff have unticked it | Staff untick "Show tickets from all devices" | Only this browser's own tickets are left; ticking it again brings the others back | `tests/shared.mjs` |
-| AC-E11.F3.5 | The clinic has set no desk code on the server | Anyone asks for the full list | It is closed to everyone, and the page says a desk code has not been set yet | `tests/sync.mjs` |
-| AC-E11.F3.6 | The staff page | The note above the queue is read | "Where tickets are kept" says: on the clinic's server for 7 days, and also in this browser if the ticket was made here | `tests/review-look.mjs` |
+| AC-E11.F3.5 | The clinic has set no desk code on the server | Staff enter a code | The server answers 403 and the page says "Tickets from other devices need a desk code, and the clinic has not set one on the server yet."; without a code the open staff view still shows | `tests/sync.mjs`, `tests/open-view.cjs` |
+| AC-E11.F3.6 | The staff page | The note above the queue is read | "Where tickets are kept" says: on the clinic's server for 7 days, and each ticket is also kept in this browser if it was made here; without the desk code, a browser with no tickets of its own shows every device's tickets of the last 30 minutes, without names or phone numbers, and you can reply to them and change their status; a browser that has its own tickets shows those; the desk code shows every ticket in full | `tests/review-look.mjs` |
+| AC-E11.F3.7 | Tickets from several devices are stored | `/api/tickets` is read with no desk code at all | It answers 200 with the open view: the tickets created or updated in the last 30 minutes, with the name and phone emptied (a ticket that had them carries `contactHidden`), staff replies without the staff name, and no owner hash | `tests/open-view.cjs` |
+| AC-E11.F3.8 | The open staff view is showing | Every 5 seconds the page asks again | The tickets it shows take their latest status and replies, but no new ticket is added: the view is a snapshot taken when the page loads, and a reload takes a new one | `tests/staff-first-live.mjs`, `tests/sync.mjs` |
+| AC-E11.F3.9 | A browser that has tickets of its own (the chat and the staff page in one browser), no desk code | The staff page loads, and a question is then asked in the same browser | It shows this browser's tickets and asks the server for no more; the line reads "Enter the desk code to see tickets from every device. Until then this page shows this browser's tickets."; the count rises by exactly one | `tests/staff-first-live.mjs` |
+| AC-E11.F3.10 | A ticket in the open staff view whose patient left call-back details | The ticket is read | It shows "Call back" with "Name and number hidden. Enter the desk code to see them."; the name and number are not on the page | `tests/open-view.cjs` |
 
 ### E11.F4 The per-browser key and who can read or change a ticket
 
@@ -719,10 +723,12 @@ As a patient, I want my question and phone number readable only by me and the cl
 | --- | --- | --- | --- | --- |
 | AC-E11.F4.1 | A browser opens the chat for the first time | It stores a ticket | It sends a private random key made once in that browser; the server keeps only a hash of it, and the hash is never returned | `tests/tickets-api-live.mjs` |
 | AC-E11.F4.2 | A ticket stored by one browser | The same browser asks for it with its key | It reads the ticket back; unknown fields were dropped | `tests/tickets-api-live.mjs` |
-| AC-E11.F4.3 | A ticket stored by one browser | Another browser that knows the ticket id and the patient id asks for it or posts to it | It gets nothing and cannot change the ticket; a request with no key is refused | `tests/tickets-api-live.mjs` |
-| AC-E11.F4.4 | Tickets from several devices are stored | The full list is asked for without the desk code, or with a guessed one | It is refused | `tests/tickets-api-live.mjs` |
+| AC-E11.F4.3 | A ticket stored by one browser | Another browser that knows the ticket id and the patient id asks for it or posts to it | It gets nothing and cannot change the ticket; a request with no key and no desk code goes on the visitor path (AC-E11.F4.7), which never reads the name or phone number | `tests/tickets-api-live.mjs`, `tests/open-view.cjs` |
+| AC-E11.F4.4 | Tickets from several devices are stored | The full list is asked for with a guessed desk code, or with no code at all | A guessed code is refused with 401; with no code only the open view comes back (AC-E11.F3.7), never a ticket older than 30 minutes, a name or a phone number | `tests/tickets-api-live.mjs`, `tests/open-view.cjs` |
 | AC-E11.F4.5 | A stored ticket | Staff answer it or the patient adds feedback | The stored question, bot reply, patient and owner never change; staff can answer tickets but cannot create them | `tests/sync.mjs` |
 | AC-E11.F4.6 | A chat's messages are stored | They are asked for | Only the browser that owns the chat, or staff with the desk code, can read them | `tests/store.cjs` |
+| AC-E11.F4.7 | No desk code and no browser key (the visitor path) | Tickets are posted to `/api/tickets` | Only tickets created or updated in the last 30 minutes are touched: up to 3 new staff replies per request, each with a new time, never a staff name and up to 2,000 characters, and the status may move forward to Answered or Closed; nothing else on the ticket changes and a visitor never creates a ticket | `tests/open-view.cjs` |
+| AC-E11.F4.8 | The visitor path | Tickets a visitor may not touch are posted, or one address sends more than 30 requests in a minute | The answer is 200 with the changed tickets in the open-view form and the others left out, never refused; past 30 a minute it is refused with 429 | `tests/open-view.cjs` |
 
 ### E11.F5 A staff reply reaching another device
 
@@ -735,6 +741,7 @@ As a patient, I want the clinic's reply on my own phone so that I do not have to
 | AC-E11.F5.3 | The shared list already holds 300 tickets | Staff reply to one | The reply still reaches the store within 30 seconds | `tests/sync-scale.mjs` |
 | AC-E11.F5.4 | A patient chat on the live link | A person replies from the staff page on another device, with the desk code entered there | The reply shows in the patient's chat | `tests/sync-wait-live.mjs` |
 | AC-E11.F5.5 | The same live path | The patient's ticket is read from the store every few seconds with this browser's key | Each change is seen: the reply reaching the store, then the chat | `tests/sync-watch-live.mjs` |
+| AC-E11.F5.6 | A patient asks in one browser on the live link; staff open the staff page in a fresh second browser with no desk code | Staff type a reply on that ticket | The ticket is listed there, the reply shows in the patient's chat within 5 seconds, and the status changes | `tests/two-browser-live.mjs` |
 
 ### E11.F6 A saved clinic file applying everywhere
 
@@ -744,7 +751,7 @@ As the clinic owner, I want one saved file for every device so that a patient's 
 | --- | --- | --- | --- | --- |
 | AC-E11.F6.1 | With the desk code entered | Staff press "Save clinic file" | The line under the editor says "Saved on this device. Sending it to every device..." and then "Saved for every device. The chat answers from this file from the very next question." | `tests/shared.mjs` |
 | AC-E11.F6.2 | A file was saved for every device | A patient on another device opens the chat or asks the next question | The chat reads the file from the server at start, when the tab comes back and before an answer, and answers from it | `tests/shared.mjs` |
-| AC-E11.F6.3 | No desk code is entered | Staff press "Save clinic file" | The line says "Saved on this device only. Enter the desk code at the top of the ticket list, then save again to share it with every device."; this device keeps its own file and the server's does not replace it; no request is sent to the server | `tests/shared.mjs` |
+| AC-E11.F6.3 | No desk code is entered | Staff press "Save clinic file" | The file is sent; the line says "Saved for every device for 2 hours. The chat answers from this file from the very next question. Save it with the desk code to keep it." and a patient in another browser gets answers from it | `tests/two-browser-live.mjs`, `tests/open-view.cjs` |
 | AC-E11.F6.4 | With the desk code entered | Staff press "Use the original file" | The line says "Back to the original clinic file, on every device." and the saved file is removed from the server | `tests/store.cjs` |
 | AC-E11.F6.5 | A patient sends an emergency message | The chat is about to answer | The answer never waits for the server's file; any other answer waits two seconds at most | checked by hand |
 
@@ -756,8 +763,8 @@ As a patient, I want to know my messages are not kept for ever.
 | --- | --- | --- | --- | --- |
 | AC-E11.F7.1 | A ticket or a chat message on the server | Seven days pass since it was made | It is deleted at the next write | checked by hand |
 | AC-E11.F7.2 | More tickets than the list holds | Staff with the desk code ask for the list | It holds the newest 300, newest first; a patient's own list holds 60 at most and a chat 400 messages | `tests/tickets-redis.cjs` |
-| AC-E11.F7.3 | A clinic file saved for every device | Time passes | It has no expiry; it stays until staff save another or press "Use the original file" | checked by hand |
-| AC-E11.F7.4 | The patient has sent a message and the server holds the chat | The fine print on the chat page is read | It says the messages are kept on the clinic's server for 7 days; before a message it claims nothing about storage | `tests/review-look.mjs` |
+| AC-E11.F7.3 | A clinic file saved for every device | Time passes | Saved with the desk code, it has no expiry and stays until staff save another or press "Use the original file"; saved with no code, it serves for 2 hours and then the shipped file returns | checked by hand |
+| AC-E11.F7.4 | The patient has sent a message and the server holds the chat | The fine print on the chat page is read | It says the messages are kept on the clinic's server for 7 days, and adds "For 30 minutes your questions also show on the clinic's staff page to anyone who opens it, without your name or phone number." (Hindi and Telugu say the same); before a message it claims nothing about storage | `tests/review-look.mjs` |
 
 ### E11.F8 When the store cannot be reached or the tab is in the background
 
@@ -783,7 +790,7 @@ As the clinic, I want the ticket route strict so that the shared list holds only
 | --- | --- | --- | --- | --- |
 | AC-E12.F1.1 | A browser with its key | It posts up to 20 tickets to `/api/tickets` | Each is cut to the known fields (question 1,000 characters, bot reply 6,000, up to 20 staff replies of 4,000) and stored | `tests/tickets-api-live.mjs` |
 | AC-E12.F1.2 | A ticket with a malformed id or status, or a body that is not JSON | It is posted | It is refused with 400 | `tests/tickets-api-live.mjs` |
-| AC-E12.F1.3 | No browser key, or one shorter than 16 characters | A ticket is posted or a patient's tickets are asked for | It is refused with 401; another browser's ticket is refused with 403 | `tests/tickets-api-live.mjs` |
+| AC-E12.F1.3 | No browser key, or one shorter than 16 characters | A patient's tickets are asked for, or a ticket is posted with a wrong desk code | It is refused with 401; another browser's ticket is refused with 403; a post with no key and no code at all goes on the visitor path (AC-E11.F4.7) | `tests/tickets-api-live.mjs`, `tests/open-view.cjs` |
 | AC-E12.F1.4 | A copy of a stored ticket arrives | It is merged | The status that is further along wins and the staff replies of both copies are kept | `tests/sync.mjs` |
 | AC-E12.F1.5 | One address | It sends more than 240 reads or 120 writes in a minute | The next is refused with 429 | `tests/sync.mjs` |
 
@@ -800,14 +807,15 @@ As a patient, I want my chat stored under my own key so that only I and the clin
 
 ### E12.F3 The clinic file route
 
-As the clinic owner, I want anyone to read the clinic file and only my staff to change it.
+As the clinic owner, I want anyone to read the clinic file, a change made without the desk code to last only two hours, and a lasting change only with the code.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F3.1 | Anyone | `/api/clinic` is read | It returns the saved file, or the shipped file when none is saved, and says which | `tests/store.cjs` |
-| AC-E12.F3.2 | No desk code, or a wrong one | A file is posted | The save is refused with 401; with no desk code set on the server it is refused with 403 | `tests/store.cjs` |
-| AC-E12.F3.3 | With the desk code sent | A file is posted | It is saved only if it is an object under 100,000 characters with a clinic name, address, phone and emergency phone, at least one line of hours, one named doctor and one service with a name and a price; a refusal answers 400 and names the part | `tests/store.cjs` |
+| AC-E12.F3.1 | Anyone | `/api/clinic` is read | It returns the saved file, or the shipped file when none is saved, and says which; it also says `open: true` when the file in use was saved with no code, and the file itself never carries that mark | `tests/store.cjs`, `tests/open-view.cjs` |
+| AC-E12.F3.2 | A wrong desk code | A file is posted | The save is refused with 401; a code sent while the server has no desk code set is refused with 403 | `tests/store.cjs` |
+| AC-E12.F3.3 | With the desk code sent, or with no code at all | A file is posted | It is saved only if it is an object under 100,000 characters with a clinic name, address, phone and emergency phone, at least one line of hours, one named doctor and one service with a name and a price; a refusal answers 400 and names the part | `tests/store.cjs` |
 | AC-E12.F3.4 | The store throws or cannot be reached | The file is read | The shipped file is still returned with 200; a save answers 502 | `tests/store.cjs` |
+| AC-E12.F3.5 | No desk code at all | A file is posted, or a reset | A good file is saved for every device and serves for 2 hours, then the shipped file returns; a reset puts the shipped file back for every device; one address is held to 20 such requests a minute, then 429 | `tests/open-view.cjs`, `tests/two-browser-live.mjs` |
 
 ### E12.F4 The model step on the server
 

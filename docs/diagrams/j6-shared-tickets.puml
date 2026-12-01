@@ -6,7 +6,6 @@ box "In the staff browser"
 participant "Staff page\n(staff/staff.js,\nsync.js)" as SP <<container>>
 end box
 box "Vercel functions"
-participant "api/health.js" as Health <<container>>
 participant "api/tickets.js" as Tix <<container>>
 end box
 database "Postgres\n(Neon)" as Store <<store>>
@@ -17,21 +16,28 @@ actor "Patient" as Patient <<person>>
 
 == Opening the staff page ==
 Staff -> SP : opens /staff
-SP -> Health : sync.js: GET /api/health\n(no desk code typed yet)
-alt the store is reachable
-  Health --> SP : the store is "postgres"
-else the store cannot be reached
-  note over SP, Health : the page says so and shows\nthe tickets kept in this browser
+SP -> Tix : sync.js: GET /api/tickets\n(no desk code typed yet)
+Tix -> Store : read the newest tickets
+Tix --> SP : the open view: every device's\ntickets of the last 30 minutes,\nwithout names or phone numbers
+alt this browser has tickets of its own
+  SP --> Staff : this browser's tickets in full, and\n"Enter the desk code to see\ntickets from every device."
+else this browser has none
+  SP --> Staff : the open view, and "<n> from other\ndevices in the last 30 minutes,\nwithout names or phone numbers."
 end
-SP --> Staff : this browser's tickets, and\n"Enter the desk code to see\ntickets from every device."
-note over SP, Staff : without the desk code the staff page\nshows this browser's tickets only
+note over SP, Tix : the open view is a snapshot taken when the page loads;\nevery 5 s it updates the tickets it shows but adds no new ones
+== A reply without the desk code ==
+Staff -> SP : types a reply on a ticket\nand presses "Send reply"
+SP -> Tix : sync.js: POST /api/tickets\n(no code, no key: the visitor path)
+Tix -> Store : on a ticket of the last 30 minutes:\nthe new replies (3 at most) and the\nstatus moved on to answered or closed
+Tix --> SP : the changed ticket,\nin the open-view form
+note over Tix, Store : a visitor never creates a ticket, never sees a name\nor a number, and sends 30 requests a minute at most
 == The desk code ==
 Staff -> SP : types the desk code\nand presses "Use code"
 SP -> Tix : sync.js: GET /api/tickets\n(with the desk code)
 Tix -> Tix : compares it with\nFRONTDESK_DESK_CODE
 alt the code matches
   Tix -> Store : read the newest tickets\nof every device
-  Tix --> SP : the list
+  Tix --> SP : every ticket in full
   SP --> Staff : "<n> from other devices";\nthe queue shows them,\nurgent first
 else wrong code (401), or none set on the server (403)
   note over SP, Tix : the page asks for the code again,\nor says the clinic has not set one
@@ -41,8 +47,12 @@ Patient -> Chat : asks a question\non a phone
 Chat -> Tix : sync.js: POST /api/tickets\n(the ticket, with\nthat browser's key)
 Tix -> Store : a row in the table tickets,\nowned by the hash of the key
 loop every 5 s while the page is open
-  SP -> Tix : sync.js: GET /api/tickets again,\nabout every five seconds
+  SP -> Tix : sync.js: GET /api/tickets again
   Tix --> SP : the list, now with\nthe new ticket
 end
-SP --> Staff : the new ticket\nappears in the queue
+alt the desk code is entered
+  SP --> Staff : the new ticket\nappears in the queue
+else no desk code
+  SP --> Staff : the queue keeps its snapshot;\na reload shows the new ticket
+end
 @enduml

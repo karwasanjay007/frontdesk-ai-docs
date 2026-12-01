@@ -1,6 +1,6 @@
 # FrontDesk AI: the data model
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 The server keeps the shared copy of everything that must reach more than one device: chat messages, tickets
 and the edited clinic file, in three Postgres tables on Neon. Each browser also keeps its own copy of its
@@ -13,20 +13,20 @@ tickets and of the clinic file, so a page draws at once and still works when the
 | What | Where exactly | Who can read it | How long it stays |
 | --- | --- | --- | --- |
 | Chat messages (each patient message, bot reply and staff reply) | Server: table `messages` | The browser that started the chat, with its private key; staff with the desk code | 7 days |
-| Tickets, shared copy | Server: table `tickets` | A patient's browser reads its own tickets, with its key and patient id; staff read every device's tickets with the desk code | 7 days |
-| The edited clinic file, shared copy | Server: table `clinic_data`, one row | Anyone can read it; only the desk code can save or reset it | Until staff press "Use the original file" |
+| Tickets, shared copy | Server: table `tickets` | A patient's browser reads its own tickets, with its key and patient id; staff read every device's tickets with the desk code; with no code, anyone reads every device's tickets of the last 30 minutes without the patient's name and phone number, staff names or the owner, and may add a staff reply or move the status on | 7 days |
+| The edited clinic file, shared copy | Server: table `clinic_data`, one row | Anyone can read it. The desk code saves or resets it; with no code at all, anyone can reset it or save it, marked open; a wrong code is refused | Saved with the desk code: until staff press "Use the original file". Saved with no code: served for 2 hours, then the shipped file is served |
 | The shipped clinic file | The static file `clinic-data.json` | Anyone | Always |
 | Tickets, this browser's copy | Browser: `localStorage` key `frontdesk.tickets` | That browser only | Until "Clear all tickets" or the site's data is cleared |
 | The clinic file, this device's copy | Browser: `localStorage` key `frontdesk.clinic` | That browser only | Until replaced by the server's copy or reset |
 | The browser's private key | Browser: `localStorage` key `frontdesk.synckey`; the server stores only its SHA-256 hash, as `owner` | That browser only | Until the site's data is cleared |
 | The desk code as typed | Browser: `sessionStorage` key `frontdesk.deskcode`; the real code is the server's `FRONTDESK_DESK_CODE` | That tab only | Until the tab closes |
 | Private staff notes | Browser: `localStorage` key `frontdesk.notes`; never sent | That browser only | Until removed |
-| The staff member's name, as typed | Browser: `localStorage` key `frontdesk.staffname`; also kept as `by` on each staff reply in the ticket | The name field: that browser only. On a reply: staff only; the server removes it from every ticket sent to a patient's browser | The field: until it is emptied. On a reply: as long as the ticket |
+| The staff member's name, as typed | Browser: `localStorage` key `frontdesk.staffname`; also kept as `by` on each staff reply in the ticket | The name field: that browser only. On a reply: staff with the desk code only; the server removes it from every ticket sent to a patient's browser or in the open view | The field: until it is emptied. On a reply: as long as the ticket |
 | Request counts | Server memory of one instance (or Redis when its variables are set) | Nobody | One minute |
 
 The browser keeps its own copy for three reasons: the chat shows a reply without waiting for the server, the
-staff page shows something without a desk code (this browser's own tickets), and both pages keep working when
-the store is slow or down.
+staff page in the browser that made a ticket shows it in full without a desk code, and both pages keep working
+when the store is slow or down.
 
 ## Which store the server uses
 
@@ -83,10 +83,13 @@ older than 7 days are deleted after every write.
 | Column | Type | Holds |
 | --- | --- | --- |
 | `id` | `INTEGER PRIMARY KEY CHECK (id = 1)` | Always 1: there is one row |
-| `data` | `JSONB NOT NULL` | The edited clinic file, under 100,000 characters |
+| `data` | `JSONB NOT NULL` | The edited clinic file, under 100,000 characters; a file saved with no desk code also holds `_open`, the time it was saved |
 | `updated_at` | `BIGINT NOT NULL` | Milliseconds since 1970 |
 
-A reset deletes the row, and the shipped file is used again.
+The `_open` mark never leaves the server: a read returns the file without it, with `open: true` beside it, and
+once the mark is more than 2 hours old the shipped file is returned instead. A save with the desk code carries
+no mark and has no time limit. A reset, with the desk code or with none, deletes the row, and the shipped file
+is used again.
 
 ## The browser's keys
 
@@ -126,14 +129,16 @@ One ticket is made per question. Its fields and limits are in
 
 A staff reply moves urgent and needs human to answered, and answered to closed. "Close ticket" sets closed.
 A staff reply holds its text, its time and, when the staff member typed a name, `by` with that name. `by` is
-for staff: the server removes it from every ticket it sends to a patient's browser.
+for staff: the server removes it from every ticket it sends to a patient's browser or in the open view.
+In the open view the server also empties `contactName` and `contactPhone`, and adds `contactHidden: true` to a
+ticket that had either. `contactHidden` is not stored: it is added only to what leaves the server.
 The staff page lists urgent first, then needs human, answered and closed, newest first within each.
 
 When a browser's copy and the server's copy of one ticket meet, they are merged: every staff reply of both is
 kept, the status further along wins, and a contact or feedback that either side has is kept. A reply's name is
 kept when the other copy of the same reply has none. The patient, the
 question, the bot's reply, the time it was made and the owner never change once stored. A new ticket belongs
-to the key that sent it; staff cannot create tickets.
+to the key that sent it; staff cannot create tickets, and nor can a request with no code and no key.
 
 ## The clinic file
 

@@ -21,11 +21,16 @@ Staff -> SP : opens a ticket,\ntypes in the reply\nbox and presses\n"Send reply"
 SP -> Core : FD.replyToTicket\n(ticket, text)
 Core --> SP : the reply is on the ticket\nin the staff browser;\n"Needs human" or "Urgent"\nbecomes "Answered"
 SP --> Staff : "Sent. The patient sees\nit in their chat."
-SP -> Tix : sync.js: POST /api/tickets\n(the ticket, with\nthe desk code)
-Tix -> Store : merged into the row\nin the table tickets
-note left of Store : every staff reply is kept;\nthe status further along wins
+alt the desk code is entered
+  SP -> Tix : sync.js: POST /api/tickets\n(the ticket, with\nthe desk code)
+  Tix -> Store : merged into the row\nin the table tickets
+  note left of Store : every staff reply is kept;\nthe status further along wins
+else no desk code (the open view)
+  SP -> Tix : sync.js: POST /api/tickets\n(no code, no key:\nthe visitor path)
+  Tix -> Store : on a ticket of the last\n30 minutes: the new reply\nand the status only
+end
 == In the patient's chat ==
-loop every 10 s while the chat is open
+loop every 2.5 s while the chat waits for a reply
   Chat -> Tix : sync.js: GET /api/tickets\n?patient=<id> (with\nthis browser's key)
   Tix -> Store : read this patient's tickets
   Tix --> Chat : the ticket with\nthe staff reply\n(no staff name)

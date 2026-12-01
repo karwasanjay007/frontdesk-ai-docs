@@ -1,6 +1,6 @@
 # FrontDesk AI: implementation plan
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 How to run the product, test it and release it, and the order it was built in. The parts are described in
 [the architecture](ARCHITECTURE.md) and the reasons for each in [the tech stack](TECH-STACK.md#choices).
@@ -21,7 +21,7 @@ Nothing needs to be set for the chat to answer. Each environment variable switch
 | --- | --- | --- |
 | `DATABASE_URL` | The shared store in Postgres | The Redis variables are tried next |
 | `KV_REST_API_URL` and `KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` | The shared store in Redis when `DATABASE_URL` is not set, and a request count shared by every server instance | With no store at all, tickets and the clinic file stay in this browser, and the chat and the staff page still work |
-| `FRONTDESK_DESK_CODE` | The staff list of tickets from every device, and saving the clinic file for every device | The staff page shows this browser's tickets only |
+| `FRONTDESK_DESK_CODE` | Every ticket from every device in full on the staff page, and a clinic file saved for every device with no time limit | The staff page shows the open staff view: every device's tickets of the last 30 minutes, without names or phone numbers, which can be answered; a clinic file saved without the code serves every device for 2 hours |
 | `OPENROUTER_API_KEY` | The AI model's rewording of an answer, and the two voice backups | Every answer is the rules' own text; voice uses the browser's own speech only |
 | `OPENROUTER_MODEL`, `OPENROUTER_AUDIO_MODEL`, `OPENROUTER_TTS_MODEL` | Another model for rewording, for voice in and for voice out | The models named in [the tech stack](TECH-STACK.md#choices) |
 | `FRONTDESK_CHAT_PER_MINUTE` | Another limit on rewording requests per caller per minute | 60 |
@@ -61,8 +61,10 @@ Two flags matter for the tests of the specification:
 `tests/desk-chat.mjs` also saves pictures of the page when `FD_SHOTS` is set.
 
 **Tests that only make sense on the live link.** `tests/sync-live.mjs`, `tests/sync-wait-live.mjs`,
-`tests/sync-watch-live.mjs` and `tests/tickets-api-live.mjs` use the real store; the wait and watch tests
-need a person to reply on the staff page while they run. They leave test tickets in the store, which are
+`tests/sync-watch-live.mjs`, `tests/tickets-api-live.mjs`, `tests/two-browser-live.mjs` and
+`tests/staff-first-live.mjs` use the real store; the wait and watch tests need a person to reply on the staff page
+while they run, and the two-browser test plays the patient in one browser and the staff in a second one with no
+desk code. They leave test tickets in the store, which are
 removed after the keeping time in [the data model](docs/data-model.md#where-data-is-kept).
 
 What to run when:

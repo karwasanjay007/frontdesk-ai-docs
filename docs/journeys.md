@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -18,17 +18,18 @@ Three things hold in every journey:
 - A question and its ticket are kept in the browser and also go to the clinic's server, where the store is
   Postgres. The chat never waits for the server: if a route is slow or down, the answer still appears.
 - Some staff steps need the desk code. The code is the clinic's own and is not in these documents. Without it
-  the staff page works, and shows only the tickets made in the same browser.
+  the staff page works: a browser with tickets of its own shows those; a browser with none shows every
+  device's tickets of the last 30 minutes, without names or phone numbers, and staff can reply to them.
 
 | Journey | Who | Needs the desk code |
 | --- | --- | --- |
 | J1 First visit and ask | Patient | no |
 | J2 Safety replies | Patient | no |
-| J3 Booking and call-back | Patient, then staff | only to see the ticket from another device |
-| J4 Asking for a person | Patient, then staff | only to see the ticket from another device |
-| J5 A staff reply reaches the chat | Staff, then patient | yes, across devices |
-| J6 Shared tickets and the desk code | Staff | yes |
-| J7 Editing the clinic file | Staff, then patient | yes, to save for every device |
+| J3 Booking and call-back | Patient, then staff | only to see the name and number from another device |
+| J4 Asking for a person | Patient, then staff | only for the name and number, or a ticket older than 30 minutes, from another device |
+| J5 A staff reply reaches the chat | Staff, then patient | only for a ticket older than 30 minutes, from another device |
+| J6 Shared tickets and the desk code | Staff | to see every ticket in full |
+| J7 Editing the clinic file | Staff, then patient | to keep a save for every device longer than 2 hours |
 | J8 Languages and voice | Patient | no |
 | J9 The run with the model blocked | Patient | no |
 
@@ -134,10 +135,17 @@ and asks for a number to call.
 10. The form is replaced by "Thank you, <name>. We will call <phone>."
 11. The ticket goes to the server.
 12. The server adds the row in `tickets`, and updates it when the name and number arrive.
-13. Staff open the staff page. On another device they first enter the desk code.
-14. The staff page asks the server for the tickets (`GET /api/tickets`) with the desk code.
-15. The server returns the tickets of every device.
+13. Staff open the staff page.
+14. With the desk code entered, the staff page asks the server for the tickets (`GET /api/tickets`) with the
+    code.
+15. The server returns the tickets of every device, in full.
 16. The ticket is in the list "To call back" with the name, the phone and "requested" with the time.
+17. On another device with no desk code, the staff page asks for the tickets with no code.
+18. The server returns the open view: the tickets of the last 30 minutes, with the name and the number left
+    out.
+19. The ticket shows "Call back" with "Name and number hidden. Enter the desk code to see them."
+
+In the browser that made the ticket, the staff page shows it in full with no desk code.
 
 When the clinic is closed, a note under the reply reads "We are closed right now and open ... Our team will
 call you back when we open."
@@ -166,8 +174,8 @@ A patient wants a member of the team, not a fact from the clinic file.
    call-back form is below it.
 8. The ticket goes to the server.
 9. The server saves it in the table `tickets`.
-10. On the staff page, staff choose the type "Asked for a person". On another device they enter the desk code
-    first.
+10. On the staff page, staff choose the type "Asked for a person". On another device with no desk code, the
+    ticket is in the queue when it is less than 30 minutes old, with the name and number hidden.
 11. The ticket shows as "Needs human" and is in the list "To call back".
 
 **What to check**
@@ -181,7 +189,8 @@ A patient wants a member of the team, not a fact from the clinic file.
 ![J5 A staff reply reaches the chat](diagrams/j5-staff-reply.svg)
 
 A member of staff answers a ticket and the patient reads the answer in the same chat, on whatever device they
-used. Across devices this needs the desk code on the staff page.
+used. Another browser can answer a ticket of the last 30 minutes with no desk code; an older ticket needs the
+code.
 
 1. On the staff page, open a ticket, type in the box "Reply to the patient. They see it in their chat." and
    press "Send reply".
@@ -189,22 +198,26 @@ used. Across devices this needs the desk code on the staff page.
 3. The ticket is updated in the staff browser. "Needs human" or "Urgent" becomes "Answered". A reply to an
    answered ticket makes it "Closed".
 4. Staff see "Sent. The patient sees it in their chat."
-5. The staff page sends the ticket to the server (`POST /api/tickets`) with the desk code.
+5. With the desk code entered, the staff page sends the ticket to the server (`POST /api/tickets`) with the
+   code.
 6. The server merges it into the stored ticket: every staff reply is kept and the status that is further along
    wins. The question and the assistant's reply never change.
-7. The patient's chat asks the server for its own tickets (`GET /api/tickets?patient=<id>`) with its browser
-   key. It asks every ten seconds for ten minutes after the patient's last message, then once a minute up to
-   half an hour.
-8. The server reads that patient's tickets.
-9. It returns the ticket with the staff reply. The name of the staff member who replied, if one was typed on
-   the staff page, is left out: it is for staff only.
-10. The chat merges it into the browser's own ticket and redraws.
-11. The patient sees the reply, headed "From the clinic team".
-12. The chat sends the staff reply to the server as a message, once.
-13. The server saves it in the table `messages`, so the stored chat holds all three voices.
+7. With no desk code, the staff page sends the ticket with no code and no key: the visitor path.
+8. The server takes only the new replies, at most three, and a status moved on to "Answered" or "Closed", and
+   only on a ticket of the last 30 minutes. A visitor never creates a ticket and never sets a staff name.
+9. The patient's chat asks the server for its own tickets (`GET /api/tickets?patient=<id>`) with its browser
+   key. While it waits for a reply it asks every 2.5 seconds, for ten minutes after the chat last sent a
+   change, then once a minute up to half an hour.
+10. The server reads that patient's tickets.
+11. It returns the ticket with the staff reply. The name of the staff member who replied, if one was typed on
+    the staff page, is left out: it is for staff only.
+12. The chat merges it into the browser's own ticket and redraws.
+13. The patient sees the reply, headed "From the clinic team".
+14. The chat sends the staff reply to the server as a message, once.
+15. The server saves it in the table `messages`, so the stored chat holds all three voices.
 
 With both pages open as two tabs of one browser, no desk code is needed: the reply goes from the staff tab to
-the chat tab through the browser, and steps 12 and 13 still run.
+the chat tab through the browser, and steps 14 and 15 still run.
 
 **What to check**
 
@@ -213,80 +226,105 @@ the chat tab through the browser, and steps 12 and 13 still run.
 - The ticket's badge on the staff page changes from "Needs human" to "Answered".
 - With a name typed in "Your name (optional)", the reply on the staff page shows "by" and the name; the chat
   still shows only "From the clinic team".
-- With the desk code, a question asked on a phone can be answered from a computer and the reply appears on the
-  phone within about ten seconds.
+- A question asked on a phone can be answered from a computer, with the desk code or from a fresh browser with
+  none, and the reply appears on the phone within about five seconds.
 
 ## J6 Shared tickets and the desk code
 
 ![J6 Shared tickets and the desk code](diagrams/j6-shared-tickets.svg)
 
-Staff at the front desk see the questions asked on every patient's device. This journey needs the desk code.
+Staff at the front desk see the questions asked on every patient's device. Without the desk code they see the
+recent ones without names or phone numbers, and can answer them; with the code they see every ticket in full.
 
 1. Open the staff page.
-2. With no desk code typed yet, the page asks only whether the server has a store (`GET /api/health`).
-3. The server answers that the store is Postgres.
-4. You see the tickets made in this browser, and the line "Enter the desk code to see tickets from every
-   device. Until then this page shows this browser's tickets."
-5. Type the code in the box "Desk code" and press "Use code".
-6. The page asks the server for the tickets with the code.
-7. The server compares the code with the one the clinic set in `FRONTDESK_DESK_CODE`.
-8. It reads the newest tickets of every device from the store.
-9. It returns the list.
-10. The line reads the number of tickets "from other devices", and the queue shows them: urgent first, then
+2. With no desk code typed yet, the page asks the server for the tickets (`GET /api/tickets`) with no code.
+3. The server reads the newest tickets from the store.
+4. It returns the open view: every device's tickets of the last 30 minutes, with the patient's name and phone
+   number left out, no staff names and no owner.
+5. In a browser that has tickets of its own (the chat and the staff page in one browser), you see those in
+   full, and the line "Enter the desk code to see tickets from every device. Until then this page shows this
+   browser's tickets." The page asks for no more.
+6. In a browser with none, you see the open view, and the line "N from other devices in the last 30 minutes,
+   without names or phone numbers. Reload the page to see newer ones. Enter the desk code to see every ticket
+   in full." The list is a snapshot taken when the page loads: every five seconds the page updates the tickets
+   it shows, their status and replies, but adds no new ones.
+7. Open a ticket of the open view, type a reply and press "Send reply".
+8. The page sends it with no code and no key: the visitor path.
+9. The server takes, on a ticket of the last 30 minutes only, the new replies (three at most, each up to 2,000
+   characters, never with a staff name) and a status moved on to "Answered" or "Closed". Nothing else on the
+   ticket changes, and a visitor never creates a ticket. It allows 30 such requests a minute from one address.
+10. It returns the changed ticket in the open-view form. The patient's chat shows the reply, as in the journey
+    before.
+11. Type the code in the box "Desk code" and press "Use code".
+12. The page asks the server for the tickets with the code.
+13. The server compares the code with the one the clinic set in `FRONTDESK_DESK_CODE`.
+14. It reads the newest tickets of every device from the store.
+15. It returns every ticket in full.
+16. The line reads the number of tickets "from other devices", and the queue shows them: urgent first, then
     needs human, answered, closed.
-11. A patient asks a question on a phone.
-12. The phone sends its ticket to the server with its own browser key.
-13. The server saves it, owned by the hash of that key.
-14. The staff page asks for the list again, about every five seconds.
-15. The server returns the list with the new ticket.
-16. The new ticket appears in the queue without a reload.
+17. A patient asks a question on a phone.
+18. The phone sends its ticket to the server with its own browser key.
+19. The server saves it, owned by the hash of that key.
+20. The staff page asks for the list again, about every five seconds.
+21. The server returns the list with the new ticket.
+22. With the desk code, the new ticket appears in the queue without a reload.
+23. Without it, the queue keeps its snapshot; a reload of the page shows the new ticket.
 
-A wrong code returns nothing and the page asks again. A patient's browser can read only its own tickets, and
-only with its own key. Unticking "Show tickets from all devices" takes the other devices' tickets out of this
-browser.
+A wrong code returns nothing and the page asks again; a code sent while the clinic has set none is refused,
+and the page says so. A patient's browser can read only its own tickets, and only with its own key. Unticking
+"Show tickets from all devices" takes the other devices' tickets out of this browser.
 
 **What to check**
 
-- Without the code: the page works and shows only this browser's tickets, with the request for the code.
-- With the code: the status line counts the tickets from other devices.
-- Ask a question on a second device: it appears on the staff page within a few seconds.
+- Without the code, in a fresh browser: the line counts the tickets "from other devices in the last 30
+  minutes", and a call-back shows "Name and number hidden. Enter the desk code to see them."
+- Without the code, reply to one of them: the reply reaches the patient's chat and the status changes.
+- With the code: the status line counts the tickets from other devices, with names and numbers.
+- Ask a question on a second device: with the code it appears on the staff page within a few seconds; without
+  it, it appears after a reload.
 
 ## J7 Editing the clinic file
 
 ![J7 Editing the clinic file](diagrams/j7-clinic-file-edit.svg)
 
 Staff change the clinic's information, for example a price, and every patient's chat answers from the new file
-from the next question. Saving for every device needs the desk code.
+from the next question. A save with the desk code stays; a save with no code serves every device for 2 hours.
 
 1. On the staff page, under "Clinic file", open "Edit with a form" and change a value, or change it in the
    JSON box. The form writes into the box as you type. Press "Save clinic file".
 2. The page checks that the text is valid JSON with the sections a clinic file needs, then saves it.
 3. The file is in use in the staff browser.
-4. The page sends the file to the server (`POST /api/clinic`) with the desk code.
-5. The server checks the code, then the file: a clinic with a name, address, phone and emergency phone, at
-   least one line of hours, one doctor and one priced service.
-6. It saves the file as the one row of the table `clinic_data`.
+4. The page sends the file to the server (`POST /api/clinic`), with the desk code when one is entered.
+5. The server checks the code, if one was sent, then the file: a clinic with a name, address, phone and
+   emergency phone, at least one line of hours, one doctor and one priced service.
+6. With the right desk code, it saves the file as the one row of the table `clinic_data`.
 7. It answers that the file is saved.
 8. The line under the editor reads "Saved for every device. The chat answers from this file from the very next
    question."
-9. A patient, on any device, asks a question.
-10. Before answering, the chat asks the server for the clinic file. The answer waits two seconds at most.
-11. The server reads the saved file.
-12. It returns it.
-13. The chat takes the new file into use and the rules engine answers from it.
-14. The answer holds the new value.
-15. To go back, staff press "Use the original file".
-16. The page sends the reset to the server with the desk code.
-17. The server deletes the saved row, so the file shipped with the app is used again.
-18. The line reads "Back to the original clinic file, on every device."
+9. With no desk code, it saves the file in the same row, marked open with the time it was saved. The mark never
+   leaves the server. It allows 20 such saves or resets a minute from one address.
+10. It answers that the file is saved and open.
+11. The line reads "Saved for every device for 2 hours. The chat answers from this file from the very next
+    question. Save it with the desk code to keep it."
+12. A patient, on any device, asks a question.
+13. Before answering, the chat asks the server for the clinic file. The answer waits two seconds at most.
+14. The server reads the saved file.
+15. It returns it. A file saved with no code more than 2 hours ago gives way to the file shipped with the app.
+16. The chat takes the new file into use and the rules engine answers from it.
+17. The answer holds the new value.
+18. To go back, staff press "Use the original file".
+19. The page sends the reset to the server, with the desk code or with none.
+20. The server deletes the saved row, so the file shipped with the app is used again.
+21. The line reads "Back to the original clinic file, on every device."
 
-Without the desk code the save still works in that browser, without a request to the server, and the line reads "Saved on this device only.
-Enter the desk code at the top of the ticket list, then save again to share it with every device." A file the
-server refuses is not saved anywhere: the line starts "Not saved:" and names the part that is wrong.
+A wrong desk code keeps the save in that browser only, and the line reads "Saved on this device only. Enter the
+desk code at the top of the ticket list, then save again to share it with every device." A file the server
+refuses is not saved anywhere: the line starts "Not saved:" and names the part that is wrong.
 
 **What to check**
 
 - Change a price, save, then ask for that price in the chat: the answer has the new price.
+- Save with no desk code, then ask for that price on another device: the answer has the new price too.
 - Break the JSON (delete a bracket) and save: "This is not valid JSON:" and nothing changes.
 - Press "Use the original file" and ask again: the first price is back.
 

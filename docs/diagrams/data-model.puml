@@ -110,7 +110,13 @@ note right of tickets
   reads rows whose owner is the SHA-256
   hash of its key and whose patient is its
   patient id; staff read every row with
-  the desk code. owner never leaves.
+  the desk code. With no code, anyone
+  reads the rows of the last 30 minutes
+  without the name, the number or staff
+  names. owner never leaves.
+  <b>Derived, never stored:</b> contactHidden,
+  added to a ticket sent out with its
+  name and number left out.
   <b>Retention:</b> rows older than 7 days
   are deleted after every write.
 end note
@@ -130,10 +136,13 @@ note right of clinic
   One row at most. <b>data</b> is the edited
   clinic file, under 100,000 characters,
   checked before it is saved. Anyone may
-  read it; only the desk code saves or
-  resets it. A reset deletes the row and
-  the shipped clinic-data.json is used.
-  No expiry.
+  read it. Saved with the desk code it has
+  no expiry. Saved with no code it carries
+  _open, the time it was saved, which never
+  leaves the server; after 2 hours the
+  shipped file is served. A reset deletes
+  the row and the shipped clinic-data.json
+  is used.
 end note
 
 note right of rm

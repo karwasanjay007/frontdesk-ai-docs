@@ -1,13 +1,14 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
 from the clinic's own file, opens a ticket for it and hands anything it must not answer to a person. A
 language model may reword a file answer, and a guard checks its wording against the file. Messages, tickets
-and the edited clinic file are kept in Postgres on the server, so staff on any device see every patient's
-questions; each browser also keeps its own copy
+and the edited clinic file are kept in Postgres on the server, so staff on any device see the patients'
+questions: the last 30 minutes without names or numbers with no code, every ticket in full with the clinic's
+desk code. Each browser also keeps its own copy
 ([where data is kept](docs/data-model.md#where-data-is-kept)).
 
 ## Context
@@ -60,7 +61,7 @@ reach OpenRouter.
 | `compact.js` | The "+" menu, and on a phone the strip with language, theme and emergency |
 | `callback-ask.js` | One line above the call-back form while no phone number is known |
 | `mark-link.js` | The brand mark in the top bar opens `https://sai4b.com` in a new tab |
-| `sync.js` | Mirrors tickets to `/api/tickets`; the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
+| `sync.js` | Mirrors tickets to `/api/tickets`; on the staff page, the open view without a code, the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
 | `shared.js` | The clinic file from `/api/clinic`, messages to `/api/messages`; exposes `window.FDShared` |
 | `styles.css`, `brand.css`, `layout.css`, `compact.css` | Base styles; brand palette and fonts; the wide layout; the phone chat and the desktop composer |
 | `clinic-data.json` | The shipped clinic file |
@@ -73,9 +74,9 @@ reach OpenRouter.
 | `api/_store.js` | Not a route. Chooses the store, creates the tables, reads and writes tickets, messages and the clinic file, counts requests |
 | `api/health.js` | Says whether the store answers and whether a model key is set |
 | `api/chat.js` | The wording step: one model call, then the guard |
-| `api/tickets.js` | Reads and merges tickets |
+| `api/tickets.js` | Reads and merges tickets; gives the open view of the last 30 minutes to a caller with no code |
 | `api/messages.js` | Stores and lists a chat's messages |
-| `api/clinic.js` | Returns the clinic file in use; saves or resets it |
+| `api/clinic.js` | Returns the clinic file in use; saves or resets it, for 2 hours when saved with no code |
 | `api/transcribe.js` | Backup voice input: a recorded clip to text |
 | `api/tts.js` | Backup voice for Listen: a reply to audio |
 | `package.json`, `VERSION`, `.vercelignore` | One dependency (`@neondatabase/serverless`), Node 20 or later; the version number; what stays off the site |
@@ -92,9 +93,23 @@ Every JSON reply carries `Cache-Control: no-store`. Limits are per caller addres
 | --- | --- | --- | --- |
 | `/api/health` | GET | Anyone | None |
 | `/api/chat` | GET (warm-up), POST | Anyone | 60 POST, or `FRONTDESK_CHAT_PER_MINUTE` |
-| `/api/tickets` | GET, POST | A browser with its key (`x-patient-key`) for its own tickets; the desk code (`x-desk-code`) for every device's | 240 GET, 120 POST |
+| `/api/tickets` | GET, POST | A browser with its key (`x-patient-key`) for its own tickets; the desk code (`x-desk-code`) for every device's in full; anyone with no code for the open view (below) | 240 GET, 120 POST; 30 POST with no code |
 | `/api/messages` | GET, POST | A browser with its key; the desk code may read | 240 GET, 120 POST |
-| `/api/clinic` | GET, POST | GET anyone; POST the desk code only | 240 GET, 120 POST |
+| `/api/clinic` | GET, POST | GET anyone; POST anyone, kept with the desk code and for 2 hours with no code | 240 GET, 120 POST; 20 POST with no code |
+
+A wrong desk code is refused with 401, and a code sent while the server has none set with 403.
+
+**The open view.** A GET of `/api/tickets` with no desk code and no browser key answers
+`{ "view": "open", "tickets": [...] }`: every device's tickets created or changed in the last 30 minutes, with
+`contactName` and `contactPhone` emptied (such a ticket carries `contactHidden: true`), no staff name on a reply
+and no owner hash. A POST with neither code nor key may change only those tickets: up to 3 new staff replies per
+request, each with no staff name and at most 2,000 characters, and the status moved forward to `answered` or
+`closed`. It never creates a ticket, and tickets it may not touch are left out of the answer, not refused.
+
+**A clinic save with no code.** A POST of `/api/clinic` with no desk code is checked like any save (a bad file is
+400 and names the part) and then serves every device for 2 hours, after which the shipped file returns; a reset
+with no code puts the shipped file back for every device. GET adds `open: true` while such a file is in use. A
+save with the desk code stays until it is changed.
 | `/api/transcribe` | GET, POST | Anyone | None |
 | `/api/tts` | GET, POST | Anyone | None |
 
@@ -112,6 +127,9 @@ The request and reply of the wording route are in [the wording route](docs/schem
    `shared.js` sends the question and the reply to `/api/messages`.
 4. Before an answer, `shared.js` fetches the clinic file from `/api/clinic`, waiting 2 seconds at most. An
    emergency never waits.
+5. While the chat waits for a reply, `sync.js` asks for its tickets every 2.5 seconds for 10 minutes after its
+   last change, then once a minute up to 30 minutes. The staff page asks every 5 seconds. In the open view it
+   keeps the tickets it showed when the page loaded up to date and adds no new ones until the page is reloaded.
 
 The step-by-step flows, each with its diagram, are in [the journeys](docs/journeys.md).
 
@@ -127,7 +145,7 @@ technology was chosen is in [the tech stack](TECH-STACK.md#choices).
 | Environment variable | Use |
 | --- | --- |
 | `DATABASE_URL` | The Postgres store. When set, it is the store. |
-| `FRONTDESK_DESK_CODE` | The clinic's desk code. Empty means nobody can read every device's tickets or save the clinic file for all. |
+| `FRONTDESK_DESK_CODE` | The clinic's desk code. Empty means nobody can read every device's tickets in full or keep a clinic file beyond 2 hours; the open view still works. |
 | `OPENROUTER_API_KEY` | The model key. Without it the three model routes answer 200 with no text or audio and the reason "no key", and the chat uses the engine's own text. |
 | `OPENROUTER_MODEL`, `OPENROUTER_AUDIO_MODEL`, `OPENROUTER_TTS_MODEL` | Optional model ids for wording, transcription and speech |
 | `FRONTDESK_CHAT_PER_MINUTE` | Optional request limit for `/api/chat` |
@@ -143,8 +161,11 @@ ticket list and under the clinic file editor.
   is in the code or in a reply.
 - A browser proves itself with a private key it makes once. The server stores only the SHA-256 hash of that
   key as the owner of a ticket or chat. The desk code is compared in constant time over hashes.
-- A patient's browser can read and change only its own tickets and chat. Staff need the desk code to see
-  every device's tickets, and to save or reset the clinic file for all. Staff cannot create tickets.
+- A patient's browser can read and change only its own tickets and chat. Anyone who opens the staff page
+  without the desk code sees every device's tickets of the last 30 minutes, without names, phone numbers or
+  staff names, and may reply to them and move their status forward; the patient's small print says so once
+  the server holds the chat. The desk code shows every ticket in full. A clinic file saved without the code
+  serves every device for 2 hours; with the code it stays. Staff cannot create tickets.
 - The model receives the draft answer, its facts and the clinic file, not the patient's message. OpenRouter
   (`openrouter.ai`) is called from the server only, with `https://frontdesk-ai.vercel.app` as the referer
   header.

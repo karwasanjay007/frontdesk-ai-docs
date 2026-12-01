@@ -1,6 +1,6 @@
 # FrontDesk AI: product requirements
 
-This page describes version 1.7.6, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 FrontDesk AI is the front desk of a dental clinic as a patient chat. A patient asks a question and gets an
 answer taken only from the clinic's own file. Anything the file cannot answer, and every emergency, goes to a
@@ -88,7 +88,7 @@ are.
 | I can fill the reply box with a ready-made reply and still press Send myself | Staff page and queue tools |
 | I can keep a private note on a ticket that the patient never sees | Staff page and queue tools |
 | Each ticket has a number, and an open ticket shows the patient's chat so far | Tickets |
-| With the clinic's desk code I see and answer tickets from every patient's device | Tickets and clinic file shared across devices |
+| On any browser, without the desk code, I see and answer every device's tickets of the last 30 minutes, without the patient's name or phone number; with the clinic's desk code I see every ticket in full | Tickets and clinic file shared across devices |
 | My reply or a patient's question is sent even when the tab goes to the background | Tickets and clinic file shared across devices |
 | I can clear all tickets with one press and undo it | Staff page and queue tools |
 
@@ -98,7 +98,7 @@ are.
 | --- | --- |
 | The same product works for another clinic or booking-based business by changing the file | Clinic file editing |
 | I can edit the clinic file through a form instead of raw text | Clinic file editing |
-| A saved clinic file reaches every device, and a file with a part missing is refused with the part named | Clinic file editing |
+| A saved clinic file reaches every device (for 2 hours when saved without the desk code, with no limit when saved with it), and a file with a part missing is refused with the part named | Clinic file editing |
 | I can give the assistant a name and set my own quick replies in the clinic file | Clinic file editing |
 | I see the queue at a glance as figures, and can export the tickets as a CSV file | Staff page and queue tools |
 | Tickets, messages and the clinic file are kept in one shared store, and every page still works when the store cannot be reached | Tickets and clinic file shared across devices |
@@ -111,7 +111,7 @@ are.
 | Booking into a diary, with a slot confirmed by the chat | The clinic file says booking is confirmed by the team. The chat passes the request on and never confirms a slot |
 | Patient accounts and logins | A patient should be able to ask at once. A browser is recognised by a private key it holds, not by a sign-in |
 | Named staff accounts | There is one shared desk code for the clinic |
-| A sign-in in front of the staff page | The specification has /staff open directly. Only the list from every device asks for the desk code |
+| A sign-in in front of the staff page | The specification has /staff open directly. Without the desk code it shows the last 30 minutes of tickets without names or phone numbers; only every ticket in full asks for the desk code |
 | Deciding how serious a symptom is | The specification forbids medical advice. The fixed emergency and symptom rules stay; a dentist decides |
 | Messages sent to patients by text message or WhatsApp from the staff page | It needs a business account and the patient's consent |
 | Reports for the owner beyond the figures and the CSV export | Not asked for |

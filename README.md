@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.7.5, the version on the live link.
+This page describes version 1.7.7.0, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -12,7 +12,7 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
-| Versions | 1.7.6.1 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.7.7.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -24,7 +24,7 @@ No sign-in is needed. Open the live link in another tab.
 4. Tap **Staff page** in the top bar. It opens in a new tab of the same browser and lists the tickets of this browser: Urgent first, then Needs human, then Answered, each with a ticket number and its age. Open the Invisalign ticket, type in the box "Reply to the patient. They see it in their chat." and press **Send reply**. The page says "Sent. The patient sees it in their chat.", the ticket moves to Answered, and the reply shows in the chat tab under "From the clinic team".
 5. Back in the chat, choose **HI** or **TE** in the language box. The whole page changes language. Ask about Saturday again and press **Listen** under the reply to hear it.
 
-How the staff step works today: without the desk code the staff page shows the tickets of this browser only, which is why step 4 uses the same browser. Once the clinic's desk code is entered in the box "Desk code" at the top of the ticket list, the page shows the tickets of every device.
+How the staff page chooses what to show: a browser that has tickets of its own, like the one in step 4, shows those. Opened in another browser or on another device, with no code, it shows every device's tickets of the last 30 minutes as they stood when the page loaded, without names or phone numbers; a reply typed there still reaches the patient's chat, and reloading the page brings newer tickets. Once the clinic's desk code is entered in the box "Desk code" at the top of the ticket list, the page shows every ticket in full.
 
 ### Seven questions to try, with the reply to expect
 
@@ -73,7 +73,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 | Optional 3 | Tickets show their age and are listed by priority | Yes |
 | Optional 4 | Staff can edit the clinic file | Yes |
 | Optional 5 | Quick-reply buttons | Yes, seven |
-| Optional 6 | Replies follow a staff edit of the clinic file | Yes, on every device from the next question |
+| Optional 6 | Replies follow a staff edit of the clinic file | Yes, on every device from the next question; kept with the desk code, for 2 hours without it |
 | Quality | Readable in light and in dark | Yes |
 
 ### Beyond the specification: for the patient
@@ -101,7 +101,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| N/A | Tickets shared across devices: staff on any device see and answer every device's tickets | Yes, with the clinic's desk code |
+| N/A | Tickets shared across devices: staff on any device see and answer every device's tickets | Yes. In any browser with no code: the last 30 minutes, without names or phone numbers. With the clinic's desk code: every ticket in full |
 | N/A | Ticket numbers, and the patient's whole chat inside the open ticket | Yes |
 | N/A | Search, filter by status and by type, sort | Yes |
 | N/A | The queue at a glance: open now, urgent, over 2 hours, answered, average wait, helpful or not | Yes |
@@ -141,7 +141,7 @@ The acceptance criteria and the test behind each row are in [the epics](docs/epi
 
 - **What is kept.** Each question with its reply as a ticket, every message of the chat, and a name and phone number only if the patient chooses to leave them for a call back. The chat asks patients not to type medical records.
 - **Where.** On the clinic's server in Postgres, and a working copy in the patient's own browser. A private staff note stays in the staff member's browser and is never sent. A staff member's name, if they type one, stays in their browser and is kept on each reply they send for staff to read; the server removes it from every ticket it gives a patient's browser, so a patient never receives it. The full table is in [the data model](docs/data-model.md#where-data-is-kept).
-- **Who can read it.** A patient's tickets and chat can be read only from the browser that made them, which holds a private key the server stores only as a hash, or by staff who enter the clinic's desk code. A ticket number or a patient id alone opens nothing. Until the clinic sets a desk code, nobody can list every device's tickets.
-- **How long.** Tickets and messages are deleted from the server after 7 days. The clinic file saved by staff stays until staff change it or put the original back.
+- **Who can read it.** A patient's tickets and chat can be read in full only from the browser that made them, which holds a private key the server stores only as a hash, or by staff who enter the clinic's desk code. For 30 minutes a patient's questions and replies also show on the staff page to anyone who opens it, without the patient's name or phone number; the chat's small print says so. A ticket number or a patient id alone opens nothing. Until the clinic sets a desk code, nobody can list every device's tickets in full.
+- **How long.** Tickets and messages are deleted from the server after 7 days. A clinic file saved with the desk code stays until staff change it or put the original back; one saved without the code serves for 2 hours, then the shipped file returns.
 - **What the model sees.** Only the answer the rules drafted and the clinic file, never the patient's message. The model key stays on the server.
 - **Voice.** Speaking uses the browser's own speech service. Only if that fails does a short clip, about 30 seconds at most, go to the server to be turned into text. Listen sends the reply's text to a server voice only when the browser has no voice for the language.

@@ -19,31 +19,31 @@ actor "Patient" as Patient <<person>>
 Staff -> SP : changes a value under\n"Edit with a form" or in\nthe JSON box, then presses\n"Save clinic file"
 SP -> Core : FD.validateClinic,\nthen FD.saveClinic
 Core --> SP : the file is in use\nin the staff browser
-alt no desk code in this tab
-  SP --> Staff : "Saved on this device only."\n(no request is sent)
-else a desk code is entered
-SP -> Clinic : shared.js: POST /api/clinic\n(the file, with the desk code)
-Clinic -> Clinic : checks the desk code,\nthen the shape of the file
-alt the code and the file are right
+SP -> Clinic : shared.js: POST /api/clinic\n(the file, with the desk code\nwhen one is entered)
+Clinic -> Clinic : checks the desk code, if any,\nthen the shape of the file
+alt the right desk code and a right file
   Clinic -> Store : the one row of\nthe table clinic_data
   Clinic --> SP : 200
   SP --> Staff : "Saved for every device.\nThe chat answers from this\nfile from the very next question."
+else no desk code and a right file
+  Clinic -> Store : the one row, marked open\n(the mark never leaves the server)
+  Clinic --> SP : 200, open
+  SP --> Staff : "Saved for every device for 2 hours.\nThe chat answers from this file from\nthe very next question. Save it with\nthe desk code to keep it."
 else wrong code (401) or a bad file (400)
-  note over SP, Clinic : nothing is saved on the server;\nthe page says why
-end
+  note over SP, Clinic : nothing is saved on the server; a bad file\nis saved nowhere, a wrong code keeps the\nsave on this device only; the page says why
 end
 == The next question ==
 Patient -> Chat : asks a question
 Chat -> Clinic : shared.js: GET /api/clinic\n(the answer waits\ntwo seconds at most)
 Clinic -> Store : read the saved file
-Clinic --> Chat : the saved file
+Clinic --> Chat : the saved file; an open\nfile older than 2 hours\ngives way to the shipped one
 Chat -> Core : FD.saveClinic, then\nFD.answer from the new file
 Chat --> Patient : the answer holds\nthe new value
 note over Core, Chat : the chat answers from the file it holds\nwhen the server is slower than two seconds
 == Back to the original ==
 opt the staff member presses "Use the original file"
   Staff -> SP : presses "Use the\noriginal file"
-  SP -> Clinic : shared.js: POST /api/clinic\n(reset, with the desk code)
+  SP -> Clinic : shared.js: POST /api/clinic\n(reset, with the desk code\nor with none)
   Clinic -> Store : the saved row\nis deleted
   SP --> Staff : "Back to the original\nclinic file, on every device."
 end
