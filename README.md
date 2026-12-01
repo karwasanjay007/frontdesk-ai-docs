@@ -12,7 +12,7 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
-| Versions | 1.7.7.1 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.7.7.2 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 

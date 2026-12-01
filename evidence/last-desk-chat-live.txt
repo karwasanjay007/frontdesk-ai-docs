@@ -18,7 +18,7 @@ PASS 1024x768 light arrow keys move between the items | mic then new-chat
 PASS 1024x768 light Escape closes the menu and returns focus to "+" | compose-plus
 PASS 1024x768 light Space on "+" opens the menu
 PASS 1024x768 light a tap outside closes the menu
-PASS 1024x768 light the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
+PASS 1024x768 light the emergency number reads in the sentence, no pill border, tap area 44 px | {"h":45,"border":0,"shown":true}
 PASS 1024x768 light the note under the pill is one short line | 48 px
 PASS 1024x768 light no sideways scroll | 0
 PASS 1024x768 light answers sit on the page without a card | 3
@@ -54,7 +54,7 @@ PASS 1280x800 light arrow keys move between the items | mic then new-chat
 PASS 1280x800 light Escape closes the menu and returns focus to "+" | compose-plus
 PASS 1280x800 light Space on "+" opens the menu
 PASS 1280x800 light a tap outside closes the menu
-PASS 1280x800 light the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
+PASS 1280x800 light the emergency number reads in the sentence, no pill border, tap area 44 px | {"h":45,"border":0,"shown":true}
 PASS 1280x800 light the note under the pill is one short line | 48 px
 PASS 1280x800 light no sideways scroll | 0
 PASS 1280x800 light answers sit on the page without a card | 3
@@ -94,7 +94,7 @@ PASS 1440x900 light arrow keys move between the items | mic then new-chat
 PASS 1440x900 light Escape closes the menu and returns focus to "+" | compose-plus
 PASS 1440x900 light Space on "+" opens the menu
 PASS 1440x900 light a tap outside closes the menu
-PASS 1440x900 light the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
+PASS 1440x900 light the emergency number reads in the sentence, no pill border, tap area 44 px | {"h":45,"border":0,"shown":true}
 PASS 1440x900 light the note under the pill is one short line | 48 px
 PASS 1440x900 light no sideways scroll | 0
 PASS 1440x900 light answers sit on the page without a card | 3
@@ -130,7 +130,7 @@ PASS 1024x768 dark arrow keys move between the items | mic then new-chat
 PASS 1024x768 dark Escape closes the menu and returns focus to "+" | compose-plus
 PASS 1024x768 dark Space on "+" opens the menu
 PASS 1024x768 dark a tap outside closes the menu
-PASS 1024x768 dark the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
+PASS 1024x768 dark the emergency number reads in the sentence, no pill border, tap area 44 px | {"h":45,"border":0,"shown":true}
 PASS 1024x768 dark the note under the pill is one short line | 48 px
 PASS 1024x768 dark no sideways scroll | 0
 PASS 1024x768 dark answers sit on the page without a card | 3
@@ -166,7 +166,7 @@ PASS 1280x800 dark arrow keys move between the items | mic then new-chat
 PASS 1280x800 dark Escape closes the menu and returns focus to "+" | compose-plus
 PASS 1280x800 dark Space on "+" opens the menu
 PASS 1280x800 dark a tap outside closes the menu
-PASS 1280x800 dark the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
+PASS 1280x800 dark the emergency number reads in the sentence, no pill border, tap area 44 px | {"h":45,"border":0,"shown":true}
 PASS 1280x800 dark the note under the pill is one short line | 48 px
 PASS 1280x800 dark no sideways scroll | 0
 PASS 1280x800 dark answers sit on the page without a card | 3
@@ -202,7 +202,7 @@ PASS 1440x900 dark arrow keys move between the items | mic then new-chat
 PASS 1440x900 dark Escape closes the menu and returns focus to "+" | compose-plus
 PASS 1440x900 dark Space on "+" opens the menu
 PASS 1440x900 dark a tap outside closes the menu
-PASS 1440x900 dark the emergency number is a visible pill, 44 px, with its border | {"h":44,"border":1,"shown":true}
+PASS 1440x900 dark the emergency number reads in the sentence, no pill border, tap area 44 px | {"h":45,"border":0,"shown":true}
 PASS 1440x900 dark the note under the pill is one short line | 48 px
 PASS 1440x900 dark no sideways scroll | 0
 PASS 1440x900 dark answers sit on the page without a card | 3

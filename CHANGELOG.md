@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.7.1 | 1 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.7.2 | 2 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.7.1 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.7.2 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -31,6 +31,13 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.7.7.2 (2 December 2026)
+
+- From 768 px wide, the emergency number in the note under the message box reads as part of the sentence, at the
+  note's own size, bold and red; its tap area is still 44 px tall. On a phone it stays its own call button.
+- The staff page's "Where tickets are kept" names the case of the chat and the staff page as two tabs of one
+  browser again.
 
 ## Version 1.7.7.1 (1 December 2026)
 

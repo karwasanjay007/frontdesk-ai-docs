@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.7.1, the version on the live link.
+This page describes version 1.7.7.2, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
