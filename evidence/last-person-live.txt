@@ -61,7 +61,7 @@ PASS unchanged: क्या आप हिंदी बोलते हैं? -
 PASS unchanged: మీరు తెలుగు మాట్లాడతారా? -> answer (expected answer)
 PASS unchanged: What time do you open on Saturday? -> answer (expected answer)
 PASS en: seven quick replies, none ends in "not sure", the seventh asks for a person | Timings, Prices, Doctors, Insurance, Location, Book a visit, Talk to a person
-PASS hi: seven quick replies, none ends in "not sure", the seventh asks for a person | समय, कीमत, डॉक्टर, बीमा, पता, बुक करें, व्यक्ति से बात
+PASS hi: seven quick replies, none ends in "not sure", the seventh asks for a person | समय, कीमत, डॉक्टर, बीमा, पता, बुक करें, किसी व्यक्ति से बात करें
 PASS te: seven quick replies, none ends in "not sure", the seventh asks for a person | సమయాలు, ధరలు, డాక్టర్లు, బీమా, చిరునామా, బుక్ చేయండి, సిబ్బందితో మాట్లాడండి
 PASS the clinic's own quick replies replace the standard ones; an empty question is dropped | Braces, Is parking free?, Where are you located?
 PASS the assistant introduces itself by the name in the file

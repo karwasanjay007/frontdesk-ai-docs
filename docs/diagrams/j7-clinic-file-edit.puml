@@ -19,6 +19,9 @@ actor "Patient" as Patient <<person>>
 Staff -> SP : changes a value under\n"Edit with a form" or in\nthe JSON box, then presses\n"Save clinic file"
 SP -> Core : FD.validateClinic,\nthen FD.saveClinic
 Core --> SP : the file is in use\nin the staff browser
+alt no desk code in this tab
+  SP --> Staff : "Saved on this device only."\n(no request is sent)
+else a desk code is entered
 SP -> Clinic : shared.js: POST /api/clinic\n(the file, with the desk code)
 Clinic -> Clinic : checks the desk code,\nthen the shape of the file
 alt the code and the file are right
@@ -27,6 +30,7 @@ alt the code and the file are right
   SP --> Staff : "Saved for every device.\nThe chat answers from this\nfile from the very next question."
 else wrong code (401) or a bad file (400)
   note over SP, Clinic : nothing is saved on the server;\nthe page says why
+end
 end
 == The next question ==
 Patient -> Chat : asks a question

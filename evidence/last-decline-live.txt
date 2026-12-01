@@ -1,0 +1,7 @@
+PASS chat.js: no key is a 200 decline with no text or audio | 200 {"text":null,"declined":"no key"}
+PASS chat.js: a wrong method is still refused with 405 | 405
+PASS tts.js: no key is a 200 decline with no text or audio | 200 {"audio":null,"declined":"no key"}
+PASS tts.js: a wrong method is still refused with 405 | 405
+PASS transcribe.js: no key is a 200 decline with no text or audio | 200 {"text":null,"declined":"no key"}
+PASS transcribe.js: a wrong method is still refused with 405 | 405
+ALL PASS (6 checks)

@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.5.1, the version on the live link.
+This page describes version 1.7.6.1, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -21,7 +21,7 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 
 | Test | What it covers | Result |
 | --- | --- | --- |
-| brief | Every "Done when" of the specification, in order | ALL PASS, 29 checks, both ways |
+| brief | Every "Done when" of the specification, in order, and no failed request in the browser log | ALL PASS: 30 checks with the model, 29 with it blocked, 31 with the key removed and the model blocked |
 | questions | The specification's eight practice questions | ALL PASS, 16 checks, both ways |
 | `bonus.mjs` | The six optional features | ALL PASS, 15 checks, both ways |
 | audit | The same questions asked many ways, in three languages | 47 PASS lines both ways; the closing line reads "ALL PASS (0 checks)" |
@@ -29,7 +29,7 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | emergency | Bleeding said other ways: number first, one urgent ticket | ALL PASS, 12 checks |
 | i18n | The language box end to end, Listen, New chat | ALL PASS, 11 checks, both ways |
 | voice | Speaking a question through the recorded-clip backup | ALL PASS, 2 checks |
-| person | Asking for a person; the clinic's own assistant name and quick replies | ALL PASS, 16 checks |
+| person | Asking for a person; the clinic's own assistant name and quick replies | ALL PASS, 76 checks |
 | callback | Call-back details with a country code; a too-short number refused | ALL PASS, 8 checks |
 | order | Two quick questions answered in the order sent | ALL PASS, 5 checks |
 | controls | Theme button, skip link, the mixed question with the model blocked | ALL PASS, 20 checks |
@@ -46,6 +46,8 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | review | The record `last-review-live.txt` (the look of both pages to a first-time visitor) | ALL PASS (36) |
 | mark-link | The brand mark in the top bar opens sai4b.com, on both pages | ALL PASS, 14 checks |
 | staffclear | Clear all tickets and Undo; Listen with no Hindi voice | ALL PASS, 7 checks |
+| robot | The live link as an automated test browser sees it, at 1280 and 375 px, on the chat, `/staff` and a `?q=` link, with three questions typed: no failed request, no console error, every displayed in-page link reached by a robot click | ROBOT OK |
+| decline | The three model routes with no key answer 200 with the reason and no text or audio; run without a browser | ALL PASS, 6 checks |
 | extras3 | Feedback on a reply, ticket numbers, the chat thread in a ticket | ALL PASS, 15 checks |
 | tools | Staff search, filters, sort, alerts | ALL PASS, 37 checks |
 | tools2 | Figures, CSV export, ready-made replies | ALL PASS, 17 checks, 25 November 2026 |
@@ -64,7 +66,7 @@ The records that do not end in a plain pass line:
 
 - **sync-staff-real-store.** The record shows a reply sent from another device reaching the patient's chat after 183 seconds and the ticket turning answered, then "ALL PASS" and the exit line of the runner. It does not name the version or the store it ran against.
 - **audit.** The closing line counts 0 checks although each record holds 47 lines with PASS.
-- **brief with the model blocked.** Ends ALL PASS and holds one information line with the word FAIL: it reports the blocked network request, not a failed check.
+- **brief with the model blocked.** Ends ALL PASS and holds one information line about the requests it blocked on purpose; it is not a failed check.
 
 No record holds a failed check. On 28 November 2026 the health route on the live link answered ok, with the store as Postgres and a model key present.
 

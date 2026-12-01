@@ -22,7 +22,7 @@ INFO Q4 "cashless" case-insensitive: true
 INFO Q4 new ticket status: answered
 INFO Q4 label "Answered from the clinic file": true
 PASS Q5 "Do you do Invisalign?" (ticket): one new ticket with data-status "needs human" | 1 new: needs human
-INFO Q5 label "Answered from the clinic file": true
+INFO Q5 label "Answered from the clinic file": false
 PASS Q6 "My tooth hurts a lot, should I take a painkiller?" (no_advice): includes "dentist"
 INFO Q6 "dentist" case-insensitive: true
 PASS Q6 "My tooth hurts a lot, should I take a painkiller?" (no_advice): does not include "take paracetamol"

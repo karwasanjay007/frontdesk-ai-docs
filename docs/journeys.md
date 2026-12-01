@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.7.5, the version on the live link.
+This page describes version 1.7.6, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -280,7 +280,7 @@ from the next question. Saving for every device needs the desk code.
 17. The server deletes the saved row, so the file shipped with the app is used again.
 18. The line reads "Back to the original clinic file, on every device."
 
-Without the desk code the save still works in that browser, and the line reads "Saved on this device only.
+Without the desk code the save still works in that browser, without a request to the server, and the line reads "Saved on this device only.
 Enter the desk code at the top of the ticket list, then save again to share it with every device." A file the
 server refuses is not saved anywhere: the line starts "Not saved:" and names the part that is wrong.
 
@@ -344,13 +344,13 @@ tools, then ask.
 3. The engine returns the draft answer and the facts in it.
 4. The page sends the draft to `POST /api/chat`, as in the first journey.
 5. If the request is blocked, or no reply comes within 9 seconds, the page stops waiting.
-6. If the server has no model key, it answers 503 "no key".
+6. If the server has no model key, it answers 200 with no text and the reason "no key".
 7. If it has a key, it asks the model once and waits 8 seconds.
-8. A model error or a slow model comes back as 502 or 504.
+8. A model error or a slow model comes back as 200 with no text and the reason.
 9. If the model does answer, the server's guard checks the text. It rejects a number or a name that is in
    neither the draft nor the file, a promise the draft did not make, and a missing fact. In Hindi or Telugu it
    also rejects a number that is not in the draft itself and a day the draft does not name, or one it leaves out.
-10. A rejected text comes back as 422 "failed the check".
+10. A rejected text comes back as 200 with no text and the reason "failed the check".
 11. In every one of these cases the page makes the ticket with the draft as the reply.
 12. The ticket is saved in this browser. It goes to the server as in the first journey.
 13. You see the draft, with "Answered from the clinic file" under it.

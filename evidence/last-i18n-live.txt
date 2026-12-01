@@ -10,4 +10,3 @@ PASS te: New chat clears the conversation
 PASS te: earlier tickets stay on /staff after New chat
 PASS first visit: English and no .bot-msg
 ALL PASS (11 checks)
-

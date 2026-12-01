@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.5.1 | 28 November 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.6.1 | 1 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.5.1 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.6.1 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; staff see every device's tickets with a desk code |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device with the desk code |
@@ -27,8 +27,27 @@ What today's version has that the first release did not:
 | A doctor the clinic does not have | Could be answered with another doctor | Said so in English, Hindi and Telugu, with the clinic's own doctors |
 | Hindi and Telugu wording | As first written | Checked by translating back into English and corrected; a closed day reads as closed |
 | Mixed questions such as timings and prices | Not answered together | Both parts in one reply |
+| When the model, the backup voice or the backup listening is not used | The route answered with an error status, and the page fell back | The route answers 200 with the reason, and the page falls back the same way, so a browser log shows no failed request |
+| The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.7.6.1 (1 December 2026)
+
+- The backup voice (`/api/tts`) and the backup listening (`/api/transcribe`) answer 200 with no audio or text and the
+  reason when they have no model key, the service fails or it is too slow, as `/api/chat` does; Listen still says there
+  is no voice, and the microphone still says it could not hear.
+- On the staff page, saving or resetting the clinic file without the desk code keeps the change on that device and
+  says so, with the same words as before, without sending a request the server would refuse.
+- The skip link waits as a transparent 44 px square over the left end of the message box, where the browser can place
+  it there (Chromium and Safari), and off-screen elsewhere; it still shows at the top left on keyboard focus.
+
+## Version 1.7.6.0 (1 December 2026)
+
+- When `/api/chat` does not use the model's wording (no key, a reply that is not to be reworded, a text the guard
+  rejects, a model error, an empty or cut-off reply, a timeout), it answers 200 with no text and the reason, instead
+  of 422, 502, 503 or 504. The page shows the clinic file's answer, as before.
+- The browser checks of the specification fail on any failed request in the browser log.
 
 ## Version 1.7.5.1 (28 November 2026)
 

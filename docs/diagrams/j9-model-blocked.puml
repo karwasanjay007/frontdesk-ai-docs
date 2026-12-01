@@ -20,13 +20,13 @@ Chat -> Api : POST /api/chat (the draft,\nits facts, the language,\nthe clinic f
 alt the request is blocked, or no reply within 9 seconds
   Chat -> Chat : gives up waiting
 else no model key on the server
-  Api --> Chat : 503 "no key"
+  Api --> Chat : 200, no text,\nreason "no key"
 else the model fails or is slow
   Api -> OR : reword the draft\n(one try, 8 seconds)
-  Api --> Chat : 502 or 504
+  Api --> Chat : 200, no text,\nthe reason
 else the reworded text breaks a rule of the guard
   Api -> Api : FD.guard rejects the text
-  Api --> Chat : 422 "failed the check"
+  Api --> Chat : 200, no text,\nreason "failed the check"
 end
 Chat -> Core : FD.addTicket (question,\nthe draft as the reply)
 Core -> LS : the ticket joins\nthis browser's tickets

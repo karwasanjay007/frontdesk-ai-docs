@@ -20,7 +20,7 @@ The chat page sends it only for a reply of kind `answer` that the rules engine m
 | `draft` | string | The rules engine's reply. Required. Over 1,500 characters is refused with 413. |
 | `facts` | list of strings | The first 20 are used. |
 | `lang` | `en`, `hi` or `te` | Any other value becomes `en`. |
-| `kind` | string | Must be `answer`, or the request is refused with 422. |
+| `kind` | string | Must be `answer`, or the reply is declined: 200 with `"declined": "not reworded"`. |
 | `clinic` | object | The clinic file in use. Required. The first 12,000 characters of its JSON go to the model. |
 | `q` | string, optional | Used only by the server's own check of whether the reply may be reworded. Over 1,000 characters is refused with 413. |
 
@@ -52,12 +52,11 @@ Every reply is JSON with `Cache-Control: no-store`.
 | 400 | `{"error": ...}` | The body is not valid JSON, or the draft or the clinic file is missing. |
 | 405 | `{"error": ...}` | A method other than GET or POST. |
 | 413 | `{"error": "draft too long"}` or `"question too long"` | A field is over its limit. |
-| 422 | `{"error": "not reworded"}` | The reply is not one the model may reword. |
-| 422 | `{"error": "failed the check"}` | The guard rejected the model's text. |
+| 200 | `{"text": null, "declined": "not reworded"}` | The reply is not one the model may reword. |
+| 200 | `{"text": null, "declined": "failed the check"}` | The guard rejected the model's text. |
+| 200 | `{"text": null, "declined": "no key"}` | `OPENROUTER_API_KEY` is not set. |
+| 200 | `{"text": null, "declined": ...}` | The rules engine did not load, the model returned an error, no text or a cut-off reply, the time limit was reached, or the call failed. |
 | 429 | `{"error": ...}` | Over the request limit. |
-| 502 | `{"error": ...}` | The rules engine did not load, the model returned an error, no text, or a cut-off reply. |
-| 503 | `{"error": "no key"}` | `OPENROUTER_API_KEY` is not set. |
-| 504 | `{"error": ...}` | The time limit was reached, or the call failed. |
 
 On anything other than a 200 whose text passes the guard, the chat page shows the rules engine's own text and
 stores `source: "file"` on the ticket.

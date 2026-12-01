@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.5, the version on the live link.
+This page describes version 1.7.6, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -21,14 +21,14 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Safety replies](#e4-safety-replies) | 4 | 16 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
-| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 27 |
+| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 28 |
 | [E8 Tickets](#e8-tickets) | 5 | 20 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 43 |
-| [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 26 |
+| [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 28 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **322** |
+| **Total** | **69** | **325** |
 
 60 of the 319 criteria are checked by hand; the rest name the script that checks them.
 
@@ -404,6 +404,7 @@ As a patient using a keyboard or a screen reader, I want to use the chat fully.
 | AC-E7.F4.2 | The skip link has the focus | Enter is pressed, or the link is clicked | The cursor lands in the message box | `tests/controls.mjs` |
 | AC-E7.F4.3 | The "+" menu on a window 768 px or wider | Enter or Space opens it, the arrow keys move through it, Escape closes it | The focus returns to "+" | `tests/desk-chat.mjs` |
 | AC-E7.F4.4 | The chat page, with the cursor outside any field | The patient presses "/" | The cursor goes to the message box | checked by hand |
+| AC-E7.F4.5 | The chat page at rest, in a browser that can anchor it | A pointer or an automated test clicks the skip link | It is a transparent 44 px square over the left end of the message box; the click lands, the cursor is in the message box, and nothing shows | `tests/widths.mjs`, and the robot check in `tests/last-robot-live.txt` |
 | AC-E7.F4.5 | The chat page | A reply is added | It is announced to screen readers, as the conversation is a polite live region | checked by hand |
 | AC-E7.F4.6 | The device asks for less motion | The chat is used | Animations stop | checked by hand |
 
@@ -743,7 +744,7 @@ As the clinic owner, I want one saved file for every device so that a patient's 
 | --- | --- | --- | --- | --- |
 | AC-E11.F6.1 | With the desk code entered | Staff press "Save clinic file" | The line under the editor says "Saved on this device. Sending it to every device..." and then "Saved for every device. The chat answers from this file from the very next question." | `tests/shared.mjs` |
 | AC-E11.F6.2 | A file was saved for every device | A patient on another device opens the chat or asks the next question | The chat reads the file from the server at start, when the tab comes back and before an answer, and answers from it | `tests/shared.mjs` |
-| AC-E11.F6.3 | No desk code is entered | Staff press "Save clinic file" | The line says "Saved on this device only. Enter the desk code at the top of the ticket list, then save again to share it with every device."; this device keeps its own file and the server's does not replace it | `tests/shared.mjs` |
+| AC-E11.F6.3 | No desk code is entered | Staff press "Save clinic file" | The line says "Saved on this device only. Enter the desk code at the top of the ticket list, then save again to share it with every device."; this device keeps its own file and the server's does not replace it; no request is sent to the server | `tests/shared.mjs` |
 | AC-E11.F6.4 | With the desk code entered | Staff press "Use the original file" | The line says "Back to the original clinic file, on every device." and the saved file is removed from the server | `tests/store.cjs` |
 | AC-E11.F6.5 | A patient sends an emergency message | The chat is about to answer | The answer never waits for the server's file; any other answer waits two seconds at most | checked by hand |
 
@@ -815,11 +816,12 @@ As the clinic, I want the wording step unable to change a fact so that a polishe
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E12.F4.1 | A model key is set | An answer from the clinic file is sent to `/api/chat` | One call is made at temperature 0 with the draft and the clinic file, never the patient's message, and it is ended at 8 seconds | `tests/model-step.cjs` |
-| AC-E12.F4.2 | The model's text adds a number, a name or a promise the draft and file do not hold, or drops a fact | The server checks it | The text is not returned (422), and the browser shows the answer from the clinic file | `tests/model-step.cjs` |
-| AC-E12.F4.3 | An emergency, medical, refusal, booking or not-sure reply | It goes to the route | It is refused as not to be reworded (422) | `tests/model-step.cjs` |
+| AC-E12.F4.2 | The model's text adds a number, a name or a promise the draft and file do not hold, or drops a fact | The server checks it | The text is not returned (200 with no text and the reason "failed the check"), and the browser shows the answer from the clinic file | `tests/model-step.cjs` |
+| AC-E12.F4.3 | An emergency, medical, refusal, booking or not-sure reply | It goes to the route | It is declined as not to be reworded (200 with no text and the reason "not reworded") | `tests/model-step.cjs` |
 | AC-E12.F4.4 | A draft over 1,500 characters or a question over 1,000 | It is sent | It is refused with 413; a missing draft or clinic file with 400 | `tests/model-step.cjs` |
 | AC-E12.F4.5 | One address | It sends more than 60 requests in a minute (or the number in `FRONTDESK_CHAT_PER_MINUTE`) | The next is refused with 429 | `tests/model-step.cjs` |
-| AC-E12.F4.6 | No model key, a malformed or empty model reply, or a timeout | The route answers | 503, 502 or 504; no text is returned | `tests/model-step.cjs` |
+| AC-E12.F4.6 | No model key, a malformed or empty model reply, or a timeout | The route answers | 200 with no text and the reason; the page shows the clinic file's answer | `tests/model-step.cjs` |
+| AC-E12.F4.7 | The chat page, with the model and with every model call blocked on purpose | The specification's browser checks run | No request in the browser log fails, apart from those blocked on purpose | `tests/brief.mjs` |
 
 ### E12.F5 The voice routes
 
@@ -831,6 +833,7 @@ As a patient on a device without speech support, I want voice to work through th
 | AC-E12.F5.2 | A clip over 1,500,000 characters of base64, or one that is not base64 | It is posted | It is refused with 413 or 400 | checked by hand |
 | AC-E12.F5.3 | A reply of up to 700 characters | It is posted to `/api/tts` | Audio comes back; longer or empty text is refused | checked by hand |
 | AC-E12.F5.4 | Either voice route | Many requests come from one address | The code sets no requests-per-minute limit on these two routes; each call is ended after 12 or 15 seconds | checked by hand |
+| AC-E12.F5.5 | No model key, a service error or a timeout | Text is posted to `/api/tts`, or a clip to `/api/transcribe` | 200 with no audio or text and the reason; Listen says there is no voice, and the microphone says it could not hear | `tests/decline.cjs` |
 
 ### E12.F6 The health route
 

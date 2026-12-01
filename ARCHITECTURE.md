@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.7.5, the version on the live link.
+This page describes version 1.7.6, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -128,7 +128,7 @@ technology was chosen is in [the tech stack](TECH-STACK.md#choices).
 | --- | --- |
 | `DATABASE_URL` | The Postgres store. When set, it is the store. |
 | `FRONTDESK_DESK_CODE` | The clinic's desk code. Empty means nobody can read every device's tickets or save the clinic file for all. |
-| `OPENROUTER_API_KEY` | The model key. Without it the three model routes answer 503 and the chat uses the engine's own text. |
+| `OPENROUTER_API_KEY` | The model key. Without it the three model routes answer 200 with no text or audio and the reason "no key", and the chat uses the engine's own text. |
 | `OPENROUTER_MODEL`, `OPENROUTER_AUDIO_MODEL`, `OPENROUTER_TTS_MODEL` | Optional model ids for wording, transcription and speech |
 | `FRONTDESK_CHAT_PER_MINUTE` | Optional request limit for `/api/chat` |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | The Redis fallback store, used only when `DATABASE_URL` is not set; when set, they also hold the request counts |
@@ -159,7 +159,8 @@ What a patient is told about their data is in [the README](README.md#privacy).
 ## Accessibility
 
 Both pages have a light and a dark theme, follow `prefers-color-scheme` and `prefers-reduced-motion`, and
-have a skip link ("Skip to the message box"). The chat is laid out for a phone up to 767 px, a desktop from
+have a skip link ("Skip to the message box"). It shows at the top left on keyboard focus; at rest, where the browser
+can anchor it, it is a transparent 44 px square over the left end of the message box, so a pointer can click it too. The chat is laid out for a phone up to 767 px, a desktop from
 768 px, and with the clinic panel pinned from 1024 px.
 
 ## Languages
