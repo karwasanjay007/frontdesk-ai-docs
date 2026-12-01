@@ -6,7 +6,7 @@ Everything FrontDesk AI does, as a reader can check it. An epic is one subject. 
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
 does (When) and what must happen (Then). The last column names the test that proves the row. Tests are plain
 scripts in the `tests/` folder of the code; "checked by hand" means the row was tried on the live link and no
-script covers it. `tests/lib.mjs` is a helper the tests share, not a test.
+script covers it. `tests/lib.mjs` is a helper the tests share, not a test, and `tests/screens-live.mjs` takes the screens in the report.
 
 How to run the tests is in [the implementation plan](../IMPLEMENTATION-PLAN.md#test-it); the latest results on
 the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
@@ -45,7 +45,7 @@ As a patient, I want the chat ready when it opens so that I can ask at once.
 | AC-E1.F1.1 | A fresh browser | The chat page opens | The conversation holds no reply yet; the welcome shows "FrontDesk AI", the clinic name and "Ask about timings, prices, doctors, insurance or how to reach us." | `tests/brief.mjs` |
 | AC-E1.F1.2 | A fresh browser | The chat page opens | No login, dialog, cookie banner or tour appears, and the message box and Send are there once each | `tests/brief.mjs` |
 | AC-E1.F1.3 | A window 768 px or wider | The chat page opens without a question in the address | The cursor is already in the message box | checked by hand |
-| AC-E1.F1.4 | A window wide enough to show the small print under the message box | The patient sends a first message and the server stores it | The first sentence changes from "Your messages reach only the clinic team. Please do not type medical records." to "Your messages go to the clinic's front desk and are kept on the clinic's server for 7 days. Please do not type medical records."; it is followed by "Answers come only from the clinic's own information. In an emergency call" and the emergency number | `tests/sync.mjs` |
+| AC-E1.F1.4 | A window wide enough to show the small print under the message box | The patient sends a first message and the server stores it | The first sentence changes from "Your messages go to the clinic team. Please do not type medical records." to "Your messages go to the clinic's front desk and are kept on the clinic's server for 7 days. Please do not type medical records."; it is followed by "Answers come only from the clinic's own information. In an emergency call" and the emergency number | `tests/sync.mjs` |
 
 ### E1.F2 Quick replies
 
