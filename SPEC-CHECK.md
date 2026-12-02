@@ -1,6 +1,6 @@
 # FrontDesk AI: specification check
 
-This page describes version 1.7.7.0, the version on the live link.
+This page describes version 1.7.8.1, the version on the live link.
 
 The specification is the list of requirements FrontDesk AI was built against. Each table below takes one part of it, line by line, in its own words. "Met" means a test passes on the live link https://frontdesk-ai-xi-gray.vercel.app; the saved output of each test is in [evidence/](evidence/) and the results are summed up in [the report](REPORT.md#latest-results-on-the-live-link).
 
@@ -32,7 +32,7 @@ The six optional items.
 | 2 | A booking request becomes a ticket with a time | Met | A needs human ticket that carries the requested time; the team confirms, the chat never does | `tests/bonus.mjs`, `tests/booking-day.cjs` |
 | 3 | Ticket ageing and priority | Met | Urgent, needs human, answered, closed, newest first within each; every ticket shows its age and "over 2 h" when it has waited that long | `tests/bonus.mjs` |
 | 4 | Clinic data editable by staff | Met | A JSON box and a form on the staff page, checked before saving; saved without the desk code the file serves every device for 2 hours, saved with it the file stays | `tests/bonus.mjs`, `tests/form.mjs`, `tests/open-view.cjs` |
-| 5 | Quick-reply buttons | Met | Seven, taken from the clinic file | `tests/bonus.mjs`, `tests/starter-cards.mjs` |
+| 5 | Quick-reply buttons | Met | Eleven standard ones, or the clinic file's own set when it names one | `tests/bonus.mjs`, `tests/starter-cards.mjs`, `tests/review-dec2.mjs` |
 | 6 | Replies stay correct after a staff edit | Met | The chat reads the clinic file again before it answers | `tests/bonus.mjs` |
 
 ## Quality

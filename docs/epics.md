@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.7.0, the version on the live link.
+This page describes version 1.7.8.1, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -15,22 +15,22 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 
 | Epic | Features | Criteria |
 | --- | --- | --- |
-| [E1 Patient chat](#e1-patient-chat) | 6 | 29 |
+| [E1 Patient chat](#e1-patient-chat) | 6 | 33 |
 | [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 23 |
 | [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 17 |
-| [E4 Safety replies](#e4-safety-replies) | 4 | 16 |
+| [E4 Safety replies](#e4-safety-replies) | 4 | 17 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
-| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 28 |
-| [E8 Tickets](#e8-tickets) | 5 | 20 |
+| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 30 |
+| [E8 Tickets](#e8-tickets) | 5 | 22 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 50 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **333** |
+| **Total** | **69** | **342** |
 
-60 of the 333 criteria are checked by hand; the rest name the script that checks them.
+56 of the 342 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -44,8 +44,10 @@ As a patient, I want the chat ready when it opens so that I can ask at once.
 | --- | --- | --- | --- | --- |
 | AC-E1.F1.1 | A fresh browser | The chat page opens | The conversation holds no reply yet; the welcome shows "FrontDesk AI", the clinic name and "Ask about timings, prices, doctors, insurance or how to reach us." | `tests/brief.mjs` |
 | AC-E1.F1.2 | A fresh browser | The chat page opens | No login, dialog, cookie banner or tour appears, and the message box and Send are there once each | `tests/brief.mjs` |
-| AC-E1.F1.3 | A window 768 px or wider | The chat page opens without a question in the address | The cursor is already in the message box | checked by hand |
+| AC-E1.F1.3 | A fresh browser, on a phone or a desktop | The chat page opens without a question in the address | The message box is not focused, and the first Tab lands on "Skip to the message box" | `tests/review-dec2b.mjs` |
 | AC-E1.F1.4 | A window wide enough to show the small print under the message box | The patient sends a first message and the server stores it | The first sentence changes from "Your messages go to the clinic team. Please do not type medical records." to "Your messages go to the clinic's front desk and are kept on the clinic's server for 7 days. Please do not type medical records."; it is followed by "Answers come only from the clinic's own information. In an emergency call" and the emergency number | `tests/sync.mjs` |
+| AC-E1.F1.5 | A fresh browser | The chat page opens | The welcome also says "If the clinic file has no answer, I pass your question to the team and they call you back within 2 working hours." | `tests/review-dec2.mjs` |
+| AC-E1.F1.6 | A link with `?q=` and a question | The chat page opens | The question is asked on load and answered | `tests/review-dec2b.mjs` |
 
 ### E1.F2 Quick replies
 
@@ -53,12 +55,14 @@ As a patient, I want the common questions as buttons so that I can ask with one 
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E1.F2.1 | The standard clinic file | The chat page opens | Seven quick replies show: Timings, Prices, Doctors, Insurance, Location, Book a visit, Talk to a person | `tests/person.mjs` |
+| AC-E1.F2.1 | The standard clinic file | The chat page opens | Eleven quick replies show, in this order: Timings, Prices, Emergency, Toothache, Invisalign, Doctors, Insurance, Location, Book a visit, Discounts, Talk to a person | `tests/person.mjs`, `tests/review-dec2.mjs` |
 | AC-E1.F2.2 | A phone (up to 767 px) and an empty chat | The chat is shown | The quick replies are one sideways row just above the message box, and the welcome has the conversation area | `tests/starter-cards.mjs` |
 | AC-E1.F2.3 | The row of quick replies is showing | The first message is sent, or New chat is chosen | The row stays where it is, above the message box | `tests/starter-cards.mjs` |
 | AC-E1.F2.4 | A window 1024 px or wider and an empty chat | The chat is shown | The quick replies are one row above the message box, the same as after the first answer | `tests/desk-chat.mjs` |
 | AC-E1.F2.5 | The chat page | The patient taps a quick reply | Its question is sent as if typed, a reply follows and one ticket opens | `tests/bonus.mjs` |
-| AC-E1.F2.6 | A clinic file with an `assistant` section that holds a name and its own quick replies | The chat page opens | The assistant carries that name and the chat shows the clinic's own quick replies; without the section the standard name and the seven standard ones show | `tests/person.mjs` |
+| AC-E1.F2.6 | A clinic file with an `assistant` section that holds a name and its own quick replies | The chat page opens | The assistant carries that name and the chat shows the clinic's own quick replies; without the section the standard name and the eleven standard ones show | `tests/person.mjs`, `tests/other-clinic.cjs` |
+| AC-E1.F2.7 | A phone 375 px wide and the standard clinic file | The chat is shown | Timings, Prices, Emergency and Toothache are whole in view first, in light and dark | `tests/review-dec2.mjs` |
+| AC-E1.F2.8 | The standard clinic file, in English, Hindi or Telugu | Emergency, Toothache, Invisalign or Discounts is tapped | It asks "My face is swelling and I cannot breathe", "My tooth hurts, what should I take for it?", "Do you do Invisalign?" or "Do you give any discount?" in that language, and that question's reply follows | `tests/review-dec2.mjs`, `tests/engine.cjs` |
 
 ### E1.F3 Ask a question and get a reply
 
@@ -258,6 +262,7 @@ As a patient, I want an honest "not sure" and a call back, never a guess.
 | AC-E4.F4.2 | The file mentions "aligners" | The patient names a product or brand that is not in the file | The not-sure reply is used, not an answer about aligners | `tests/engine.cjs` |
 | AC-E4.F4.3 | A question that holds one part the file answers and one it cannot, such as "How much is Invisalign and what is your phone number?" | It is sent | The not-sure reply is given | `tests/review-answers.mjs` |
 | AC-E4.F4.4 | Any message | No rule and no part of the file matches | The not-sure reply is used | `tests/sweep.cjs` |
+| AC-E4.F4.5 | The standard clinic file | The patient asks to bring something that is not a usual visit item, not a child and not named in the file, such as "Can I bring my dog to the visit?" | The not-sure reply is given, not the first-visit list, and a Needs human ticket opens; questions the file does answer, such as bringing X-rays, still get their answer | `tests/engine-dec2b.cjs`, `tests/review-dec2b.mjs` |
 
 ## E5 Booking, call-back and asking for a person
 
@@ -405,8 +410,10 @@ As a patient using a keyboard or a screen reader, I want to use the chat fully.
 | AC-E7.F4.3 | The "+" menu on a window 768 px or wider | Enter or Space opens it, the arrow keys move through it, Escape closes it | The focus returns to "+" | `tests/desk-chat.mjs` |
 | AC-E7.F4.4 | The chat page, with the cursor outside any field | The patient presses "/" | The cursor goes to the message box | checked by hand |
 | AC-E7.F4.5 | The chat page at rest, in a browser that can anchor it | A pointer or an automated test clicks the skip link | It is a transparent 44 px square over the left end of the message box; the click lands, the cursor is in the message box, and nothing shows | `tests/widths.mjs`, and the robot check in `tests/last-robot-live.txt` |
-| AC-E7.F4.5 | The chat page | A reply is added | It is announced to screen readers, as the conversation is a polite live region | checked by hand |
-| AC-E7.F4.6 | The device asks for less motion | The chat is used | Animations stop | checked by hand |
+| AC-E7.F4.6 | The chat page | A reply is added | It is announced to screen readers, as the conversation is a polite live region | checked by hand |
+| AC-E7.F4.7 | The device asks for less motion | The chat is used | Animations stop | checked by hand |
+| AC-E7.F4.8 | The chat page, light or dark, at 375 or 1280 px | The skip link is used with Enter or a click | The message box shows a highlight for about 2 seconds | `tests/review-dec2.mjs` |
+| AC-E7.F4.9 | A fresh chat page | The patient clicks the greeting before asking anything, then sends a question | The click leaves the focus where it was; after sending, the cursor is back in the message box | `tests/review-dec2b.mjs` |
 
 ## E8 Tickets
 
@@ -421,7 +428,7 @@ As front-desk staff, I want every patient message as a ticket so that nothing is
 | AC-E8.F1.1 | A patient on the chat page | Any message is sent and answered | One ticket opens with the question, the reply, the time and one status: Urgent, Needs human, Answered or Closed | `tests/brief.mjs` |
 | AC-E8.F1.2 | Tickets exist in this browser | The staff page opens | The queue holds one card per ticket, each with its status badge, and the counts of each status show above the queue | `tests/brief.mjs` |
 | AC-E8.F1.3 | The chat page and the staff page open as two tabs of one browser | The patient sends a message | The ticket shows on the staff page without a reload | checked by hand |
-| AC-E8.F1.4 | No ticket has been opened | The staff page opens | The queue says "No tickets yet. Questions from the patient chat appear here." | checked by hand |
+| AC-E8.F1.4 | No ticket has been opened | The staff page opens | The queue says "No tickets yet. Ask a question in the patient chat (for example Invisalign or an emergency), then come back here.", and "patient chat" is a link to the chat in the same tab | `tests/review-dec2.mjs` |
 
 ### E8.F2 Statuses and priority order
 
@@ -440,9 +447,11 @@ As front-desk staff, I want a short number on each ticket so that I can refer to
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E8.F3.1 | Two tickets have been opened | The staff page is read | They carry T-001 and T-002, in the order they were opened; the oldest is T-001 | `tests/extras3.mjs` |
+| AC-E8.F3.1 | Two tickets have been opened | The staff page is read | Each carries "T-" and six digits, taken from its stored id, so the number does not depend on the order or the browser | `tests/extras3.mjs`, `tests/engine-dec2b.cjs` |
 | AC-E8.F3.2 | The numbers show | The queue is read | Each ticket still has its status, and the open one its reply box and "Send reply" button | `tests/extras3.mjs` |
 | AC-E8.F3.3 | A numbered ticket | The stored ticket is read | The number is for display only; the stored id is a separate code that starts with T | `tests/tickets-api-live.mjs` |
+| AC-E8.F3.4 | A patient's ticket, and the staff page open in a second browser | The number is read in the chat and on the staff page | It is the same number in both | `tests/review-dec2b.mjs` |
+| AC-E8.F3.5 | A reply that opened a ticket, at 375 or 1280 px, light or dark | The chat is read | Under the reply, outside it, one line reads "Ticket", the number, the status (Needs a person, Urgent, Answered or Closed) and "Staff page", a link to `/staff` in the same tab | `tests/review-dec2.mjs` |
 
 ### E8.F4 The thread inside a ticket
 
@@ -477,7 +486,7 @@ As front-desk staff, I want one page for the desk so that I can start without se
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E9.F1.1 | The live link | `/staff` is typed into the address bar, or "Staff page" is pressed in the chat | The staff page opens with "Front desk", the clinic name, "Patient chat" and the theme button; no login is asked for | `tests/brief.mjs` |
+| AC-E9.F1.1 | The live link | `/staff` is typed into the address bar, or "Staff page" is pressed in the chat | The staff page opens in the same tab with "Front desk", the clinic name, "Patient chat" and the theme button; no login is asked for | `tests/brief.mjs`, `tests/review-dec2.mjs` |
 | AC-E9.F1.2 | The staff page is open | The page is read | It shows the tickets card, "To call back", "Passed to the team" and "Clinic file" | `tests/review-look.mjs` |
 | AC-E9.F1.3 | The staff page is left open | Thirty seconds pass | The queue redraws, so ages stay current; it does not redraw while a reply box has the focus | checked by hand |
 
@@ -709,7 +718,7 @@ As front-desk staff, I want every patient's recent ticket on any desk browser, a
 | AC-E11.F3.3 | With the desk code entered | The page asks the server | Tickets from every device appear with their statuses, the line says how many came from other devices, and the code is remembered for this tab only | `tests/shared.mjs` |
 | AC-E11.F3.4 | With the desk code entered; the switch is on unless staff have unticked it | Staff untick "Show tickets from all devices" | Only this browser's own tickets are left; ticking it again brings the others back | `tests/shared.mjs` |
 | AC-E11.F3.5 | The clinic has set no desk code on the server | Staff enter a code | The server answers 403 and the page says "Tickets from other devices need a desk code, and the clinic has not set one on the server yet."; without a code the open staff view still shows | `tests/sync.mjs`, `tests/open-view.cjs` |
-| AC-E11.F3.6 | The staff page | The note above the queue is read | "Where tickets are kept" says: on the clinic's server for 7 days, and each ticket is also kept in this browser if it was made here; without the desk code, a browser with no tickets of its own shows every device's tickets of the last 30 minutes, without names or phone numbers, and you can reply to them and change their status; a browser that has its own tickets, for example the chat and this page as two tabs of the same browser, shows those; the desk code shows every ticket in full | `tests/review-look.mjs`, `tests/brand.mjs` |
+| AC-E11.F3.6 | The staff page | The note below the ticket queue is read | "Where tickets are kept" says: on the clinic's server for 7 days, and each ticket is also kept in this browser if it was made here; without the desk code, a browser with no tickets of its own shows every device's tickets of the last 30 minutes, without names or phone numbers, and you can reply to them and change their status; a browser that has its own tickets, for example the chat and this page as two tabs of the same browser, shows those; the desk code shows every ticket in full | `tests/review-look.mjs`, `tests/brand.mjs` |
 | AC-E11.F3.7 | Tickets from several devices are stored | `/api/tickets` is read with no desk code at all | It answers 200 with the open view: the tickets created or updated in the last 30 minutes, with the name and phone emptied (a ticket that had them carries `contactHidden`), staff replies without the staff name, and no owner hash | `tests/open-view.cjs` |
 | AC-E11.F3.8 | The open staff view is showing | Every 5 seconds the page asks again | The tickets it shows take their latest status and replies, but no new ticket is added: the view is a snapshot taken when the page loads, and a reload takes a new one | `tests/staff-first-live.mjs`, `tests/sync.mjs` |
 | AC-E11.F3.9 | A browser that has tickets of its own (the chat and the staff page in one browser), no desk code | The staff page loads, and a question is then asked in the same browser | It shows this browser's tickets and asks the server for no more; the line reads "Enter the desk code to see tickets from every device. Until then this page shows this browser's tickets."; the count rises by exactly one | `tests/staff-first-live.mjs` |

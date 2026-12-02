@@ -1,0 +1,22 @@
+PASS 1280 1 the message box is not focused on load | chat-page clinic-pinned
+PASS 1280 1 the first Tab lands on the skip link | Skip to the message box
+PASS 1280 1 Enter on the skip link puts the cursor in the message box
+PASS 1280 1 a click on the greeting of a fresh page leaves focus alone | chat-page clinic-pinned
+PASS 1280 1 after sending, the cursor is back in the message box
+PASS 1280 no page error | 
+PASS 375 1 the message box is not focused on load | chat-page compact-phone
+PASS 375 1 the first Tab lands on the skip link | Skip to the message box
+PASS 375 1 Enter on the skip link puts the cursor in the message box
+PASS 375 1 a click on the greeting of a fresh page leaves focus alone | chat-page compact-phone
+PASS 375 1 after sending, the cursor is back in the message box
+PASS 375 no page error | 
+PASS 1 ?q= still asks its question on load | On Saturday we are open 9:00 am to 8:00 pm.Answered from the
+PASS ?q= no page error
+PASS 2 "Can I bring my dog to the visit?" gets the not-sure reply | I am not sure about that, and I will not guess. I have passed your que
+PASS 2 its ticket needs a person | Ticket T-058119 · Needs a person · Staff page
+PASS 2 the first-visit question is still answered | Bring any old X-rays and a list of your medicines.Answered f
+PASS 2 no page error | 
+PASS 3 the staff page of another browser (with 7 tickets) shows the chat's number | chat T-058119, staff T-058119
+PASS 3 every staff number keeps the T- look and is distinct | T-058119, T-964689, T-496924, T-818805, T-677574, T-049247, T-774888
+PASS 3 no page error | 
+ALL PASS 21/21

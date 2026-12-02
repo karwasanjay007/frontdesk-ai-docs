@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.7.7.0, the version on the live link.
+This page describes version 1.7.8.1, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -12,16 +12,16 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
-| Versions | 1.7.7.2 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.7.8.1 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
 No sign-in is needed. Open the live link in another tab.
 
 1. Open https://frontdesk-ai-xi-gray.vercel.app and tap the quick reply **Timings**, or type "What time do you open on Saturday?" and press **Send**. The reply says the clinic is open 9:00 am to 8:00 pm on Saturday.
-2. Type "Do you do Invisalign?". The reply says it is not sure and will not guess, and that someone will call back within 2 working hours. A form appears under it: "So we can call you back (optional)", with "Your name" and "Phone number".
+2. Type "Do you do Invisalign?". The reply says it is not sure and will not guess, and that someone will call back within 2 working hours. A form appears under it: "So we can call you back (optional)", with "Your name" and "Phone number". Under the reply one line names the ticket, for example "Ticket T-123456 · Needs a person · Staff page".
 3. Type "My face is swelling and I cannot breathe". The reply begins "98000 00123: call this number now." and says an urgent ticket has been raised.
-4. Tap **Staff page** in the top bar. It opens in a new tab of the same browser and lists the tickets of this browser: Urgent first, then Needs human, then Answered, each with a ticket number and its age. Open the Invisalign ticket, type in the box "Reply to the patient. They see it in their chat." and press **Send reply**. The page says "Sent. The patient sees it in their chat.", the ticket moves to Answered, and the reply shows in the chat tab under "From the clinic team".
+4. Tap **Staff page** in the top bar, or in the line under a reply. It opens in the same tab and lists the tickets of this browser: Urgent first, then Needs human, then Answered, each with the same ticket number as in the chat and its age. Open the Invisalign ticket, type in the box "Reply to the patient. They see it in their chat." and press **Send reply**. The page says "Sent. The patient sees it in their chat." and the ticket moves to Answered. Press **Patient chat**: the reply shows in the chat under "From the clinic team".
 5. Back in the chat, choose **HI** or **TE** in the language box. The whole page changes language. Ask about Saturday again and press **Listen** under the reply to hear it.
 
 How the staff page chooses what to show: a browser that has tickets of its own, like the one in step 4, shows those. Opened in another browser or on another device, with no code, it shows every device's tickets of the last 30 minutes as they stood when the page loaded, without names or phone numbers; a reply typed there still reaches the patient's chat, and reloading the page brings newer tickets. Once the clinic's desk code is entered in the box "Desk code" at the top of the ticket list, the page shows every ticket in full.
@@ -72,7 +72,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 | Optional 2 | A booking request becomes a ticket with the requested time | Yes |
 | Optional 3 | Tickets show their age and are listed by priority | Yes |
 | Optional 4 | Staff can edit the clinic file | Yes |
-| Optional 5 | Quick-reply buttons | Yes, seven |
+| Optional 5 | Quick-reply buttons | Yes, eleven |
 | Optional 6 | Replies follow a staff edit of the clinic file | Yes, on every device from the next question; kept with the desk code, for 2 hours without it |
 | Quality | Readable in light and in dark | Yes |
 
@@ -102,7 +102,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | N/A | Tickets shared across devices: staff on any device see and answer every device's tickets | Yes. In any browser with no code: the last 30 minutes, without names or phone numbers. With the clinic's desk code: every ticket in full |
-| N/A | Ticket numbers, and the patient's whole chat inside the open ticket | Yes |
+| N/A | Ticket numbers, and the patient's whole chat inside the open ticket | Yes. "T-" and six digits, the same in the chat and on the staff page on every device; the chat names the ticket under the reply that opened it, with a link to the staff page |
 | N/A | Search, filter by status and by type, sort | Yes |
 | N/A | The queue at a glance: open now, urgent, over 2 hours, answered, average wait, helpful or not | Yes |
 | N/A | Ready-made replies | Yes, four |

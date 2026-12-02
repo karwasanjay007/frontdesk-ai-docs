@@ -19,7 +19,7 @@ Patient -> Chat : opens the live link
 Chat -> R : shared.js: GET /api/clinic
 R -> Store : read the saved clinic file
 R --> Chat : the saved file, or the\nshipped clinic-data.json
-Chat --> Patient : the welcome line and\nseven quick replies
+Chat --> Patient : the welcome line and\neleven quick replies
 == A question ==
 Patient -> Chat : taps "Timings", or\ntypes a question\nand presses Send
 Chat -> R : shared.js: POST /api/messages\n(the question, with\nthis browser's key)
@@ -39,7 +39,7 @@ else no answer in time, or a check fails
 end
 Chat -> Core : FD.addTicket (question,\nreply, status "answered")
 Core -> LS : the ticket joins\nthis browser's tickets
-Chat --> Patient : the answer, with\n"Listen", "Helpful"\nand "Not helpful"
+Chat --> Patient : the answer, with\n"Listen", "Helpful",\n"Not helpful" and\nthe ticket line
 Chat -> R : shared.js: POST /api/messages\n(the reply)
 R -> Store : a second row in\nthe table messages
 Chat -> R : sync.js: POST /api/tickets\n(the ticket, with\nthis browser's key)

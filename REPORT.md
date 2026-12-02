@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.7.2, the version on the live link.
+This page describes version 1.7.8.1, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -63,6 +63,9 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | staff-name | The optional staff name: kept in the browser, "by" and the name in the thread, search, the CSV's "Replied by", never in the patient's chat | ALL PASS, 21 checks, 28 November 2026; no saved record |
 | tickets-staffname | The name kept for staff on the ticket route, removed from what a patient's browser gets, kept through a merge; run without a browser | ALL PASS, 8 checks |
 | engine-langs-fixes | The Telugu word for medicine and the word for "only" in the guard; a closed day in Hindi and Telugu; run without a browser | ALL PASS, 10 checks |
+| review-dec2 | The eleven quick replies, the ticket line under a reply, the staff page in the same tab and its empty list, the welcome's call-back sentence, the skip link's highlight; at 375 and 1280 px, light and dark | ALL PASS, 82 checks |
+| review-dec2b | The first Tab on the skip link, `?q=` on load, "Can I bring my dog to the visit?" as a Needs human ticket, the same ticket number in two browsers | ALL PASS, 21 checks |
+| engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
 
 The records that do not end in a plain pass line:

@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.7.7.0, the version on the live link.
+This page describes version 1.7.8.1, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -64,6 +64,7 @@ reach OpenRouter.
 | `sync.js` | Mirrors tickets to `/api/tickets`; on the staff page, the open view without a code, the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
 | `shared.js` | The clinic file from `/api/clinic`, messages to `/api/messages`; exposes `window.FDShared` |
 | `styles.css`, `brand.css`, `layout.css`, `compact.css` | Base styles; brand palette and fonts; the wide layout; the phone chat and the desktop composer |
+| `reach.css` | Loaded by both pages: the line under a reply that names its ticket, the message box's highlight after the skip link, the first four quick replies whole on a 375 px phone, the link in the empty staff list |
 | `clinic-data.json` | The shipped clinic file |
 | `icon.svg`, `brand-mark.svg` | The page icon and the brand mark |
 | `staff/index.html` | The staff page |
@@ -181,7 +182,9 @@ What a patient is told about their data is in [the README](README.md#privacy).
 
 Both pages have a light and a dark theme, follow `prefers-color-scheme` and `prefers-reduced-motion`, and
 have a skip link ("Skip to the message box"). It shows at the top left on keyboard focus; at rest, where the browser
-can anchor it, it is a transparent 44 px square over the left end of the message box, so a pointer can click it too. The chat is laid out for a phone up to 767 px, a desktop from
+can anchor it, it is a transparent 44 px square over the left end of the message box, so a pointer can click it too.
+The message box is not focused when the page loads, so the first Tab lands on the skip link; using it puts the cursor
+in the box and highlights the box for about 2 seconds. The chat is laid out for a phone up to 767 px, a desktop from
 768 px, and with the clinic panel pinned from 1024 px.
 
 ## Languages

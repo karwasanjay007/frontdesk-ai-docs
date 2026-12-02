@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.7.2 | 2 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.8.1 | 2 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.7.2 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.8.1 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -20,7 +20,8 @@ What today's version has that the first release did not:
 | Staff queue tools | A list in priority order | Search, filters, sort, figures, ready-made replies, private notes, CSV export, urgent alerts |
 | Who replied | Not recorded | An optional staff name on each reply, seen by staff only |
 | Editing the clinic file | A JSON box | A form as well, with the assistant's name and quick replies |
-| Tickets | No numbers | Ticket numbers, the chat thread, Helpful and Not helpful |
+| Tickets | No numbers | Ticket numbers ("T-" and six digits, the same on every device), a line under the reply that opened one with a link to the staff page in the same tab, the chat thread, Helpful and Not helpful |
+| Quick replies | Six | Eleven, with Emergency, Toothache, Invisalign and Discounts; a clinic's own set is kept as it is |
 | Phone chat | Controls round the message box | The quick replies as one row above a slim message box from the first visit, a "+" menu |
 | Desktop chat | A clinic information drawer | Clinic information pinned on the right, answers in a column |
 | The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit; a Hindi or Telugu reply holds only the draft's numbers and days |
@@ -31,6 +32,33 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.7.8.1 (2 December 2026)
+
+- The message box is no longer focused when the page loads, so the first Tab lands on "Skip to the message box" and
+  Enter on it puts the cursor in the box. Sending, a quick reply, "/" and the skip link still put the cursor there;
+  clicking the empty chat area does so once the patient has asked something. `?q=` still asks on load.
+- A question that asks to bring something that is not a usual visit item, not a child and not named in the clinic
+  file, such as "Can I bring my dog to the visit?", gets the not-sure reply and a Needs human ticket (it used to get
+  the first-visit list).
+- A ticket's number comes from its id: "T-" and six digits, the same in the chat and on the staff page in every
+  browser (it was a count per browser, T-001). On a narrow staff page the question sits on its own row.
+
+## Version 1.7.8.0 (2 December 2026)
+
+Added after a review, with nothing removed.
+
+- Eleven standard quick replies: Timings, Prices, Emergency, Toothache, Invisalign, Doctors, Insurance, Location,
+  Book a visit, Discounts, Talk to a person, in English, Hindi and Telugu. A clinic file with its own quick replies
+  keeps exactly its own. On a 375 px phone Timings, Prices, Emergency and Toothache are in view first.
+- Under a reply that opened a ticket, one line: "Ticket T-123456 · Needs a person · Staff page", with the status
+  (Needs a person, Urgent, Answered, Closed) and a link to the staff page.
+- Every link to the staff page opens in the same tab (it was a new tab). An empty staff list says "No tickets yet.
+  Ask a question in the patient chat (for example Invisalign or an emergency), then come back here.", with a link to
+  the chat. "Where tickets are kept" sits below the ticket queue.
+- The welcome adds: "If the clinic file has no answer, I pass your question to the team and they call you back within
+  2 working hours."
+- The skip link highlights the message box for about 2 seconds when used.
 
 ## Version 1.7.7.2 (2 December 2026)
 

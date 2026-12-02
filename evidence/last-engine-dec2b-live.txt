@@ -1,0 +1,31 @@
+PASS not in the file -> not sure, needs human: Can I bring my dog to the visit? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring my cat along? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring my pet to the clinic? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I carry my laptop inside? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring food into the waiting room? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring my friend along for company? | notsure needs human
+PASS not in the file -> not sure, needs human: Is it okay to bring my bicycle inside? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring my own music to listen to during treatment? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring coffee into the clinic? | notsure needs human
+PASS not in the file -> not sure, needs human: May I bring my puppy with me? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I carry my guitar to the visit? | notsure needs human
+PASS not in the file -> not sure, needs human: Can I bring a pram inside the clinic? | notsure needs human
+PASS still answered: What should I bring on my first visit? | Bring any old X-rays and a list of your medicines.
+PASS still answered: What should I bring for my first visit? | Bring any old X-rays and a list of your medicines.
+PASS still answered: What do I need to bring? | Bring any old X-rays and a list of your medicines.
+PASS still answered: Should I bring my old X-rays? | Yes, we offer X-ray (single) (Rs 300). Free if you already have one fr
+PASS still answered: Do I need to carry any documents? | Bring any old X-rays and a list of your medicines.
+PASS still answered: Should I bring my old reports? | Bring any old X-rays and a list of your medicines.
+PASS still answered: Is this my first time, what do I carry? | Our timings: Monday to Saturday: 9:00 am to 8:00 pm; Sunday: 10:00 am 
+PASS still answered: Can I bring my son on Saturday? | Dr. Sneha Rao (Paediatric dentist, children under 14) sees children on
+PASS still answered: Can I bring my daughter on Saturday? | Dr. Sneha Rao (Paediatric dentist, children under 14) sees children on
+PASS still answered: What time do you open on Saturday? | On Saturday we are open 9:00 am to 8:00 pm.
+PASS still answered: Is parking free? | Free parking in the basement for 2 hours with a clinic stamp.
+PASS still answered: How much is a root canal? | Root canal treatment: Rs 6,500 to Rs 9,000. Usually two visits.
+PASS still answered: Do you accept Star Health insurance? | Yes, we are cashless with Star Health and Niva Bupa. For other insurer
+PASS ticket number keeps the T- look | T-986273
+PASS same id, same number, whatever else differs | T-986273 T-986273
+PASS different ids, different numbers | T-986273 T-880786
+PASS 60 tickets in a row get 60 different numbers
+PASS a ticket copied to another browser (as JSON) shows the same number | T-616329
+ALL PASS 30/30

@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.7.7.0, the version on the live link.
+This page describes version 1.7.8.1, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -44,8 +44,11 @@ hour.
 2. The page asks the server for the clinic file (`GET /api/clinic`).
 3. The server looks in the store for a file the staff saved.
 4. It returns the saved file, or the file shipped with the app when nothing was saved.
-5. You see the welcome line "Ask about timings, prices, doctors, insurance or how to reach us." and seven quick
-   replies: Timings, Prices, Doctors, Insurance, Location, Book a visit, Talk to a person.
+5. You see the welcome line "Ask about timings, prices, doctors, insurance or how to reach us.", the promise
+   that a question the file cannot answer goes to the team for a call back within 2 working hours, and eleven
+   quick replies: Timings, Prices, Emergency, Toothache, Invisalign, Doctors, Insurance, Location, Book a visit,
+   Discounts, Talk to a person. The message box is not focused yet: the first Tab lands on "Skip to the message
+   box".
 6. Tap "Timings", or type a question and press Send.
 7. The question goes to the server as a message (`POST /api/messages`) with this browser's private key. This
    runs in the background.
@@ -61,7 +64,9 @@ hour.
 16. The browser runs the same guard again.
 17. The page makes one ticket for the question, with the status "Answered".
 18. The ticket is saved in this browser.
-19. You see the answer, with "Listen", "Helpful" and "Not helpful" under it.
+19. You see the answer, with "Listen", "Helpful" and "Not helpful" under it, and below it the line "Ticket",
+    the ticket's number ("T-" and six digits), "Answered" and "Staff page", a link to the staff page in the same
+    tab.
 20. The reply goes to the server as a message.
 21. The server saves it as a second row in `messages`.
 22. Within a few seconds the ticket goes to the server (`POST /api/tickets`) with this browser's key.
