@@ -1,6 +1,6 @@
 # FrontDesk AI: the data model
 
-This page describes version 1.7.9.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 The server keeps the shared copy of everything that must reach more than one device: chat messages, tickets
 and the edited clinic file, in three Postgres tables on Neon. Each browser also keeps its own copy of its
@@ -97,7 +97,7 @@ is used again.
 
 | Key | Storage | Written by | Holds |
 | --- | --- | --- | --- |
-| `frontdesk.tickets` | localStorage | `core.js`, `sync.js`, `staff/staff.js` | This browser's tickets, a JSON list; one made by "See example answers" holds `example: true` and is never sent to the server |
+| `frontdesk.tickets` | localStorage | `core.js`, `sync.js`, `staff/staff.js` | This browser's tickets, a JSON list; one made by "See example answers" holds `example: true` and its language in `exampleLang`, is never sent to the server, and is removed by "Clear examples" |
 | `frontdesk.clinic` | localStorage | `core.js` | The clinic file in use on this device: an edit, or the server's copy |
 | `frontdesk.clinic.server` | localStorage | `shared.js` | A mark: the file in this browser came from the server |
 | `frontdesk.clinic.own` | localStorage | `shared.js` | A mark: staff saved or reset on this device only, so the server's copy does not replace it |

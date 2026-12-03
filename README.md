@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.7.9.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -12,12 +12,12 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
-| Test results | [Each requirement asked on the live link](TEST-RESULTS.md), with the reply the page gave and a screen of each |
-| Versions | 1.7.9.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Test results | [The whole scope on the live link](TEST-RESULTS.md): every requirement, twelve scenarios in each of three languages and every point raised, with the reply the page gave and a screen of each |
+| Versions | 1.8.0.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
-No sign-in is needed. Open the live link in another tab. For a quick look, press **See example answers** in the top bar (on a phone, in the welcome): eight example questions are answered at once, and nothing is sent to the clinic. To try it yourself:
+No sign-in is needed. Open the live link in another tab. For a quick look, press **See example answers** in the top bar (on a phone, in the welcome): twelve example questions in each of English, Hindi and Telugu are answered at once, and nothing is sent to the clinic. **Clear examples** takes them away again. To try it yourself:
 
 1. Open https://frontdesk-ai-xi-gray.vercel.app and tap the quick reply **Timings**, or type "What time do you open on Saturday?" and press **Send**. The reply says the clinic is open 9:00 am to 8:00 pm on Saturday.
 2. Type "Do you do Invisalign?". The reply says it is not sure and will not guess, and that someone will call back within 2 working hours. A form appears under it: "So we can call you back (optional)", with "Your name" and "Phone number". Under the reply one line names the ticket, for example "Ticket T-123456 · Needs a person · Staff page".
@@ -116,7 +116,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 | N/A | Edit the clinic file with a form as well as the JSON box; "Use the original file" puts the shipped file back | Yes |
 | N/A | The clinic's own assistant name and quick replies, set in the clinic file | Yes, up to eight quick replies |
 | N/A | Another clinic's file, also with its facts in other shapes or a part left out | Yes |
-| N/A | "See example answers": eight example questions answered in one press, kept on the device | Yes |
+| N/A | "See example answers": twelve example questions in each of three languages answered in one press, kept on the device; "Clear examples" takes them away | Yes |
 | N/A | A model step that can only reword: a guard rejects any number, name or promise that is not in the answer or the file | Yes |
 
 The acceptance criteria and the test behind each row are in [the epics](docs/epics.md).
@@ -127,7 +127,7 @@ The acceptance criteria and the test behind each row are in [the epics](docs/epi
 | --- | --- |
 | [PRD.md](PRD.md) | Who it is for, the problem, the requirements, what is out of scope |
 | [SPEC-CHECK.md](SPEC-CHECK.md) | Each requirement of the specification, whether it is met and the test that shows it |
-| [TEST-RESULTS.md](TEST-RESULTS.md) | Each requirement asked on the live link: what was expected, the reply, the ticket, the screen |
+| [TEST-RESULTS.md](TEST-RESULTS.md) | The whole scope on the live link: what was expected, the reply, the ticket, the screen, in three languages |
 | [REPORT.md](REPORT.md) | The latest test results on the live link, known limits, what was not tested |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The parts, the files, the routes, how an answer is made, hosting |
 | [TECH-STACK.md](TECH-STACK.md) | Each technology chosen, why, and what it costs |

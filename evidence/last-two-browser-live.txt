@@ -1,8 +1,8 @@
 PASS patient: the not-sure reply | "I am not sure about that, and I will not guess. I have passed your question to our team, a"
-PASS staff, second browser, no code: the patient's ticket is listed in #ticket-queue (326 ms)
+PASS staff, second browser, no code: the patient's ticket is listed in #ticket-queue (329 ms)
 PASS its data-status is "needs human" | needs human
-PASS the page says it shows the last 30 minutes without names or numbers | 15 from other devices in the last 30 minutes, without names or phone numbers. Reload the page to see newer ones. Enter the desk code to see every ticket in full.
-PASS patient, first browser: the staff reply shows within 5 seconds (2628 ms)
+PASS the page says it shows the last 30 minutes without names or numbers | 49 from other devices in the last 30 minutes, without names or phone numbers. Reload the page to see newer ones. Enter the desk code to see every ticket in full.
+PASS patient, first browser: the staff reply shows within 5 seconds (2632 ms)
 PASS staff: the ticket's status changed to answered
 PASS staff: the edit is saved for every device | Saved on this device. Sending it to every device...
 PASS patient, first browser: the next answer uses the edit (Rs 7,777) | "Teeth whitening is Rs 7,777 and takes 60 minutes."

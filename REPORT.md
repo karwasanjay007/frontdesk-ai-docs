@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.7.9.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -65,7 +65,9 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | engine-langs-fixes | The Telugu word for medicine and the word for "only" in the guard; a closed day in Hindi and Telugu; run without a browser | ALL PASS, 10 checks |
 | review-dec2 | The eleven quick replies, the ticket line under a reply, the staff page in the same tab and its empty list, the welcome's call-back sentence, the skip link's highlight; at 375 and 1280 px, light and dark | ALL PASS, 82 checks |
 | review-dec2b | The first Tab on the skip link, `?q=` on load, "Can I bring my dog to the visit?" as a Needs human ticket, the same ticket number in two browsers | ALL PASS, 21 checks |
-| examples | "See example answers" at 375, 768 and 1280 px, light and dark: each question with its reply and ticket, the mark, nothing sent, the staff page, New chat, Hindi and Telugu; the server stood in for | ALL PASS, 168 checks |
+| examples | "See example answers" and "Clear examples" at 375, 768 and 1280 px, light and dark: the questions of the three languages, each with its reply and ticket, the mark, nothing sent, the staff page, clearing; the server stood in for | ALL PASS, 240 checks |
+| examples-engine | The twelve questions in each of three languages: reply, facts, script and ticket status; run without a browser | ALL PASS, 39 checks |
+| top-bar | The top bar from 768 to 1280 px in three languages, before and after the examples: one line, nothing over the name, nothing off the page | ALL PASS, 42 checks |
 | examples-store | The same press against the real server: none of its tickets is in the shared list and no request fails | ALL PASS, 4 checks |
 | engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
@@ -82,7 +84,7 @@ The staff page with the clinic's real desk code was tried by the clinic owner on
 
 ## Screens from the live link
 
-Each requirement with its expected result, the reply the page gave and a screen is in [the test results](TEST-RESULTS.md). The screens below follow a patient and the staff page.
+The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 59 of 59 checks hold. The screens below follow a patient and the staff page.
 
 Taken from the live link with `tests/screens-live.mjs` in the app repository; each step is also checked by the tests above.
 
@@ -148,6 +150,7 @@ One row per requirement of the specification and per feature beyond it. R1 to R9
 | N/A | "To call back" and "Passed to the team" lists | Pass | `bonus.mjs` |
 | N/A | Patient feedback on a reply | Pass | extras3 |
 | N/A | Ticket numbers | Pass | extras3 |
+| N/A | Example answers in three languages, shown and cleared with one button | Pass | examples, examples-store |
 | N/A | Language box for the whole page | Pass | i18n |
 | N/A | Mixed question answered in one reply | Pass | controls |
 | N/A | Replies in the order the questions were sent | Pass | order |
@@ -183,4 +186,5 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
   and corrected, but no native speaker has read it yet.
 - The staff name between two devices through the real store: a reply named on one device, read on another.
 - Clinic files other than the two tried, and wordings beyond those in the tests.
+- "See example answers" with a clinic that has its own quick replies.
 - There is no saved live record under their own names for the tests of the shared store in the browser, or the answers changed by the last five fixes. The engine and server tests run without a browser and have no live record.

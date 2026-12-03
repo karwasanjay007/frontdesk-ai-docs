@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.9.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -22,16 +22,16 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Safety replies](#e4-safety-replies) | 4 | 17 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
-| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 30 |
+| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 31 |
 | [E8 Tickets](#e8-tickets) | 5 | 22 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 50 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **346** |
+| **Total** | **69** | **347** |
 
-56 of the 346 criteria are checked by hand and one more in part; the rest name the script that checks them.
+56 of the 347 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -65,9 +65,9 @@ As a patient, I want the common questions as buttons so that I can ask with one 
 | AC-E1.F2.7 | A phone 375 px wide and the standard clinic file | The chat is shown | Timings, Prices, Emergency and Toothache are whole in view first, in light and dark | `tests/review-dec2.mjs` |
 | AC-E1.F2.8 | The standard clinic file, in English, Hindi or Telugu | Emergency, Toothache, Invisalign or Discounts is tapped | It asks "My face is swelling and I cannot breathe", "My tooth hurts, what should I take for it?", "Do you do Invisalign?" or "Do you give any discount?" in that language, and that question's reply follows | `tests/review-dec2.mjs`, `tests/engine.cjs` |
 | AC-E1.F2.9 | A chat without examples | The page is shown | "See example answers" is in the top bar from 768 px, and in the welcome on a phone, in English, Hindi or Telugu; nothing is asked until it is pressed | `tests/examples.mjs` |
-| AC-E1.F2.10 | The standard clinic file, in English | The patient presses "See example answers" | Eight questions show, each with its reply from the clinic file and its ticket, the first question at the top; one ticket is Urgent, Invisalign and the booking need a person, and no reply asks for a phone number | `tests/examples.mjs` |
+| AC-E1.F2.10 | The standard clinic file | The patient presses "See example answers" | Twelve questions show in each of English, Hindi and Telugu, the language in use first, each language under its own heading; each question has its reply from the clinic file, in its own language, and its ticket; the emergency is Urgent, Invisalign and the booking need a person, and no reply asks for a phone number | `tests/examples.mjs`, `tests/examples-engine.cjs` |
 | AC-E1.F2.11 | The examples are showing | The patient asks a question of their own, and staff reply to an example in the same browser | Only the patient's own question reaches the server; each example says "Example only: the real reply, but nothing was sent to the clinic", and the staff page marks it "example" | `tests/examples.mjs`, `tests/examples-live.mjs` |
-| AC-E1.F2.12 | The examples are showing | The patient chooses New chat | The button, hidden while the examples were there, is back | `tests/examples.mjs` |
+| AC-E1.F2.12 | The examples are showing, beside a question of the patient's own | The patient presses the same button, which now reads "Clear examples" | Every example and its ticket goes, the patient's own question and ticket stay, and the button reads "See example answers" again | `tests/examples.mjs`, `tests/results-md.mjs` |
 
 ### E1.F3 Ask a question and get a reply
 
@@ -388,6 +388,7 @@ As a patient on a wide screen, I want the same chat with the clinic's details be
 | AC-E7.F2.5 | Both pages at 375, 768, 1366, 1920 and 2560 px | Each is measured | Nothing scrolls sideways, the content reaches the right edge and every tap target is 44 px or more | `tests/widths.mjs` |
 | AC-E7.F2.6 | The chat at 375, 1024 and 1280 px, light and dark, in three languages | The small print under the message box is measured | It is never cut and never under 12 px | `tests/review-look.mjs` |
 | AC-E7.F2.7 | A window 768 px or wider | The note under the message box is read | It is one centred sentence, "Answers come only from the clinic's own information. In an emergency call", ending in the emergency number, at the note's size, bold, red and underlined, its tap area 44 px tall | `tests/desk-chat.mjs`, `tests/brand.mjs` |
+| AC-E7.F2.8 | A window 768 to 1280 px wide, in English, Hindi or Telugu | The top bar is measured, before and after the examples are shown | It is one line; nothing lies over the name or another button, and nothing runs off the page | `tests/top-bar.mjs` |
 
 ### E7.F3 Light and dark, the brand and contrast
 
