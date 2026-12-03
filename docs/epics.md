@@ -1,12 +1,13 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.7.8.1, the version on the live link.
+This page describes version 1.7.9.0, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
 does (When) and what must happen (Then). The last column names the test that proves the row. Tests are plain
 scripts in the `tests/` folder of the code; "checked by hand" means the row was tried on the live link and no
 script covers it. `tests/lib.mjs` is a helper the tests share, not a test, and `tests/screens-live.mjs` takes the screens in the report.
+`tests/results-md.mjs` writes [the test results](../TEST-RESULTS.md), and `tests/short-visit.mjs` lists what a visitor sees in a first short visit.
 
 How to run the tests is in [the implementation plan](../IMPLEMENTATION-PLAN.md#test-it); the latest results on
 the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
@@ -15,7 +16,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 
 | Epic | Features | Criteria |
 | --- | --- | --- |
-| [E1 Patient chat](#e1-patient-chat) | 6 | 33 |
+| [E1 Patient chat](#e1-patient-chat) | 6 | 37 |
 | [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 23 |
 | [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 17 |
 | [E4 Safety replies](#e4-safety-replies) | 4 | 17 |
@@ -28,9 +29,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 50 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **342** |
+| **Total** | **69** | **346** |
 
-56 of the 342 criteria are checked by hand and one more in part; the rest name the script that checks them.
+56 of the 346 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -63,6 +64,10 @@ As a patient, I want the common questions as buttons so that I can ask with one 
 | AC-E1.F2.6 | A clinic file with an `assistant` section that holds a name and its own quick replies | The chat page opens | The assistant carries that name and the chat shows the clinic's own quick replies; without the section the standard name and the eleven standard ones show | `tests/person.mjs`, `tests/other-clinic.cjs` |
 | AC-E1.F2.7 | A phone 375 px wide and the standard clinic file | The chat is shown | Timings, Prices, Emergency and Toothache are whole in view first, in light and dark | `tests/review-dec2.mjs` |
 | AC-E1.F2.8 | The standard clinic file, in English, Hindi or Telugu | Emergency, Toothache, Invisalign or Discounts is tapped | It asks "My face is swelling and I cannot breathe", "My tooth hurts, what should I take for it?", "Do you do Invisalign?" or "Do you give any discount?" in that language, and that question's reply follows | `tests/review-dec2.mjs`, `tests/engine.cjs` |
+| AC-E1.F2.9 | A chat without examples | The page is shown | "See example answers" is in the top bar from 768 px, and in the welcome on a phone, in English, Hindi or Telugu; nothing is asked until it is pressed | `tests/examples.mjs` |
+| AC-E1.F2.10 | The standard clinic file, in English | The patient presses "See example answers" | Eight questions show, each with its reply from the clinic file and its ticket, the first question at the top; one ticket is Urgent, Invisalign and the booking need a person, and no reply asks for a phone number | `tests/examples.mjs` |
+| AC-E1.F2.11 | The examples are showing | The patient asks a question of their own, and staff reply to an example in the same browser | Only the patient's own question reaches the server; each example says "Example only: the real reply, but nothing was sent to the clinic", and the staff page marks it "example" | `tests/examples.mjs`, `tests/examples-live.mjs` |
+| AC-E1.F2.12 | The examples are showing | The patient chooses New chat | The button, hidden while the examples were there, is back | `tests/examples.mjs` |
 
 ### E1.F3 Ask a question and get a reply
 

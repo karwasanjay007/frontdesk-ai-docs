@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.7.8.1 | 2 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.7.9.0 | 3 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.7.8.1 |
+| In the user's words | First release 1.0.0.0 | Today 1.7.9.0 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -22,6 +22,7 @@ What today's version has that the first release did not:
 | Editing the clinic file | A JSON box | A form as well, with the assistant's name and quick replies |
 | Tickets | No numbers | Ticket numbers ("T-" and six digits, the same on every device), a line under the reply that opened one with a link to the staff page in the same tab, the chat thread, Helpful and Not helpful |
 | Quick replies | Six | Eleven, with Emergency, Toothache, Invisalign and Discounts; a clinic's own set is kept as it is |
+| Seeing what it can do | By typing questions | Also "See example answers": eight example questions answered in one press, kept on the device |
 | Phone chat | Controls round the message box | The quick replies as one row above a slim message box from the first visit, a "+" menu |
 | Desktop chat | A clinic information drawer | Clinic information pinned on the right, answers in a column |
 | The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit; a Hindi or Telugu reply holds only the draft's numbers and days |
@@ -32,6 +33,16 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.7.9.0 (3 December 2026)
+
+- "See example answers", in the top bar from 768 px and in the welcome on a phone, in English, Hindi and Telugu. One
+  press asks the assistant eight questions (Saturday's hours, a price, a treatment the file does not name, toothache, an
+  emergency, a trick question, a question in Hindi, a booking with a time) and shows each reply with its ticket.
+- The replies are worked out at that moment from the clinic file, without the language model. Each says "Example only:
+  the real reply, but nothing was sent to the clinic": the tickets stay in this browser, where its staff page shows them
+  marked "example". The button goes once the chat holds the examples and comes back with New chat.
+- [Test results](TEST-RESULTS.md): each requirement asked on the live link, with the reply the page gave and a screen.
 
 ## Version 1.7.8.1 (2 December 2026)
 

@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.7.8.1, the version on the live link.
+This page describes version 1.7.9.0, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -60,6 +60,7 @@ reach OpenRouter.
 | `layout.js` | Pins the clinic panel beside the chat from 1024 px |
 | `compact.js` | The "+" menu, and on a phone the strip with language, theme and emergency |
 | `callback-ask.js` | One line above the call-back form while no phone number is known |
+| `examples.js`, `examples.css` | "See example answers": asks the rules engine its example questions through `window.FDChat`, a small hook in `chat.js`, and shows the replies; the tickets carry `example: true`, which `sync.js` and `shared.js` leave out of what they send |
 | `mark-link.js` | The brand mark in the top bar opens `https://sai4b.com` in a new tab |
 | `sync.js` | Mirrors tickets to `/api/tickets`; on the staff page, the open view without a code, the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
 | `shared.js` | The clinic file from `/api/clinic`, messages to `/api/messages`; exposes `window.FDShared` |
@@ -83,7 +84,7 @@ reach OpenRouter.
 | `package.json`, `VERSION`, `.vercelignore` | One dependency (`@neondatabase/serverless`), Node 20 or later; the version number; what stays off the site |
 
 The chat page loads `core.js`, `chat.js`, `layout.js`, `sync.js`, `shared.js`, `compact.js`,
-`callback-ask.js`, `mark-link.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
+`callback-ask.js`, `mark-link.js`, `examples.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
 `staff/form.js`, `sync.js`, `shared.js`, `mark-link.js`.
 
 ## The routes

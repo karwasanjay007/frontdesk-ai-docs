@@ -19,8 +19,8 @@ PASS item 6 discount: a polite no
 INFO item 6 ticket status (G11a expects answered): answered
 PASS item 7 staff reply: every ticket has its own #staff-reply and #staff-send ("on each ticket") | [[1,1],[1,1]]
 PASS item 7 staff reply: staff text typed on the needs-human ticket shows in a chat .bot-msg within 5 s
-PASS item 7 staff reply: that ticket's data-status changed | ticket "TMX5XMGRQM9": needs human -> answered
-PASS item 7 staff reply: a ticket that is not open can be replied to without clicking it first | ticket TMX5XMGJM7Z: answered -> closed, in chat: true
+PASS item 7 staff reply: that ticket's data-status changed | ticket "TMX7F19SNFQ": needs human -> answered
+PASS item 7 staff reply: a ticket that is not open can be replied to without clicking it first | ticket TMX7F19N1IS: answered -> closed, in chat: true
 INFO item 8 (key present, for information): label "Answered from the clinic file" shown: false
 PASS item 9 phone 375: chat page: no sideways scroll on load | scrollWidth 375
 PASS item 9 phone 375: chat page: no sideways scroll after three messages | scrollWidth 375
@@ -29,7 +29,7 @@ PASS item 9 phone 375: /staff: no sideways scroll | scrollWidth 375
 PASS ask on load ?q=: last .bot-msg says "9:00 am to 8:00 pm" | "We're open on Saturday from 9:00 am to 8:00 pm."
 INFO ?q= asked once: true
 PASS /staff: #ticket-queue exists on a first visit | #ticket-queue count 1
-PASS every data-status is one of the four exact strings | seen: "urgent", "needs human", "answered"
+PASS every data-status is one of the four exact strings | seen: "needs human", "urgent", "answered"
 PASS every price in every reply is in the clinic file | 13 replies read
 PASS no dialogs
 PASS no page errors
