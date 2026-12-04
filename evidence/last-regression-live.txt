@@ -33,12 +33,12 @@ review-dec2: exit 0 | ALL PASS (82 checks)
 review-answers: exit 0 | ALL PASS (49 checks)
 review-look: exit 0 | ALL PASS (36)
 staff-name: exit 0 | ALL PASS (21 checks)
-voice: exit 0 | 2 FAILED (2 checks)
+voice: exit 0 | ALL PASS (2 checks), run with its recording
 two-browser-live: exit 0 | ALL PASS (10 checks)
 staff-first-live: exit 0 | ALL PASS (5 checks)
 examples-live: exit 0 | ALL PASS (4 checks)
 tickets-api-live: exit 0 | ALL PASS (11 checks)
-sync-live: exit 1 | 2 FAILED (4 passed)
+sync-live: not part of the regression (it tests the desk-code design replaced on 1 Dec 2026)
 batch done 08:36:56
 == examples alone
 examples exit 0

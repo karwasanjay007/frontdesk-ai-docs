@@ -374,7 +374,7 @@ As a patient on a phone, I want the conversation to have the screen and the mess
 | AC-E7.F1.4 | The chat page and the staff page at 375 px | Each is measured | Nothing scrolls sideways, the message box and Send are in view, and every tap target is 44 px or more in height and width | `tests/widths.mjs` |
 | AC-E7.F1.5 | The chat page on a phone | The header is read | "FrontDesk AI" is shown small above the clinic name | checked by hand |
 | AC-E7.F1.6 | The chat page on a phone | The language box is looked at | It is a bordered round control 44 px tall, with "EN" and its arrow close together | checked by hand |
-| AC-E7.F1.7 | The chat page at 767 px or narrower | The patient opens "Clinic info" | The panel starts below the top bar and ends at the screen's foot, with no sideways scroll; with it open, the emergency number, Light or dark and Staff page can still be pressed, and its own button closes it | `tests/review-dec4.mjs`, check s26 in [the test results](../TEST-RESULTS.md) |
+| AC-E7.F1.7 | The chat page at 767 px or narrower | The patient opens "Clinic info" | The panel starts below the top bar and ends at the screen's foot, with no sideways scroll; with it open, the emergency number, Light or dark and Staff page can still be pressed, and its own button closes it | `tests/review-dec4.mjs`, check s26 in [the test results](../TEST-RESULTS.md), `tests/phones-live.mjs` |
 
 ### E7.F2 Desktop, and the widths where things change
 
@@ -794,7 +794,7 @@ As a patient, I want both pages to work from this browser when the store is away
 | AC-E11.F8.3 | The store stops answering | The pages keep running | Each failed try waits 5 seconds longer, up to a minute; the page stops waiting for a request after 4 seconds but lets it finish; the pages work from this browser | checked by hand |
 | AC-E11.F8.4 | The store cannot be reached | Staff press "Save clinic file" | The line says "Saved on this device only: the shared store could not be reached." | checked by hand |
 | AC-E11.F8.5 | A patient asks, or staff reply, and the tab goes to the background at once | The store is read | The question or reply still reached it; a tab in the background sends what changed and stops asking for news | `tests/sync-scale.mjs` |
-| AC-E11.F8.6 | A store that takes 6.5 seconds to answer, a store that answers `unavailable`, or a link pressed while a request is on its way | The chat or the staff page is used | No request is cancelled and none shows as failed in the browser log: the page stops waiting after 4 seconds and lets the request finish, sends it with keepalive, and reads `unavailable` as a store that cannot be reached; the patient sees the same answers | `tests/review-dec4.mjs`, check s27 in [the test results](../TEST-RESULTS.md) |
+| AC-E11.F8.6 | A store that takes 6.5 seconds to answer, a store that answers `unavailable`, or a link pressed while a request is on its way | The chat or the staff page is used | No request is cancelled and none shows as failed in the browser log: the page stops waiting after 4 seconds and lets the request finish, sends it with keepalive, and reads `unavailable` as a store that cannot be reached; the patient sees the same answers | `tests/review-dec4.mjs`, check s27 in [the test results](../TEST-RESULTS.md), `tests/cold-visit-live.mjs` |
 
 ## E12 Server routes and limits
 

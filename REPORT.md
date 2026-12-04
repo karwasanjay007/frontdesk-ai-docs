@@ -72,6 +72,8 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
 | review-dec4 | Each press says what it did in the status line under the top bar (light and dark, the skip link, Helpful and Not helpful), still there 3 seconds later, at 375 and 1280 px; on a phone the Clinic info panel leaves the top bar in reach; no request reported as failed with a slow store, a store that cannot be reached, or a link pressed during a request ([test results](TEST-RESULTS.md) s24 to s27) | ALL PASS, 45 checks on the live link (49 locally, with a slow and an unreachable store stood in for); the record is `tests/last-review-dec4-live.txt` in the code folder |
+| phones-live | As four phones with touch taps, 320 to 412 px wide: light and dark and the skip link each change the words on the page; the Saturday question is answered; with Clinic info open a tap on light and dark lands; Staff page opens with the ticket list; no sideways scroll; no failed request | All pass, 28 checks |
+| cold-visit-live | The first visit after seven minutes with no traffic, every request watched: a question, its ticket, then the staff page | Every request answered 200, none cancelled; the first call to the store took 1.4 seconds |
 
 The records that do not end in a plain pass line:
 
