@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.8.0.0, the version on the live link.
+This page describes version 1.8.1.0, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -64,6 +64,7 @@ reach OpenRouter.
 | `mark-link.js` | The brand mark in the top bar opens `https://sai4b.com` in a new tab |
 | `sync.js` | Mirrors tickets to `/api/tickets`; on the staff page, the open view without a code, the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
 | `shared.js` | The clinic file from `/api/clinic`, messages to `/api/messages`; exposes `window.FDShared` |
+| `seen.js`, `seen.css` | Loaded by both pages: the status line `#fd-status` under the top bar, the first text after the skip link, which says in English, Hindi or Telugu what a press did (light and dark, the skip link, Helpful and Not helpful, a phone link, a link that opens a new tab) and stays until the next press; on a phone, the Clinic info panel opened below the top bar |
 | `styles.css`, `brand.css`, `layout.css`, `compact.css` | Base styles; brand palette and fonts; the wide layout; the phone chat and the desktop composer |
 | `reach.css` | Loaded by both pages: the line under a reply that names its ticket, the message box's highlight after the skip link, the first four quick replies whole on a 375 px phone, the link in the empty staff list |
 | `clinic-data.json` | The shipped clinic file |
@@ -84,8 +85,8 @@ reach OpenRouter.
 | `package.json`, `VERSION`, `.vercelignore` | One dependency (`@neondatabase/serverless`), Node 20 or later; the version number; what stays off the site |
 
 The chat page loads `core.js`, `chat.js`, `layout.js`, `sync.js`, `shared.js`, `compact.js`,
-`callback-ask.js`, `mark-link.js`, `examples.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
-`staff/form.js`, `sync.js`, `shared.js`, `mark-link.js`.
+`callback-ask.js`, `mark-link.js`, `examples.js`, `seen.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
+`staff/form.js`, `sync.js`, `shared.js`, `mark-link.js`, `seen.js`.
 
 ## The routes
 
@@ -153,8 +154,11 @@ technology was chosen is in [the tech stack](TECH-STACK.md#choices).
 | `FRONTDESK_CHAT_PER_MINUTE` | Optional request limit for `/api/chat` |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | The Redis fallback store, used only when `DATABASE_URL` is not set; when set, they also hold the request counts |
 
-When the store cannot be reached, `/api/clinic` still returns the shipped file, `sync.js` and `shared.js` go
-quiet and try again later, and both pages work from the browser's own copy. The staff page says so under the
+When the store cannot be reached, `/api/tickets`, `/api/messages` and `/api/clinic` answer 200 with
+`unavailable: true` and the reason, `sync.js` and `shared.js` go quiet and try again later, and both pages work
+from the browser's own copy. The page never cancels a request: after its time it stops waiting and lets the
+request finish, and it sends with keepalive so a request survives a link being pressed, so a browser's log shows
+no failed request. The staff page says so under the
 ticket list and under the clinic file editor.
 
 ## Security and privacy

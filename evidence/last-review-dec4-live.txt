@@ -1,0 +1,46 @@
+PASS 375 px: no status line before anything is pressed
+PASS 375 px: skip link: the words on the page change | "The cursor is in the message box. Type your question."
+PASS 375 px: skip link: the status line is the first text after the skip link | at 24
+PASS 375 px: skip link: the cursor is in #chat-input
+PASS 375 px: skip link: the status line is still there 3 seconds later
+PASS 375 px: theme: the page colour changes | rgb(246, 241, 231) -> rgb(15, 28, 42)
+PASS 375 px: theme: the words on the page change | "Dark theme is on."
+PASS 375 px: theme: the button says it is pressed
+PASS 375 px: theme: the status line is still there 3 seconds later
+PASS 375 px: theme: a second press says light | "Light theme is on."
+PASS 375 px: the status line fits the screen, no sideways scroll | {"l":102.8984375,"r":272.1015625,"w":375,"sw":375}
+PASS 375 px: the Saturday question is still answered
+PASS 375 px: the status line went with the next press
+PASS 375 px: Helpful: the words on the page change | "Thank you. Marked as helpful."
+PASS 375 px: Not helpful: the status line says so | "Thank you. Marked as not helpful."
+PASS 375 px: hi: the theme line is in that language | "डार्क थीम चालू है।"
+PASS 375 px: te: the theme line is in that language | "లైట్ థీమ్ ఆన్‌లో ఉంది."
+PASS 375 px: no failed request and no error | 
+PASS 1280 px: no status line before anything is pressed
+PASS 1280 px: skip link: the words on the page change | "The cursor is in the message box. Type your question."
+PASS 1280 px: skip link: the status line is the first text after the skip link | at 24
+PASS 1280 px: skip link: the cursor is in #chat-input
+PASS 1280 px: skip link: the status line is still there 3 seconds later
+PASS 1280 px: theme: the page colour changes | rgb(246, 241, 231) -> rgb(15, 28, 42)
+PASS 1280 px: theme: the words on the page change | "Dark theme is on."
+PASS 1280 px: theme: the button says it is pressed
+PASS 1280 px: theme: the status line is still there 3 seconds later
+PASS 1280 px: theme: a second press says light | "Light theme is on."
+PASS 1280 px: the status line fits the screen, no sideways scroll | {"l":555.3984375,"r":724.6015625,"w":1280,"sw":1280}
+PASS 1280 px: the Saturday question is still answered
+PASS 1280 px: the status line went with the next press
+PASS 1280 px: Helpful: the words on the page change | "Thank you. Marked as helpful."
+PASS 1280 px: Not helpful: the status line says so | "Thank you. Marked as not helpful."
+PASS 1280 px: hi: the theme line is in that language | "डार्क थीम चालू है।"
+PASS 1280 px: te: the theme line is in that language | "లైట్ థీమ్ ఆన్‌లో ఉంది."
+PASS 1280 px: no failed request and no error | 
+PASS 375 px: Clinic info opens the panel with the timings
+PASS 375 px: the panel starts below the bar and its tools, ends at the screen, no sideways scroll | {"drawerTop":110,"drawerBottom":812,"themeBottom":108,"staffBottom":50,"h":812,"sw":375,"w":375}
+PASS 375 px: the emergency number says what it opens | "Opening your phone to call 9800000123."
+PASS 375 px: light and dark works with the panel open | "Dark theme is on."
+PASS 375 px: the panel closes with its own button
+PASS 375 px: Staff page opens from under the open panel, with #ticket-queue
+PASS 375 px: no failed request and no error | 
+PASS the staff link opens the staff page
+PASS a link pressed during a request: nothing is reported as failed | 
+ALL PASS (45 checks)

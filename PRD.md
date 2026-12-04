@@ -1,6 +1,6 @@
 # FrontDesk AI: product requirements
 
-This page describes version 1.8.0.0, the version on the live link.
+This page describes version 1.8.1.0, the version on the live link.
 
 FrontDesk AI is the front desk of a dental clinic as a patient chat. A patient asks a question and gets an
 answer taken only from the clinic's own file. Anything the file cannot answer, and every emergency, goes to a
@@ -77,6 +77,8 @@ are.
 | On a desktop the chat reads the same way, with the clinic information pinned on the right | Layout, themes and accessibility |
 | I can switch between light and dark, and the button says which theme is on | Layout, themes and accessibility |
 | I can skip straight to the message box with the keyboard | Layout, themes and accessibility |
+| Every press tells me in words what it did, in my language, in a line under the top bar | Layout, themes and accessibility |
+| On a phone, with Clinic info open, I can still reach the language box, the light and dark button and the staff page link | Layout, themes and accessibility |
 
 ### Beyond the specification: for front-desk staff
 

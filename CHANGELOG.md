@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.0.0 | 3 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.1.0 | 4 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.0.0 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.1.0 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -33,6 +33,23 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.1.0 (4 December 2026)
+
+- Every press says what it did in words. One status line, the first text of the page after the skip link and drawn
+  just under the top bar, stays until the next press: the light and dark button, the skip link, Helpful and Not
+  helpful, phone links and links that open a new tab each put a line there, in English, Hindi and Telugu, on the chat
+  page and on the staff page.
+- The page no longer cancels a request. It used to cut one off after a time limit (4 seconds for the ticket and
+  message sync, a limit on the model step and on Listen), which a browser's log shows as failed; now it stops waiting
+  after the same time and lets the request finish, and sends with keepalive so a request also survives a link being
+  pressed. The chat falls back at the same moment as before.
+- When the ticket store cannot be reached, `/api/tickets`, `/api/messages` and `/api/clinic` answer 200 with
+  `unavailable` and the reason instead of 502; the page keeps its own copy and tries again, as before.
+- On a phone, up to 767 px, the Clinic info panel opens below the top bar instead of covering the whole screen, so
+  the language box, the light and dark button and the staff page link stay in reach while it is open.
+- A new test, `review-dec4`: 49 checks locally with a slow and an unreachable store, 45 on the live link. The live
+  regression of 4 December 2026 passes in 41 suites, and the automated visit ends ROBOT OK at 1280 and 375 px.
 
 ## Version 1.8.0.0 (3 December 2026)
 

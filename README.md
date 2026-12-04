@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.8.0.0, the version on the live link.
+This page describes version 1.8.1.0, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -13,7 +13,7 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [The whole scope on the live link](TEST-RESULTS.md): every requirement, twelve scenarios in each of three languages and every point raised, with the reply the page gave and a screen of each |
-| Versions | 1.8.0.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.8.1.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -91,7 +91,8 @@ One row per requirement of the specification and per feature beyond it. "Require
 | N/A | Asking for the phone number always gets it, also beside another answer | Yes |
 | N/A | Helpful and Not helpful under a reply | Yes |
 | N/A | Continue on WhatsApp under a reply | Yes |
-| N/A | Clinic info: today's hours with Call, WhatsApp and Directions, the week's timings, the doctors and the address, with an Open now or Closed now sign | Yes |
+| N/A | Clinic info: today's hours with Call, WhatsApp and Directions, the week's timings, the doctors and the address, with an Open now or Closed now sign | Yes; on a phone it opens below the top bar, so the language box, the light and dark button and the staff page link stay in reach |
+| N/A | Every press says what it did: one status line under the top bar for the light and dark button, the skip link, Helpful and Not helpful, phone links and links that open a new tab | Yes, in English, Hindi and Telugu, on the chat and the staff page |
 | N/A | A note after hours saying when the clinic opens next | Yes |
 | N/A | New chat | Yes |
 | N/A | Phone layout: "FrontDesk AI" above the clinic name in the header, the language box as a round control, the quick replies as one row above the message box from the first visit, a "+" menu as a bottom sheet, a slim message box | Yes, up to 767 px |

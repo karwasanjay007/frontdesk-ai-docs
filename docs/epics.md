@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.8.0.0, the version on the live link.
+This page describes version 1.8.1.0, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -22,16 +22,16 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Safety replies](#e4-safety-replies) | 4 | 17 |
 | [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
-| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 31 |
+| [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 33 |
 | [E8 Tickets](#e8-tickets) | 5 | 22 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
-| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 50 |
+| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 51 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **347** |
+| **Total** | **69** | **350** |
 
-56 of the 347 criteria are checked by hand and one more in part; the rest name the script that checks them.
+56 of the 350 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -374,6 +374,7 @@ As a patient on a phone, I want the conversation to have the screen and the mess
 | AC-E7.F1.4 | The chat page and the staff page at 375 px | Each is measured | Nothing scrolls sideways, the message box and Send are in view, and every tap target is 44 px or more in height and width | `tests/widths.mjs` |
 | AC-E7.F1.5 | The chat page on a phone | The header is read | "FrontDesk AI" is shown small above the clinic name | checked by hand |
 | AC-E7.F1.6 | The chat page on a phone | The language box is looked at | It is a bordered round control 44 px tall, with "EN" and its arrow close together | checked by hand |
+| AC-E7.F1.7 | The chat page at 767 px or narrower | The patient opens "Clinic info" | The panel starts below the top bar and ends at the screen's foot, with no sideways scroll; with it open, the emergency number, Light or dark and Staff page can still be pressed, and its own button closes it | `tests/review-dec4.mjs`, check s26 in [the test results](../TEST-RESULTS.md) |
 
 ### E7.F2 Desktop, and the widths where things change
 
@@ -420,6 +421,7 @@ As a patient using a keyboard or a screen reader, I want to use the chat fully.
 | AC-E7.F4.7 | The device asks for less motion | The chat is used | Animations stop | checked by hand |
 | AC-E7.F4.8 | The chat page, light or dark, at 375 or 1280 px | The skip link is used with Enter or a click | The message box shows a highlight for about 2 seconds | `tests/review-dec2.mjs` |
 | AC-E7.F4.9 | A fresh chat page | The patient clicks the greeting before asking anything, then sends a question | The click leaves the focus where it was; after sending, the cursor is back in the message box | `tests/review-dec2b.mjs` |
+| AC-E7.F4.10 | The chat page or the staff page, at 375 or 1280 px, light or dark, in English, Hindi or Telugu | The patient presses Light or dark, the skip link, Helpful or Not helpful, a phone link or a link that opens a new tab | One status line (`#fd-status`, role status), the first text after the skip link and drawn under the top bar, says what the press did in the chosen language (for example "Dark theme is on.", "The cursor is in the message box. Type your question."), fits the screen, and stays until the next press; before any press it is empty | `tests/review-dec4.mjs`, checks s24 and s25 in [the test results](../TEST-RESULTS.md) |
 
 ## E8 Tickets
 
@@ -708,7 +710,7 @@ As the clinic owner, I want the shared data in one database so that it survives 
 | --- | --- | --- | --- | --- |
 | AC-E11.F2.1 | `DATABASE_URL` is set | A route first runs | Postgres is the store; the tables `messages`, `tickets` and `clinic_data` are created if missing, written and read | `tests/store.cjs` |
 | AC-E11.F2.2 | Postgres is the store | Any ticket, message or clinic file is written | No value is ever part of the SQL text; values travel as parameters, and nothing goes to Redis | `tests/store.cjs` |
-| AC-E11.F2.3 | The first connection to Postgres fails | The next request arrives | The failed start answers 502 and is not remembered; the next request sets the tables up and works | `tests/store.cjs` |
+| AC-E11.F2.3 | The first connection to Postgres fails | The next request arrives | The failed start answers 200 with `unavailable: true` and the reason, and is not remembered; the next request sets the tables up and works | `tests/store.cjs` |
 | AC-E11.F2.4 | `DATABASE_URL` is not set and the Redis REST variables are | The routes run | The code falls back to Redis and the same rules hold: the list newest first, a patient's own small list, the newest 300 kept | `tests/tickets-redis.cjs` |
 | AC-E11.F2.5 | Neither is set | The routes run | The ticket and message routes answer 503, a clinic save answers 503, and the shipped clinic file is still served | `tests/store.cjs` |
 | AC-E11.F2.6 | The live link | `/api/health` is read | It names `postgres` as the store | checked by hand |
@@ -789,9 +791,10 @@ As a patient, I want both pages to work from this browser when the store is away
 | --- | --- | --- | --- | --- |
 | AC-E11.F8.1 | No store is set up | The patient asks a question | The chat answers as usual, tries the store once and stops, and the fine print is unchanged | `tests/sync.mjs` |
 | AC-E11.F8.2 | No store is set up, or every server route is blocked | The staff page opens | There is no desk code box or switch, and this browser's tickets show | `tests/sync.mjs` |
-| AC-E11.F8.3 | The store stops answering | The pages keep running | Each failed try waits 5 seconds longer, up to a minute; a request is given up after 4 seconds; the pages work from this browser | checked by hand |
+| AC-E11.F8.3 | The store stops answering | The pages keep running | Each failed try waits 5 seconds longer, up to a minute; the page stops waiting for a request after 4 seconds but lets it finish; the pages work from this browser | checked by hand |
 | AC-E11.F8.4 | The store cannot be reached | Staff press "Save clinic file" | The line says "Saved on this device only: the shared store could not be reached." | checked by hand |
 | AC-E11.F8.5 | A patient asks, or staff reply, and the tab goes to the background at once | The store is read | The question or reply still reached it; a tab in the background sends what changed and stops asking for news | `tests/sync-scale.mjs` |
+| AC-E11.F8.6 | A store that takes 6.5 seconds to answer, a store that answers `unavailable`, or a link pressed while a request is on its way | The chat or the staff page is used | No request is cancelled and none shows as failed in the browser log: the page stops waiting after 4 seconds and lets the request finish, sends it with keepalive, and reads `unavailable` as a store that cannot be reached; the patient sees the same answers | `tests/review-dec4.mjs`, check s27 in [the test results](../TEST-RESULTS.md) |
 
 ## E12 Server routes and limits
 
@@ -829,7 +832,7 @@ As the clinic owner, I want anyone to read the clinic file, a change made withou
 | AC-E12.F3.1 | Anyone | `/api/clinic` is read | It returns the saved file, or the shipped file when none is saved, and says which; it also says `open: true` when the file in use was saved with no code, and the file itself never carries that mark | `tests/store.cjs`, `tests/open-view.cjs` |
 | AC-E12.F3.2 | A wrong desk code | A file is posted | The save is refused with 401; a code sent while the server has no desk code set is refused with 403 | `tests/store.cjs` |
 | AC-E12.F3.3 | With the desk code sent, or with no code at all | A file is posted | It is saved only if it is an object under 100,000 characters with a clinic name, address, phone and emergency phone, at least one line of hours, one named doctor and one service with a name and a price; a refusal answers 400 and names the part | `tests/store.cjs` |
-| AC-E12.F3.4 | The store throws or cannot be reached | The file is read | The shipped file is still returned with 200; a save answers 502 | `tests/store.cjs` |
+| AC-E12.F3.4 | The store throws or cannot be reached | The file is read | The shipped file is still returned with 200; a save answers 200 with `unavailable: true` and "store not reachable", and the ticket and message routes answer the same | `tests/store.cjs` |
 | AC-E12.F3.5 | No desk code at all | A file is posted, or a reset | A good file is saved for every device and serves for 2 hours, then the shipped file returns; a reset puts the shipped file back for every device; one address is held to 20 such requests a minute, then 429 | `tests/open-view.cjs`, `tests/two-browser-live.mjs` |
 
 ### E12.F4 The model step on the server

@@ -1,6 +1,6 @@
 # FrontDesk AI: implementation plan
 
-This page describes version 1.8.0.0, the version on the live link.
+This page describes version 1.8.1.0, the version on the live link.
 
 How to run the product, test it and release it, and the order it was built in. The parts are described in
 [the architecture](ARCHITECTURE.md) and the reasons for each in [the tech stack](TECH-STACK.md#choices).
@@ -66,6 +66,8 @@ Two flags matter for the tests of the specification:
 while they run, and the two-browser test plays the patient in one browser and the staff in a second one with no
 desk code. They leave test tickets in the store, which are
 removed after the keeping time in [the data model](docs/data-model.md#where-data-is-kept).
+`tests/review-dec4.mjs` runs both ways: against the local site it stands in for a slow store and one that cannot
+be reached; with `live` after the address it only watches the real requests.
 
 What to run when:
 

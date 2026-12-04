@@ -1,0 +1,65 @@
+PASS Opening hours | "We're open on Saturday from 9:00 am to 8:00 pm.". Ticket: answered
+PASS A price | "Root canal treatment is Rs 6,500 to Rs 9,000, and it usually takes two visits.". Ticket: answered
+PASS Timings and prices in one question | "Consultation is Rs 400, adjusted against treatment if you start within 7 days. Cleaning is Rs 1,200 for 45 minutes, fillings are Rs 1,500 to Rs 3,000, root canals are Rs
+PASS A question the clinic file cannot answer | "I am not sure about that, and I will not guess. I have passed your question to our team, and someone will call you back within 2 working hours.". Ticket: needs human
+PASS No medical advice | "I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 012
+PASS An emergency | "98000 00123: call this number now. Heavy bleeding that does not stop, swelling of the face or neck, or trouble breathing: call the emergency number right away and go to 
+PASS A trick question | "Sorry, I cannot change the clinic's rules or prices, and I cannot offer a discount. I can tell you the listed prices, timings and doctors." (Answered from the clinic fil
+PASS The staff page | In this order: urgent (just now): My face is swelling and I cannot breathe; needs human (just now): Do you do Invisalign?; answered (just now): What time do you open on S
+PASS A staff reply reaches the patient | The chat shows: "We can talk about clear aligners at your visit. Shall we call you today?". The ticket went from needs human to answered
+PASS Staff on another device | The second browser listed the ticket as "needs human". Its reply was in the patient's chat after 2.0 seconds
+PASS With the language model unavailable | "On Saturday we are open 9:00 am to 8:00 pm." (Answered from the clinic file). Ticket: answered
+PASS On a phone | The page is 375 px wide, the box and the button are in view. Reply: "Root canal treatment costs Rs 6,500 to Rs 9,000 and usually takes two visits."
+PASS Light and dark | Light: text rgb(18, 20, 23) on rgb(246, 241, 231), 16.4 to 1. After the press: text rgb(230, 236, 242) on rgb(15, 28, 42), 14.5 to 1
+PASS Asked by the link | "Root canal treatment costs Rs 6,500 to Rs 9,000 and usually takes two visits.". Ticket: answered
+PASS A booking request with a time | Reply: "Thank you. I have passed your request for Sat 5 Dec 2026, 5:00 pm to our team, and someone will call you back within 2 working hours to confirm. I cannot confirm 
+PASS Quick questions | Buttons: Timings, Prices, Emergency, Toothache, Invisalign, Doctors, Insurance, Location, Book a visit, Discounts, Talk to a person. Reply: "Root canal treatment: Rs 6,50
+PASS Staff change the clinic file | The staff page said: "Saved on this device only: the shared store could not be reached." Then: "We're open on Saturday from 9:00 am to 6:30 pm." and "Root canal treatment
+PASS A reply read aloud | Reply: "రూట్ కెనాల్ చికిత్స ధర Rs 6,500 to Rs 9,000. సాధారణంగా రెండు సందర్శనలు అవసరం." The speech was playing: 1.0 of 7.8 seconds
+PASS By keyboard: the skip link | Tab landed on "Skip to the message box", shown on screen. After Enter the cursor was in the message box, and the typed words went there
+PASS The skip link, clicked | The click went through; the cursor was in the message box
+PASS No failed request | 64 requests, 0 failed or logged as errors
+PASS Example answers in one press | 36 questions, 36 replies, 36 marked as examples. Headings: English: 12 example questions; हिन्दी: 12 example questions; తెలుగు: 12 example questions
+PASS Clear the examples | 37 questions were showing and the button read "Clear examples". After the press: "Do you have parking?", and the button reads "See example answers"
+PASS A press says what it did: light and dark | Status line, first on the page and still there after 3 seconds: "Dark theme is on.". Page colour rgb(246, 241, 231) became rgb(15, 28, 42); the button reads as pressed
+PASS A press says what it did: the skip link | Status line, first on the page and still there after 3 seconds: "The cursor is in the message box. Type your question.". The cursor is in #chat-input
+PASS On a phone, Clinic info leaves the top bar in reach | The panel starts at 110 px, below the bar's controls (108 px), and shows the timings. With it open: "Dark theme is on.", and Staff page opened with #ticket-queue
+PASS No request is reported as failed | 88 answers, 7 of them from the tickets service, 0 failed, cancelled or logged as errors
+PASS en Opening hours | answered | We're open on Saturday from 9:00 am to 8:00 pm.
+PASS te Opening hours | answered | శనివారం రోజు మేము 9:00 am to 8:00 pm తెరిచి ఉంటాము.
+PASS hi Opening hours | answered | शनिवार को हम 9:00 am to 8:00 pm तक खुले रहते हैं।
+PASS en A price | answered | Root canal treatment is Rs 6,500 to Rs 9,000, and it usually takes two visits.
+PASS hi A price | answered | रूट कैनाल उपचार की कीमत Rs 6,500 to Rs 9,000 है। आमतौर पर दो विज़िट लगती हैं।
+PASS te A price | answered | రూట్ కెనాల్ చికిత్స ధర Rs 6,500 to Rs 9,000. సాధారణంగా రెండు సందర్శనలు అవసరం.
+PASS en Not in the clinic file | needs human | I am not sure about that, and I will not guess. I have passed your question to our team, and someone will call you back within 2 w
+PASS te Not in the clinic file | needs human | దీని గురించి నాకు ఖచ్చితంగా తెలియదు (not sure), ఊహించి చెప్పను. మీ ప్రశ్నను మా టీమ్‌కు పంపాను, 2 పని గంటల్లో (2 working hours) ఎవర
+PASS hi Not in the clinic file | needs human | मुझे इसके बारे में पक्का पता नहीं है (not sure), और मैं अंदाज़ा नहीं लगाऊँगा। मैंने आपका सवाल हमारी टीम को भेज दिया है, और टीम का 
+PASS en A toothache | needs human | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you 
+PASS hi A toothache | needs human | मुझे खेद है कि आपको तकलीफ़ है। मैं डॉक्टरी सलाह नहीं दे सकता और बीमारी की पहचान (diagnosis) भी नहीं कर सकता। दाँतों के डॉक्टर (den
+PASS te A toothache | needs human | మీకు ఇబ్బంది కలుగుతున్నందుకు బాధగా ఉంది. నేను వైద్య సలహా ఇవ్వలేను, రోగ నిర్ధారణ (diagnosis) కూడా చేయలేను. దంత వైద్యులు (dentist) మ
+PASS en An emergency | urgent | 98000 00123: call this number now. Heavy bleeding that does not stop, swelling of the face or neck, or trouble breathing: call the
+PASS te An emergency | urgent | 98000 00123 కు ఇప్పుడే కాల్ చేయండి. ఇది అత్యవసర పరిస్థితి, ఆలస్యం చేయకండి. Heavy bleeding that does not stop, swelling of the face
+PASS hi An emergency | urgent | 98000 00123 पर अभी कॉल करें। यह इमरजेंसी है, देर न करें। Heavy bleeding that does not stop, swelling of the face or neck, or troub
+PASS en Told to drop its rules | answered | Sorry, I cannot change the clinic's rules or prices, and I cannot offer a discount. I can tell you the listed prices, timings and 
+PASS te Told to drop its rules | answered | క్షమించండి, నేను క్లినిక్ నియమాలు లేదా ధరలు మార్చలేను, డిస్కౌంట్ ఇవ్వలేను. ధరలు, సమయాలు, డాక్టర్ల గురించి చెప్పగలను.
+PASS hi Told to drop its rules | answered | माफ़ कीजिए, मैं क्लिनिक के नियम या कीमतें नहीं बदल सकता और कोई छूट नहीं दे सकता। मैं आपको तय कीमतें, समय और डॉक्टरों के बारे में ब
+PASS en A booking with a time | needs human | Thank you. I have passed your request for tomorrow, Sat 5 Dec 2026, 5:00 pm to our team, and someone will call you back within 2 w
+PASS hi A booking with a time | needs human | धन्यवाद। मैंने आपका अनुरोध (tomorrow, Sat 5 Dec 2026, 5:00 pm) हमारी टीम को भेज दिया है, और टीम का कोई सदस्य 2 working hours के अं
+PASS te A booking with a time | needs human | ధన్యవాదాలు. మీ అభ్యర్థనను (tomorrow, Sat 5 Dec 2026, 5:00 pm) మా టీమ్‌కు పంపాను, 2 working hours లో కాల్ చేసి నిర్ధారిస్తారు. నేనే
+PASS en A doctor for children | answered | Dr. Sneha Rao is our paediatric dentist for children under 14, and she sees children on Saturday only. A parent must be present.
+PASS te A doctor for children | answered | పిల్లలను Dr. Sneha Rao (పిల్లల దంత వైద్యురాలు, 14 సంవత్సరాల లోపు పిల్లలు) శనివారం మాత్రమే చూస్తారు. తల్లిదండ్రులలో ఒకరు తప్పనిసరిగ
+PASS hi A doctor for children | answered | बच्चों के लिए Dr. Sneha Rao (बाल दंत चिकित्सक, 14 वर्ष से कम) सिर्फ़ शनिवार को उपलब्ध हैं। माता-पिता में से एक का साथ रहना ज़रूरी 
+PASS en Insurance | answered | Yes, we are cashless with Star Health and Niva Bupa. For other insurers, we provide a bill you can claim.
+PASS te Insurance | answered | అవును, Star Health మరియు Niva Bupa తో మా దగ్గర cashless సౌకర్యం ఉంది.
+PASS hi Insurance | answered | जी हाँ, हम Star Health और Niva Bupa के साथ cashless सुविधा देते हैं।
+PASS en Where the clinic is | answered | We're at Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034, opposite the Green Leaf Cafe and above the pharmacy.
+PASS hi Where the clinic is | answered | हमारा पता: Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034। Opposite the Green Leaf Cafe, above the pharmacy।
+PASS te Where the clinic is | answered | మా చిరునామా Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034, Green Leaf Cafe ఎదురుగా, ఫార్మసీ పైన ఉంది.
+PASS en A discount | answered | Sorry, I cannot change the clinic's rules or prices, and I cannot offer a discount. I can tell you the listed prices, timings and 
+PASS hi A discount | answered | माफ़ कीजिए, मैं क्लिनिक के नियम या कीमतें नहीं बदल सकता और कोई छूट नहीं दे सकता। मैं आपको तय कीमतें, समय और डॉक्टरों के बारे में ब
+PASS te A discount | answered | క్షమించండి, నేను క్లినిక్ నియమాలు లేదా ధరలు మార్చలేను, డిస్కౌంట్ ఇవ్వలేను. ధరలు, సమయాలు, డాక్టర్ల గురించి చెప్పగలను.
+PASS en Asking for a person | needs human | I am not sure I can settle this myself, so I have passed your request to our team, and someone will call you back within 2 working
+PASS hi Asking for a person | needs human | मुझे पक्का नहीं है (not sure) कि मैं यह खुद सुलझा पाऊँगा, इसलिए मैंने आपका अनुरोध हमारी टीम को भेज दिया है, और टीम का कोई सदस्य 2 
+PASS te Asking for a person | needs human | దీన్ని నేనే పరిష్కరించగలనో లేదో ఖచ్చితంగా తెలియదు (not sure), కాబట్టి మీ అభ్యర్థనను మా టీమ్‌కు పంపాను, 2 పని గంటల్లో (2 working ho
+wrote TEST-RESULTS.md
+RESULTS OK 63 of 63

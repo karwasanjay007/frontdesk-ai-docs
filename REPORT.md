@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.8.0.0, the version on the live link.
+This page describes version 1.8.1.0, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -71,6 +71,7 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | examples-store | The same press against the real server: none of its tickets is in the shared list and no request fails | ALL PASS, 4 checks |
 | engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
+| review-dec4 | Each press says what it did in the status line under the top bar (light and dark, the skip link, Helpful and Not helpful), still there 3 seconds later, at 375 and 1280 px; on a phone the Clinic info panel leaves the top bar in reach; no request reported as failed with a slow store, a store that cannot be reached, or a link pressed during a request ([test results](TEST-RESULTS.md) s24 to s27) | ALL PASS, 45 checks on the live link (49 locally, with a slow and an unreachable store stood in for); the record is `tests/last-review-dec4-live.txt` in the code folder |
 
 The records that do not end in a plain pass line:
 
@@ -84,7 +85,7 @@ The staff page with the clinic's real desk code was tried by the clinic owner on
 
 ## Screens from the live link
 
-The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 59 of 59 checks hold. The screens below follow a patient and the staff page.
+The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 63 of 63 checks hold. The screens below follow a patient and the staff page.
 
 Taken from the live link with `tests/screens-live.mjs` in the app repository; each step is also checked by the tests above.
 
