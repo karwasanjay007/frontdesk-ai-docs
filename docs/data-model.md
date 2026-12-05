@@ -1,6 +1,6 @@
 # FrontDesk AI: the data model
 
-This page describes version 1.8.2.0, the version on the live link.
+This page describes version 1.8.2.1, the version on the live link.
 
 The server keeps the shared copy of everything that must reach more than one device: chat messages, tickets
 and the edited clinic file, in three Postgres tables on Neon. Each browser also keeps its own copy of its
@@ -135,7 +135,8 @@ ticket that had either. `contactHidden` is not stored: it is added only to what 
 The staff page lists urgent first, then needs human, answered and closed, newest first within each.
 
 When a browser's copy and the server's copy of one ticket meet, they are merged: every staff reply of both is
-kept, the status further along wins, and a contact or feedback that either side has is kept. A reply's name is
+kept, the status further along wins, and a contact that either side has is kept. For Helpful and Not helpful the
+patient's latest choice wins (`feedbackAt` holds when it was made), so a mark that was taken back stays off. A reply's name is
 kept when the other copy of the same reply has none. The patient, the
 question, the bot's reply, the time it was made and the owner never change once stored. A new ticket belongs
 to the key that sent it; staff cannot create tickets, and nor can a request with no code and no key.

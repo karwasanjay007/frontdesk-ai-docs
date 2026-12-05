@@ -1,0 +1,24 @@
+PASS phone light: a reply with a ticket has the two thumbs, none chosen
+PASS phone light: the pressed thumb is the chosen one
+PASS phone light: the chosen thumb is the filled icon in its own colour, with no circle behind it; the other stays an outline
+PASS phone light: the line says it was marked
+PASS phone light: the line goes away by itself within 6 seconds
+PASS phone light: after a reload the chosen thumb is still marked
+PASS phone light: a reload shows no line
+PASS phone light: a second press takes the mark off
+PASS phone light: the mark stays off after the shared store answers
+PASS phone light: the mark stays off after a reload
+PASS phone light: choosing the other thumb moves the mark
+PASS desktop dark: a reply with a ticket has the two thumbs, none chosen
+PASS desktop dark: the pressed thumb is the chosen one
+PASS desktop dark: the chosen thumb is the filled icon in its own colour, with no circle behind it; the other stays an outline
+PASS desktop dark: the line says it was marked
+PASS desktop dark: the line goes away by itself within 6 seconds
+PASS desktop dark: after a reload the chosen thumb is still marked
+PASS desktop dark: a reload shows no line
+PASS desktop dark: a second press takes the mark off
+PASS desktop dark: the mark stays off after the shared store answers
+PASS desktop dark: the mark stays off after a reload
+PASS desktop dark: choosing the other thumb moves the mark
+
+FEEDBACK 22 of 22 pass

@@ -1,6 +1,6 @@
 # FrontDesk AI: product requirements
 
-This page describes version 1.8.2.0, the version on the live link.
+This page describes version 1.8.2.1, the version on the live link.
 
 FrontDesk AI is the front desk of a dental clinic as a patient chat. A patient asks a question and gets an
 answer taken only from the clinic's own file. Anything the file cannot answer, and every emergency, goes to a

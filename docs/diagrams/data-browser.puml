@@ -27,6 +27,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
       contactName : string <<NULL>>
       contactPhone : string <<NULL>>
       feedback : string <<NULL>>
+      feedbackAt : number <<NULL>>
     * created : number
       updated : number <<NULL>>
     * staffReplies : array

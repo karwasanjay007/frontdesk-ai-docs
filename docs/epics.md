@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.8.2.0, the version on the live link.
+This page describes version 1.8.2.1, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -18,7 +18,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 
 | Epic | Features | Criteria |
 | --- | --- | --- |
-| [E1 Patient chat](#e1-patient-chat) | 6 | 38 |
+| [E1 Patient chat](#e1-patient-chat) | 6 | 40 |
 | [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 27 |
 | [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 17 |
 | [E4 Safety replies](#e4-safety-replies) | 4 | 21 |
@@ -31,9 +31,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 51 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **360** |
+| **Total** | **69** | **362** |
 
-57 of the 360 criteria are checked by hand and one more in part; the rest name the script that checks them.
+56 of the 362 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -104,8 +104,10 @@ As a patient, I want to say whether a reply helped so that the clinic knows.
 | --- | --- | --- | --- | --- |
 | AC-E1.F5.1 | A reply shows in the chat | The page is read | "Helpful" and "Not helpful" sit beside the reply, not inside it, and nothing scrolls sideways at 375 px | `tests/extras3.mjs` |
 | AC-E1.F5.2 | The buttons show | The patient presses "Helpful" | It is marked, "Not helpful" is not, and the mark is still there after a reload | `tests/extras3.mjs` |
-| AC-E1.F5.3 | "Helpful" is marked | The patient presses it again | The feedback is taken back | checked by hand |
+| AC-E1.F5.3 | "Helpful" is marked | The patient presses it again and reloads | The feedback is taken back, and it stays off after the shared store answers and after the reload | `tests/feedback.mjs` |
 | AC-E1.F5.4 | A reply from the clinic team shows in the chat | The page is read | It is headed "From the clinic team" and carries no feedback buttons | checked by hand |
+| AC-E1.F5.5 | The patient pressed "Helpful" | The row is read | The chosen thumb is the filled icon in the main colour with no circle behind it, the other stays an outline, and it is the same after a reload | `tests/feedback.mjs` |
+| AC-E1.F5.6 | The line "Thank you. Marked as helpful." shows | 6 seconds pass | The line has gone by itself | `tests/feedback.mjs` |
 
 ### E1.F6 Clinic information panel and the open or closed sign
 
