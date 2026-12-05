@@ -1,4 +1,4 @@
-Live regression of 1.8.2.0 on https://frontdesk-ai-xi-gray.vercel.app, 5 December 2026
+Live regression of 1.8.2.1 on https://frontdesk-ai-xi-gray.vercel.app, 5 December 2026
 brief: exit 0 | ALL PASS (30 checks)
 brief:--block-api: exit 0 | ALL PASS (29 checks)
 questions: exit 0 | ALL PASS (16 checks)
@@ -18,35 +18,28 @@ tools: exit 0 | ALL PASS (37 checks)
 tools2: exit 0 | ALL PASS (17 checks)
 form: exit 0 | ALL PASS (43 checks)
 person: exit 0 | ALL PASS (76 checks)
-extras3: exit 0 | ALL PASS (15 checks)
 shared: exit 0 | ALL PASS
-sync: exit 0 | ALL PASS (31 checks)
 mark-link: exit 0 | ALL PASS (15 checks)
 contrast-true: exit 0 | ALL PASS (10 checks)
 starter-cards: exit 0 | ALL PASS (37 checks)
 top-bar: exit 0 | ALL PASS (42 checks)
 layout-wide: exit 0 | ALL PASS (107 checks)
-phone-chat: exit 0 | ALL PASS (197 checks)
 desk-chat: exit 0 | ALL PASS (220 checks)
 brand: exit 0 | ALL PASS (92 checks)
 review-dec2b: exit 0 | ALL PASS 21/21
-review-dec2: exit 0 | ALL PASS (82 checks)
 review-answers: exit 0 | ALL PASS (49 checks)
-review-look: exit 0 | ALL PASS (36)
+review-dec2: exit 0 | ALL PASS (82 checks)
 staff-name: exit 0 | ALL PASS (21 checks)
+review-look: exit 0 | ALL PASS (36)
 two-browser-live: exit 0 | ALL PASS (10 checks)
-examples-live: exit 0 | ALL PASS (4 checks)
-staff-first-live: exit 0 | ALL PASS (5 checks)
 tickets-api-live: exit 0 | ALL PASS (11 checks)
-review-dec4: exit 0 | ALL PASS (49 checks)
-[exited with code 0]
-review-dec4 again after the home-link line: ALL PASS (49 checks)
-hidden-style (200 unseen questions, engine): 194 of 200 hold; the other 6 are judgement calls, none a wrong fact (see READINESS)
+staff-first-live: exit 0 | ALL PASS (5 checks)
+cold-visit-live: exit 0 | EVERY REQUEST ANSWERED, NONE CANCELLED, NO ERROR
+negative (alone): ALL PASS (61 checks)
+examples (alone): ALL PASS (240 checks)
+voice (alone, with its recording): ALL PASS (2 checks)
+feedback: FEEDBACK 22 of 22 pass
 spec-strict: STRICT OK 21 of 21
-robot 1280: ROBOT OK | robot 375: ROBOT OK
-short-visit: SEEN 2 of 2
-examples (alone): exit 0 | ALL PASS (240 checks)
-voice: exit 0 | ALL PASS (2 checks), run with its recording
-phones-live: exit 0 | ALL PASS (28 checks)
-cold-visit-live: every request answered, none cancelled
-negative: exit 0 | ALL PASS (61 checks)
+review-dec4, extras3, sync, phone-chat: ALL PASS (49, 15, 31, 197 checks)
+phones-live: ALL PASS (28 checks)
+robot-visit: ROBOT OK
