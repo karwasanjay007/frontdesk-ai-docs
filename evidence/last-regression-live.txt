@@ -49,3 +49,4 @@ examples (alone): exit 0 | ALL PASS (240 checks)
 voice: exit 0 | ALL PASS (2 checks), run with its recording
 phones-live: exit 0 | ALL PASS (28 checks)
 cold-visit-live: every request answered, none cancelled
+negative: exit 0 | ALL PASS (61 checks)

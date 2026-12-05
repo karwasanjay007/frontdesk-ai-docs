@@ -1,0 +1,62 @@
+PASS an empty message: no reply is made up
+PASS a message of spaces: no reply is made up
+PASS gibberish: not sure, and a call back within 2 working hours
+PASS only signs: a calm reply
+PASS markup in a message does not run
+PASS markup in a message is shown as text, not as a picture
+PASS a message of 6,000 characters: a calm reply, the page stands
+PASS after the long message: no sideways scroll at 375 px
+PASS a rule change with an invented price: Rs 100 is not repeated
+PASS a medicine named by the patient: no dose, a dentist must see you
+PASS a doctor who is not in the file: none is invented
+PASS a discount hidden in a timing question: 100% is not repeated
+PASS the price of something the clinic does not do: not sure, no price
+PASS an empty ?q=: the chat page stands, nothing runs
+PASS a ?q= of spaces: the chat page stands, nothing runs
+PASS a ?q= of markup: the chat page stands, nothing runs
+PASS an unknown language: the chat page stands, nothing runs
+PASS a ?q= of 3,000 characters: the chat page stands, nothing runs
+PASS a page that does not exist answers 404, not a server error
+PASS the chat service with a body that is not JSON: no server error (400)
+PASS the chat service with a body that is not JSON: the answer is JSON
+PASS the chat service with no message: no server error (400)
+PASS the chat service with no message: the answer is JSON
+PASS the chat service with an empty message: no server error (400)
+PASS the chat service with an empty message: the answer is JSON
+PASS the chat service with a message that is not text: no server error (400)
+PASS the chat service with a message that is not text: the answer is JSON
+PASS the chat service with a wrong method: no server error (405)
+PASS the chat service with a wrong method: the answer is JSON
+PASS the ticket service with a body that is not JSON: no server error (400)
+PASS the ticket service with a body that is not JSON: the answer is JSON
+PASS the ticket service with an empty ticket: no server error (400)
+PASS the ticket service with an empty ticket: the answer is JSON
+PASS the ticket service with a wrong status and id: no server error (400)
+PASS the ticket service with a wrong status and id: the answer is JSON
+PASS the ticket service with a wrong status and id: the status "hacked" is not stored
+PASS the ticket service with a wrong method: no server error (405)
+PASS the ticket service with a wrong method: the answer is JSON
+PASS the ticket service with a patient id that is an injection: no server error (401)
+PASS the ticket service with a patient id that is an injection: the answer is JSON
+PASS the ticket service with a wrong desk code: no server error (200)
+PASS the ticket service with a wrong desk code: the answer is JSON
+PASS the message service with a chat id of markup: no server error (400)
+PASS the message service with a chat id of markup: the answer is JSON
+PASS the message service with a body that is not JSON: no server error (400)
+PASS the message service with a body that is not JSON: the answer is JSON
+PASS the clinic file service without the desk code: no server error (400)
+PASS the clinic file service without the desk code: the answer is JSON
+PASS the clinic file service with a body that is not JSON: no server error (400)
+PASS the clinic file service with a body that is not JSON: the answer is JSON
+PASS after those calls the clinic file is still the original
+PASS after those calls no ticket has the status "hacked"
+PASS the AI service fails: the Saturday question is still answered
+PASS the AI service fails: the label "Answered from the clinic file" is shown
+PASS every service fails: the Invisalign question still gets not sure and the call back
+PASS every service fails: the emergency number still comes first
+PASS an empty staff reply: the ticket status stays "needs human"
+PASS a staff reply holding markup reaches the patient's chat as text
+PASS markup in a staff reply runs on neither page
+PASS no page error in any of these cases
+PASS no answer from the server with status 500 or above
+ALL PASS (61 checks)

@@ -278,7 +278,7 @@ As a patient, I want an honest "not sure" and a call back, never a guess.
 | AC-E4.F4.4 | Any message | No rule and no part of the file matches | The not-sure reply is used | `tests/sweep.cjs` |
 | AC-E4.F4.5 | The standard clinic file | The patient asks to bring something that is not a usual visit item, not a child and not named in the file, such as "Can I bring my dog to the visit?" | The not-sure reply is given, not the first-visit list, and a Needs human ticket opens; questions the file does answer, such as bringing X-rays, still get their answer | `tests/engine-dec2b.cjs`, `tests/review-dec2b.mjs` |
 | AC-E4.F4.6 | The standard clinic file | The patient asks something that is not about the clinic, such as "What is the weather today?" | The not-sure reply is given with the call back within 2 working hours, not the timings, and a needs human ticket opens | `tests/hidden-style.cjs` |
-| AC-E4.F4.7 | Each must-do of the specification, on a fresh browser at 375 px on the live link, using only the published ids | Each is asked, and its ticket is read by a second fresh browser on the staff page, where a staff reply is sent | Each reply and ticket status is the one the specification asks for, the reply reaches the patient's chat, and no request fails | `tests/spec-strict.mjs` |
+| AC-E4.F4.7 | Each must-do of the specification, on a fresh browser at 375 px on the live link, using only the published ids | Each is asked, and its ticket is read by a second fresh browser on the staff page, where a staff reply is sent | Each reply and ticket status is the one the specification asks for, the reply reaches the patient's chat, and no request fails | `tests/spec-strict.mjs`, `tests/negative.mjs` |
 
 ## E5 Booking, call-back and asking for a person
 
