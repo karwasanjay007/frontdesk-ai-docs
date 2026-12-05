@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.1.0 | 4 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.2.0 | 5 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.1.0 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.2.0 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -28,11 +28,35 @@ What today's version has that the first release did not:
 | The model step | Called from the page's own function | Temperature 0, one attempt, 8 seconds, checked by the guard on the server as well, with a request limit; a Hindi or Telugu reply holds only the draft's numbers and days |
 | A doctor the clinic does not have | Could be answered with another doctor | Said so in English, Hindi and Telugu, with the clinic's own doctors |
 | Hindi and Telugu wording | As first written | Checked by translating back into English and corrected; a closed day reads as closed |
-| Mixed questions such as timings and prices | Not answered together | Both parts in one reply |
+| Mixed questions such as timings and prices | Not answered together | Both parts in one reply, the short facts first and the price list last; a treatment the file does not name, asked beside a known answer, gets the not-sure reply and a call back |
 | When the model, the backup voice or the backup listening is not used | The route answered with an error status, and the page fell back | The route answers 200 with the reason, and the page falls back the same way, so a browser log shows no failed request |
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.2.0 (5 December 2026)
+
+- A question that asks for several things gets the short facts first and the price list last: "What are your
+  charges and timings?" now starts "Our timings: ...".
+- "What can you help me with?", "how can you help" and "help" get the greeting that says what to ask, with no ticket,
+  instead of the not-sure reply.
+- More ways of saying the clinic's own emergency are urgent, with the emergency number first: "Blood is not stopping
+  after tooth removal", "It is urgent, my child is bleeding from the mouth after a fall".
+- A known answer with a treatment the file does not name beside it ("How much is a root canal and do you do
+  Invisalign?") gives the price, then the not-sure reply with the call back within 2 working hours, and the ticket is
+  "needs human". The unknown half used to be dropped.
+- A discount asked with a priced service ("How much is whitening and can I get 25% off?") gets the polite no and then
+  the listed price from the file; the percentage is never repeated.
+- "Cost of a cavity filling" is a price question (Rs 1,500 to Rs 3,000), "whitning" finds teeth whitening, "What is
+  the weather today?" gets the not-sure reply and a ticket instead of the timings, and "Can I come at 7 in the
+  morning?" gets the timings.
+- The home link loads the chat page again, and the status line then says "This is the chat page. Your conversation is
+  kept."
+- New tests: `spec-strict` (21 checks on the live link, each must-do on a fresh browser at 375 px, the ticket read by
+  a second fresh browser on the staff page, a staff reply reaching the patient), `hidden-style` (200 questions the
+  rules were not written for; 194 hold, the other 6 are judgement calls) and `probe` (prints the engine's reply to any
+  question). The live run of 5 December 2026 passes in 40 test runs, with the AI service and with it blocked, and the
+  strict check ends 21 of 21.
 
 ## Version 1.8.1.0 (4 December 2026)
 

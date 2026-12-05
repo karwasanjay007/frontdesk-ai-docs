@@ -1,6 +1,6 @@
 # FrontDesk AI: implementation plan
 
-This page describes version 1.8.1.0, the version on the live link.
+This page describes version 1.8.2.0, the version on the live link.
 
 How to run the product, test it and release it, and the order it was built in. The parts are described in
 [the architecture](ARCHITECTURE.md) and the reasons for each in [the tech stack](TECH-STACK.md#choices).
@@ -68,6 +68,9 @@ desk code. They leave test tickets in the store, which are
 removed after the keeping time in [the data model](docs/data-model.md#where-data-is-kept).
 `tests/review-dec4.mjs` runs both ways: against the local site it stands in for a slow store and one that cannot
 be reached; with `live` after the address it only watches the real requests.
+`tests/spec-strict.mjs` takes the live link and checks each must-do of the specification on a fresh browser at
+375 px; it ends "STRICT OK". `tests/hidden-style.cjs` asks the rules engine 200 questions it was not written for
+and prints a count. `node tests/probe.cjs "<question>"` prints the engine's reply to any question.
 
 What to run when:
 
@@ -127,3 +130,5 @@ Rules that hold for every release:
 16. The phone chat reworked: starter cards, a slim composer and the "+" menu. Then the desktop chat to match.
 17. Answer fixes found by review: an unknown doctor, the phone number when asked, the call-back line when no
     number is known.
+18. Questions that ask for several things: the short facts first and the price list last, a treatment the file
+    does not name answered with the not-sure reply beside the known answer, a discount with the listed price.

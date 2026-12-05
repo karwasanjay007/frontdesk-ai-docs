@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.8.1.0, the version on the live link.
+This page describes version 1.8.2.0, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -122,7 +122,10 @@ The request and reply of the wording route are in [the wording route](docs/schem
 
 1. The message goes to `FD.answer` in the browser. The rules run in a fixed order: emergency, a rule change
    wrapped round a symptom, a rule change or discount, medical, a doctor the file does not hold, booking,
-   greeting, an answer from the file, and last "not sure".
+   greeting, an answer from the file, and last "not sure". A question that asks for several things gets the short
+   facts first and the price list last. A file answer with a treatment beside it that the file does not name gets
+   the answer, then the not-sure reply, and a ticket "needs human". A discount asked with a priced service gets the
+   polite no and then the listed price.
 2. Only a file answer may go to `/api/chat`. The model rewords the draft; the guard runs on the server and
    again in the browser. With no key, a slow model or a rejected reply, the patient sees the engine's own
    text.

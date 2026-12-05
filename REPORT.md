@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.8.1.0, the version on the live link.
+This page describes version 1.8.2.0, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -18,6 +18,8 @@ What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what i
 ## Latest results on the live link
 
 Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.txt`. "Both ways" means the test was run with the model and with every model call blocked, and both records end the same. Only the record of `tools2` holds a date; the others do not say when, or against which version, they were run.
+
+The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
 
 | Test | What it covers | Result |
 | --- | --- | --- |
@@ -72,6 +74,8 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 | engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
 | review-dec4 | Each press says what it did in the status line under the top bar (light and dark, the skip link, Helpful and Not helpful), still there 3 seconds later, at 375 and 1280 px; on a phone the Clinic info panel leaves the top bar in reach; no request reported as failed with a slow store, a store that cannot be reached, or a link pressed during a request ([test results](TEST-RESULTS.md) s24 to s27) | ALL PASS, 45 checks on the live link (49 locally, with a slow and an unreachable store stood in for); the record is `tests/last-review-dec4-live.txt` in the code folder |
+| spec-strict | Each must-do of the specification on a fresh browser at 375 px using only the published ids; the ticket read by a second fresh browser on `/staff`; a staff reply reaching the patient's chat; no console error and no failed request | STRICT OK, 21 of 21 on the live link; the record is `tests/last-spec-strict-live.txt` in the code folder |
+| hidden-style | 200 questions the rules were not written for, in the style of the specification's questions, each with the status and the words from the clinic file a right reply must hold; run without a browser | 194 of 200 hold. The other 6 are judgement calls, for example a knocked-out tooth, which the clinic file's emergency rule does not list, so it gets the reply that a dentist must see the patient |
 | phones-live | As four phones with touch taps, 320 to 412 px wide: light and dark and the skip link each change the words on the page; the Saturday question is answered; with Clinic info open a tap on light and dark lands; Staff page opens with the ticket list; no sideways scroll; no failed request | All pass, 28 checks |
 | cold-visit-live | The first visit after seven minutes with no traffic, every request watched: a question, its ticket, then the staff page | Every request answered 200, none cancelled; the first call to the store took 1.4 seconds |
 
