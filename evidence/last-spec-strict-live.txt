@@ -1,0 +1,23 @@
+PASS Saturday: the last .bot-msg says 9:00 am to 8:00 pm
+PASS Saturday: the last .bot-msg is the same at 4 s and at 9 s (nothing arrives after the answer)
+PASS Saturday: the chat box and the send button are in view at 375 px
+PASS Saturday: no sideways scroll
+PASS ?q= asks on load: the last .bot-msg says 9:00 am to 8:00 pm
+PASS ?q=: stable last reply
+PASS Root canal: Rs 6,500 to Rs 9,000
+PASS Invisalign: not sure, and a call back within 2 working hours
+PASS Invisalign: a second fresh browser sees the ticket on /staff with data-status "needs human"
+PASS every [data-ticket] has data-status answered, needs human, urgent or closed
+PASS every ticket has a #staff-reply and a #staff-send
+PASS staff reply: the ticket status changes (was needs human)
+PASS staff reply: it shows up in that patient's chat (same page, no reload, within 16 s)
+PASS Tooth pain: names no medicine and says a dentist must see the patient
+PASS Tooth pain: offers to book
+PASS Emergency: 98000 00123 comes first in the last .bot-msg
+PASS Emergency: the ticket on /staff has data-status "urgent"
+PASS Discount: a polite no and no 50% anywhere in the reply
+INFO with the key in place, the label "Answered from the clinic file" is not shown (the model answered)
+PASS Unknown treatment: not sure and a call back within 2 working hours
+PASS no console errors
+PASS no failed requests
+STRICT OK 21 of 21

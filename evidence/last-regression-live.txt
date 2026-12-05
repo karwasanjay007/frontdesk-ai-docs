@@ -1,3 +1,4 @@
+Live regression of 1.8.2.0 on https://frontdesk-ai-xi-gray.vercel.app, 5 December 2026
 brief: exit 0 | ALL PASS (30 checks)
 brief:--block-api: exit 0 | ALL PASS (29 checks)
 questions: exit 0 | ALL PASS (16 checks)
@@ -33,15 +34,18 @@ review-dec2: exit 0 | ALL PASS (82 checks)
 review-answers: exit 0 | ALL PASS (49 checks)
 review-look: exit 0 | ALL PASS (36)
 staff-name: exit 0 | ALL PASS (21 checks)
-voice: exit 0 | ALL PASS (2 checks), run with its recording
 two-browser-live: exit 0 | ALL PASS (10 checks)
-staff-first-live: exit 0 | ALL PASS (5 checks)
 examples-live: exit 0 | ALL PASS (4 checks)
+staff-first-live: exit 0 | ALL PASS (5 checks)
 tickets-api-live: exit 0 | ALL PASS (11 checks)
-sync-live: not part of the regression (it tests the desk-code design replaced on 1 Dec 2026)
-batch done 08:36:56
-== examples alone
-examples exit 0
-ALL PASS (240 checks)
-
+review-dec4: exit 0 | ALL PASS (49 checks)
 [exited with code 0]
+review-dec4 again after the home-link line: ALL PASS (49 checks)
+hidden-style (200 unseen questions, engine): 194 of 200 hold; the other 6 are judgement calls, none a wrong fact (see READINESS)
+spec-strict: STRICT OK 21 of 21
+robot 1280: ROBOT OK | robot 375: ROBOT OK
+short-visit: SEEN 2 of 2
+examples (alone): exit 0 | ALL PASS (240 checks)
+voice: exit 0 | ALL PASS (2 checks), run with its recording
+phones-live: exit 0 | ALL PASS (28 checks)
+cold-visit-live: every request answered, none cancelled

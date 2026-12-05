@@ -1,5 +1,4 @@
 PASS / at 375 px: asked "What time do you open on Saturday?"
-PASS / at 375 px: asked "Do you do Invisalign?"
 PASS / at 375 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
