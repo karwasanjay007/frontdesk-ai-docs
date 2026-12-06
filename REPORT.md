@@ -19,7 +19,7 @@ What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what i
 
 Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.txt`. "Both ways" means the test was run with the model and with every model call blocked, and both records end the same. Only the record of `tools2` holds a date; the others do not say when, or against which version, they were run.
 
-The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
+The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. On 6 December 2026 the suites that guard the chat's rounds with the ticket store, the staff reply and the specification were run again on the live link, with the strict check again 21 of 21, and all passed. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
 
 | Test | What it covers | Result |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ The staff page with the clinic's real desk code was tried by the clinic owner on
 
 ## Screens from the live link
 
-The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 63 of 63 checks hold. The screens below follow a patient and the staff page.
+The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 68 of 68 checks hold on 6 December 2026. The screens below follow a patient and the staff page.
 
 Taken from the live link with `tests/screens-live.mjs` in the app repository; each step is also checked by the tests above.
 
