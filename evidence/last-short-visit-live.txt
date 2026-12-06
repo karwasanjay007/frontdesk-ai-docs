@@ -1,6 +1,5 @@
 CONTROLS IN PAGE ORDER: 1. Skip to the message box | 2. FrontDesk AI home | 3. See example answers | 4. Staff page | 5. Switch light or dark theme | 6. Timings | 7. Prices | 8. Emergency | 9. Toothache | 10. Invisalign | 11. Doctors | 12. Insurance | 13. Location | 14. Book a visit | 15. Discounts | 16. Talk to a person | 17. More actions | 18. Send | 19. 98000 00123 | 20. Call | 21. WhatsApp | 22. Directions | 23. 040 5550 0123 | 24. 98000 00123
       open 200 "FrontDesk AI · Bright Roots Dental"
-MOVED type into #chat-input: "What are your charges and timings?"
 MOVED click "Skip to the message box"
 MOVED click "FrontDesk AI home"
 MOVED click "See example answers"
@@ -8,6 +7,4 @@ MOVED click "Staff page"
 MOVED click "Switch light or dark theme"
 MOVED click "Listen" (that place held "Timings" at the start)
       375 px, sideways scroll: false
-SEEN  hours first  <- open 200 "FrontDesk AI · Bright Roots Dental"
-SEEN  root canal price  <- type into #chat-input: "What are your charges and timings?"
-SEEN 2 of 2
+SEEN 0 of 0

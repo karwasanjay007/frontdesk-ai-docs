@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.8.2.1, the version on the live link.
+This page describes version 1.8.2.2, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -212,7 +212,8 @@ code.
 8. The server takes only the new replies, at most three, and a status moved on to "Answered" or "Closed", and
    only on a ticket of the last 30 minutes. A visitor never creates a ticket and never sets a staff name.
 9. The patient's chat asks the server for its own tickets (`GET /api/tickets?patient=<id>`) with its browser
-   key. While it waits for a reply it asks every 2.5 seconds, for ten minutes after the chat last sent a
+   key. It asks once as soon as the page opens, and again from four seconds. While it waits for a reply it asks
+   every 2.5 seconds, for ten minutes after the chat last sent a
    change, then once a minute up to half an hour.
 10. The server reads that patient's tickets.
 11. It returns the ticket with the staff reply. The name of the staff member who replied, if one was typed on

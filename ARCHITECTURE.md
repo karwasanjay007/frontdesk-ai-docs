@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.8.2.1, the version on the live link.
+This page describes version 1.8.2.2, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -133,7 +133,8 @@ The request and reply of the wording route are in [the wording route](docs/schem
    `shared.js` sends the question and the reply to `/api/messages`.
 4. Before an answer, `shared.js` fetches the clinic file from `/api/clinic`, waiting 2 seconds at most. An
    emergency never waits.
-5. While the chat waits for a reply, `sync.js` asks for its tickets every 2.5 seconds for 10 minutes after its
+5. When the chat page opens, `sync.js` sends and asks for its tickets at once, then again from four seconds.
+   While the chat waits for a reply, it asks every 2.5 seconds for 10 minutes after its
    last change, then once a minute up to 30 minutes. The staff page asks every 5 seconds. In the open view it
    keeps the tickets it showed when the page loaded up to date and adds no new ones until the page is reloaded.
 

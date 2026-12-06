@@ -1,5 +1,5 @@
-PASS staff page first, in a fresh browser: 51 tickets shown
-PASS after one question in the same browser the count rises by exactly one | 51 -> 52
+PASS staff page first, in a fresh browser: 18 tickets shown
+PASS after one question in the same browser the count rises by exactly one | 18 -> 19
 PASS the new ticket is there once, "needs human"
 PASS nothing new from other devices arrives while this browser has its own tickets
 PASS no failed request and no console error

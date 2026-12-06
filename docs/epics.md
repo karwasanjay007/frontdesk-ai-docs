@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.8.2.1, the version on the live link.
+This page describes version 1.8.2.2, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -28,12 +28,12 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E8 Tickets](#e8-tickets) | 5 | 22 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
-| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 51 |
+| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 52 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **362** |
+| **Total** | **69** | **363** |
 
-56 of the 362 criteria are checked by hand and one more in part; the rest name the script that checks them.
+56 of the 363 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -713,7 +713,7 @@ As a patient, I want my question to reach the front desk wherever they sit so th
 | AC-E11.F1.2 | The store is in place | The patient asks a question | Within a few seconds the ticket is stored with its status and question, without browser-only fields | `tests/sync.mjs` |
 | AC-E11.F1.3 | A stored ticket has not changed | The chat checks again | It is not sent again | `tests/sync.mjs` |
 | AC-E11.F1.4 | A chat is open | A patient message, a bot reply or a staff reply is shown | Each is also stored as a chat message on the server, once; the answer on screen never waits for this | `tests/shared.mjs` |
-| AC-E11.F1.5 | A patient has asked and then leaves the chat idle | Time passes | The chat asks for its tickets every 2.5 seconds for ten minutes after its last change, then once a minute up to half an hour, then stops | `tests/two-browser-live.mjs` (a reply within 5 seconds); the slower rounds checked by hand |
+| AC-E11.F1.5 | A patient has asked and then leaves the chat idle | Time passes | The chat asks for its tickets once as soon as the page opens and again from four seconds, then every 2.5 seconds for ten minutes after its last change, then once a minute up to half an hour, then stops | `tests/two-browser-live.mjs` (a reply within 5 seconds); the slower rounds checked by hand |
 | AC-E11.F1.6 | The live link | A patient asks a question | The ticket is in the live store and readable with this browser's key | `tests/sync-live.mjs` |
 
 ### E11.F2 The store
@@ -809,6 +809,7 @@ As a patient, I want both pages to work from this browser when the store is away
 | AC-E11.F8.4 | The store cannot be reached | Staff press "Save clinic file" | The line says "Saved on this device only: the shared store could not be reached." | checked by hand |
 | AC-E11.F8.5 | A patient asks, or staff reply, and the tab goes to the background at once | The store is read | The question or reply still reached it; a tab in the background sends what changed and stops asking for news | `tests/sync-scale.mjs` |
 | AC-E11.F8.6 | A store that takes 6.5 seconds to answer, a store that answers `unavailable`, or a link pressed while a request is on its way | The chat or the staff page is used | No request is cancelled and none shows as failed in the browser log: the page stops waiting after 4 seconds and lets the request finish, sends it with keepalive, and reads `unavailable` as a store that cannot be reached; the patient sees the same answers | `tests/review-dec4.mjs`, check s27 in [the test results](../TEST-RESULTS.md), `tests/cold-visit-live.mjs` |
+| AC-E11.F8.7 | A patient with a ticket in the browser opens the chat page | The page is left 2.4 to 3.7 seconds after it opened | No request is reported as failed: the first round with the ticket store runs at once after the load, nothing is asked between 1.5 and 3.7 seconds, and the rounds every 2.5 seconds start at four seconds, with no gap between two asks longer than 5 seconds | `tests/review-dec6.mjs` |
 
 ## E12 Server routes and limits
 

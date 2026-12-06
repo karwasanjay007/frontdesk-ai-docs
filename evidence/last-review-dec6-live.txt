@@ -1,0 +1,23 @@
+PASS the question opened a ticket and it was sent to the store
+PASS no request failed while the question was asked
+PASS page left 2400 ms after a load: no request reported as failed
+PASS page left 2400 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS page left 2600 ms after a load: no request reported as failed
+PASS page left 2600 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS page left 2700 ms after a load: no request reported as failed
+PASS page left 2700 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS page left 2800 ms after a load: no request reported as failed
+PASS page left 2800 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS page left 2950 ms after a load: no request reported as failed
+PASS page left 2950 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
+PASS page left 3100 ms after a load: no request reported as failed
+PASS page left 3100 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS page left 3300 ms after a load: no request reported as failed
+PASS page left 3300 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS page left 3700 ms after a load: no request reported as failed
+PASS page left 3700 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS after four seconds the chat asks the store for news again and again (GET at 225, 3945, 6450, 8958 ms)
+PASS no gap between two asks is longer than 5 seconds (3720, 2505, 2508 ms)
+PASS nothing is asked between 1.5 and 3.7 seconds after a load
+PASS no page error
+ALL PASS (22)
