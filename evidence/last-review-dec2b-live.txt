@@ -13,10 +13,10 @@ PASS 375 no page error |
 PASS 1 ?q= still asks its question on load | On Saturday we are open 9:00 am to 8:00 pm.Answered from the
 PASS ?q= no page error
 PASS 2 "Can I bring my dog to the visit?" gets the not-sure reply | I am not sure about that, and I will not guess. I have passed your que
-PASS 2 its ticket needs a person | Ticket T-415873 · Needs a person · Staff page
+PASS 2 its ticket needs a person | Ticket T-953283 · Needs a person · Staff page
 PASS 2 the first-visit question is still answered | Bring any old X-rays and a list of your medicines.Answered f
 PASS 2 no page error | 
-PASS 3 the staff page of another browser (with 7 tickets) shows the chat's number | chat T-415873, staff T-415873
-PASS 3 every staff number keeps the T- look and is distinct | T-415873, T-335189, T-496924, T-818805, T-677574, T-049247, T-774888
+PASS 3 the staff page of another browser (with 7 tickets) shows the chat's number | chat T-953283, staff T-953283
+PASS 3 every staff number keeps the T- look and is distinct | T-953283, T-146914, T-496924, T-818805, T-677574, T-049247, T-774888
 PASS 3 no page error | 
 ALL PASS 21/21

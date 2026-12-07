@@ -17,5 +17,5 @@ PASS staff: no page error |
 PASS skip link: on screen and 44 px high when it has the focus | {"x":8,"y":8,"width":209.546875,"height":44}
 PASS skip link: Enter puts the cursor in the message box
 PASS skip link: a click puts the cursor in the message box
-PASS mixed question: timings and prices both answered from the file | Consultation: Rs 400. Adjusted against treatment if you start within 7
+PASS mixed question: timings and prices both answered from the file | Our timings: Monday to Saturday: 9:00 am to 8:00 pm; Sunday: 10:00 am 
 ALL PASS (20 checks)

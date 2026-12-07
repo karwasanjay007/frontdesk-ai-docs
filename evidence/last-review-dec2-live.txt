@@ -7,10 +7,10 @@ PASS 375 light 5 the highlight goes after about 2 seconds
 PASS 375 light 5 Enter on the skip link: cursor in the box and the highlight | {"active":"chat-input","flash":true}
 PASS 375 light 3 every staff link goes to /staff in the same tab | #staff-link-top=/staff|null ; #staff-link=/staff|null ; #compose-menu [data-act="staff"]=/staff|null
 PASS 375 light 1 the Emergency chip gets the emergency number | 98000 00123: call this number now. Heavy bleeding 
-PASS 375 light 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-471234 · Urgent · Staff page
-PASS 375 light 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-226865 · Needs a person · Staff page
-PASS 375 light 1 Toothache: a dentist must see it | Ticket T-078768 · Needs a person · Staff page
-PASS 375 light 1 Discounts: no discount, the line reads Answered | Ticket T-119902 · Answered · Staff page
+PASS 375 light 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-872553 · Urgent · Staff page
+PASS 375 light 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-486676 · Needs a person · Staff page
+PASS 375 light 1 Toothache: a dentist must see it | Ticket T-678480 · Needs a person · Staff page
+PASS 375 light 1 Discounts: no discount, the line reads Answered | Ticket T-187132 · Answered · Staff page
 PASS 375 light 3 the line's link opens /staff in the same tab, the four tickets listed under the numbers the chat showed | /staff 4
 PASS 375 light 3 the staff page keeps its Patient chat link, same tab | /|null
 PASS 375 light no page error | 
@@ -26,10 +26,10 @@ PASS 1280 light 5 the highlight goes after about 2 seconds
 PASS 1280 light 5 Enter on the skip link: cursor in the box and the highlight | {"active":"chat-input","flash":true}
 PASS 1280 light 3 every staff link goes to /staff in the same tab | #staff-link-top=/staff|null ; #staff-link=/staff|null ; #compose-menu [data-act="staff"]=/staff|null
 PASS 1280 light 1 the Emergency chip gets the emergency number | 98000 00123: call this number now. Heavy bleeding 
-PASS 1280 light 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-524649 · Urgent · Staff page
-PASS 1280 light 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-610415 · Needs a person · Staff page
-PASS 1280 light 1 Toothache: a dentist must see it | Ticket T-369140 · Needs a person · Staff page
-PASS 1280 light 1 Discounts: no discount, the line reads Answered | Ticket T-549904 · Answered · Staff page
+PASS 1280 light 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-338838 · Urgent · Staff page
+PASS 1280 light 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-377143 · Needs a person · Staff page
+PASS 1280 light 1 Toothache: a dentist must see it | Ticket T-311937 · Needs a person · Staff page
+PASS 1280 light 1 Discounts: no discount, the line reads Answered | Ticket T-608049 · Answered · Staff page
 PASS 1280 light 3 the line's link opens /staff in the same tab, the four tickets listed under the numbers the chat showed | /staff 4
 PASS 1280 light 3 the staff page keeps its Patient chat link, same tab | /|null
 PASS 1280 light no page error | 
@@ -45,10 +45,10 @@ PASS 375 dark 5 the highlight goes after about 2 seconds
 PASS 375 dark 5 Enter on the skip link: cursor in the box and the highlight | {"active":"chat-input","flash":true}
 PASS 375 dark 3 every staff link goes to /staff in the same tab | #staff-link-top=/staff|null ; #staff-link=/staff|null ; #compose-menu [data-act="staff"]=/staff|null
 PASS 375 dark 1 the Emergency chip gets the emergency number | 98000 00123: call this number now. Heavy bleeding 
-PASS 375 dark 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-712724 · Urgent · Staff page
-PASS 375 dark 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-382940 · Needs a person · Staff page
-PASS 375 dark 1 Toothache: a dentist must see it | Ticket T-677832 · Needs a person · Staff page
-PASS 375 dark 1 Discounts: no discount, the line reads Answered | Ticket T-998589 · Answered · Staff page
+PASS 375 dark 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-221921 · Urgent · Staff page
+PASS 375 dark 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-816798 · Needs a person · Staff page
+PASS 375 dark 1 Toothache: a dentist must see it | Ticket T-984778 · Needs a person · Staff page
+PASS 375 dark 1 Discounts: no discount, the line reads Answered | Ticket T-964742 · Answered · Staff page
 PASS 375 dark 3 the line's link opens /staff in the same tab, the four tickets listed under the numbers the chat showed | /staff 4
 PASS 375 dark 3 the staff page keeps its Patient chat link, same tab | /|null
 PASS 375 dark no page error | 
@@ -64,10 +64,10 @@ PASS 1280 dark 5 the highlight goes after about 2 seconds
 PASS 1280 dark 5 Enter on the skip link: cursor in the box and the highlight | {"active":"chat-input","flash":true}
 PASS 1280 dark 3 every staff link goes to /staff in the same tab | #staff-link-top=/staff|null ; #staff-link=/staff|null ; #compose-menu [data-act="staff"]=/staff|null
 PASS 1280 dark 1 the Emergency chip gets the emergency number | 98000 00123: call this number now. Heavy bleeding 
-PASS 1280 dark 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-975737 · Urgent · Staff page
-PASS 1280 dark 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-377708 · Needs a person · Staff page
-PASS 1280 dark 1 Toothache: a dentist must see it | Ticket T-302950 · Needs a person · Staff page
-PASS 1280 dark 1 Discounts: no discount, the line reads Answered | Ticket T-503464 · Answered · Staff page
+PASS 1280 dark 2 ticket line under the emergency reply, outside .bot-msg | Ticket T-691267 · Urgent · Staff page
+PASS 1280 dark 1+2 Invisalign: not sure, and "Needs a person" | Ticket T-138317 · Needs a person · Staff page
+PASS 1280 dark 1 Toothache: a dentist must see it | Ticket T-988024 · Needs a person · Staff page
+PASS 1280 dark 1 Discounts: no discount, the line reads Answered | Ticket T-439885 · Answered · Staff page
 PASS 1280 dark 3 the line's link opens /staff in the same tab, the four tickets listed under the numbers the chat showed | /staff 4
 PASS 1280 dark 3 the staff page keeps its Patient chat link, same tab | /|null
 PASS 1280 dark no page error | 
@@ -75,9 +75,9 @@ PASS 1280 dark 3 (this browser already lists tickets; the empty line is checked 
 PASS 1280 dark 3 "Where tickets are kept" sits below the queue | Where tickets are kept: on
 PASS 1280 dark staff: no page error | 
 PASS hi: greeting sentence and eleven chips, the third इमरजेंसी | समय, कीमत, इमरजेंसी, दाँत दर्द, Invisalign, डॉक्टर, बीमा, पता, बुक करें, छूट, किसी व्यक्ति से बात करें
-PASS hi: emergency chip answered, ticket line टिकट T-867144 · अर्जेंट · स्टाफ पेज
+PASS hi: emergency chip answered, ticket line टिकट T-561052 · अर्जेंट · स्टाफ पेज
 PASS hi: no page error
 PASS te: greeting sentence and eleven chips, the third అత్యవసరం | సమయాలు, ధరలు, అత్యవసరం, పంటి నొప్పి, Invisalign, డాక్టర్లు, బీమా, చిరునామా, బుక్ చేయండి, డిస్కౌంట్, సిబ్బందితో మాట్లాడండి
-PASS te: emergency chip answered, ticket line టికెట్ T-084245 · అర్జెంట్ · స్టాఫ్ పేజీ
+PASS te: emergency chip answered, ticket line టికెట్ T-453670 · అర్జెంట్ · స్టాఫ్ పేజీ
 PASS te: no page error
 ALL PASS (82 checks)

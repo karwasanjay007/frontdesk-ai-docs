@@ -1,0 +1,37 @@
+PASS F4 a stranger's load of the staff page logs no console error
+PASS F4 a stranger's load asks for the open staff view | GET bare
+PASS F4 the desk code is still asked for at the top of the queue
+PASS F4 the line about the desk code is shown
+PASS F5 375 light en: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
+PASS F5 375 light hi: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
+PASS F5 375 light te: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
+PASS F5 1024 light en: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 light hi: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 light te: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1280 light en: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 light hi: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 light te: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 375 dark en: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
+PASS F5 375 dark hi: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
+PASS F5 375 dark te: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
+PASS F5 1024 dark en: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 dark hi: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1024 dark te: the fine print is whole | text 0/0 line 672/672 font 12.48
+PASS F5 1280 dark en: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 dark hi: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F5 1280 dark te: the fine print is whole | text 0/0 line 760/760 font 12.48
+PASS F6 en: the old lines are gone from the chat page
+PASS F6 en: the staff link says who it is for | (for clinic staff)
+PASS F6 en: once sent, the fine print says what is kept on the clinic's server and for how long | Your messages go to the clinic's front desk and are kept on the clinic
+PASS F6 en: the old line does not come back after a question is sent
+PASS F6 hi: the old lines are gone from the chat page
+PASS F6 hi: the staff link says who it is for | (क्लिनिक स्टाफ़ के लिए)
+PASS F6 hi: once sent, the fine print says what is kept on the clinic's server and for how long | आपके संदेश क्लिनिक के फ्रंट डेस्क को जाते हैं और क्लिनिक के सर्वर पर 7
+PASS F6 hi: the old line does not come back after a question is sent
+PASS F6 te: the old lines are gone from the chat page
+PASS F6 te: the staff link says who it is for | (క్లినిక్ సిబ్బంది కోసం)
+PASS F6 te: once sent, the fine print says what is kept on the clinic's server and for how long | మీ సందేశాలు క్లినిక్ ఫ్రంట్ డెస్క్‌కు వెళ్తాయి, క్లినిక్ సర్వర్‌లో 7 ర
+PASS F6 te: the old line does not come back after a question is sent
+PASS F6 staff: "Where tickets are kept" says the server, seven days, the desk code and this browser | Where tickets are kept: on the clinic's server for 7 days, and each ticket is al
+PASS F6 staff: the card over #unknown-list says what it holds | Passed to the team: Questions the bot did not answer itself: the clinic file has no answer, or the q
+ALL PASS (36)

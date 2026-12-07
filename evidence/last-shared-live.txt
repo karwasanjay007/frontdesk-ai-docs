@@ -1,0 +1,32 @@
+PASS the staff page asks for tickets from every device on load, with no box ticked | 1 requests
+PASS with a 401 it asks for the desk code plainly, at the top of the queue | Enter the desk code to see tickets from every device. Until then this page shows this browser's tickets.
+PASS meanwhile it shows this browser's tickets
+PASS the prompt sits above the ticket queue
+PASS with the desk code the ticket from another device joins the list, still without a tick by hand
+PASS the box shows the shared view is on, and the code is remembered for the tab
+PASS unticking the box gives this browser's tickets only
+PASS ticking it again brings the shared list back
+PASS the chat page reads the clinic file from the server at start
+PASS before any edit the chat answers from the shipped file | Root canal treatment: Rs 6,500 to Rs 9,000. Usually two visits.Answered from the clinic fi
+PASS right after the click the line under the editor says Saved
+PASS then it says the file is saved for every device | Saved for every device. The chat answers from this file from the very next question.
+PASS the edited file was POSTed to /api/clinic under the desk code
+PASS the chat on the other device answers the very next question with the edited price | Root canal treatment: Rs 7,777. Usually two visits.Answered from the clinic file
+PASS a 400 shows the server's reason | Not saved: Every service needs a name and a price. Nothing was changed.
+PASS and the old file stays, in this browser and on the server
+PASS the chat still answers from the file that was saved | Root canal treatment: Rs 7,777. Usually two visits.Answered from the clinic file
+PASS every chat turn is POSTed to /api/messages | 6 messages
+PASS patient message then bot reply, same chat id, with the patient key
+PASS Reset POSTs {reset:true} and says so | Back to the original clinic file, on every device.
+PASS and the editor is filled again from the server's file
+PASS the chat on the other device is back on the shipped file at the next question | Root canal treatment: Rs 6,500 to Rs 9,000. Usually two visits.Answered from the clinic fi
+PASS a 401 on save keeps it on this device, says so and asks for the desk code | Saved on this device only. Enter the desk code at the top of the ticket list, then save again to share it with every device.
+PASS with /api/clinic failing the chat answers from the shipped file in its usual time | 254 ms
+PASS with /api/clinic not answering the chat answers from the shipped file in its usual time | 245 ms
+PASS a question asked while the route hangs waits 2 seconds at most | 1688 ms
+PASS with /api/messages failing both questions are answered as usual | 255 ms, 139 ms
+PASS and both tickets are kept
+PASS with no store the staff page says so in one line | No shared store is set up on this site, so this page shows the tickets kept in this browser.
+PASS and shows this browser's tickets, with no switch
+PASS no page errors | 
+ALL PASS

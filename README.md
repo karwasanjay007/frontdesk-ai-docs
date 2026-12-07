@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.8.2.2, the version on the live link.
+This page describes version 1.8.2.4, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -13,7 +13,7 @@ FrontDesk AI is the front desk chat of a dental clinic: patients get answers fro
 | Made with | A rules engine in the browser (plain HTML, CSS and JavaScript), Vercel functions, Postgres on Neon for messages, tickets and the clinic file, and the model `deepseek/deepseek-v4.1-flash` through OpenRouter, used only to reword an answer the rules already found |
 | Status | Live. The health route answers ok with the Postgres store and a model key, and every "Done when" of the specification passes on the live link with the model and with it blocked ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [The whole scope on the live link](TEST-RESULTS.md): every requirement, twelve scenarios in each of three languages and every point raised, with the reply the page gave and a screen of each |
-| Versions | 1.8.2.2 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.8.2.4 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 

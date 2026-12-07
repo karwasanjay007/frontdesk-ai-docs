@@ -41,6 +41,10 @@ PASS 375 px: light and dark works with the panel open | "Dark theme is on."
 PASS 375 px: the panel closes with its own button
 PASS 375 px: Staff page opens from under the open panel, with #ticket-queue
 PASS 375 px: no failed request and no error | 
+PASS slow store: the price question is answered from the clinic file
+PASS slow store: no failed request, no 4xx or 5xx | 
+PASS down store: the price question is answered from the clinic file
+PASS down store: no failed request, no 4xx or 5xx | 
 PASS the staff link opens the staff page
 PASS a link pressed during a request: nothing is reported as failed | 
-ALL PASS (45 checks)
+ALL PASS (49 checks)

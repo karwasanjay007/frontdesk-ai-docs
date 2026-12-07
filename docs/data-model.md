@@ -1,6 +1,6 @@
 # FrontDesk AI: the data model
 
-This page describes version 1.8.2.2, the version on the live link.
+This page describes version 1.8.2.4, the version on the live link.
 
 The server keeps the shared copy of everything that must reach more than one device: chat messages, tickets
 and the edited clinic file, in three Postgres tables on Neon. Each browser also keeps its own copy of its
@@ -105,6 +105,7 @@ is used again.
 | `frontdesk.lang` | localStorage | `core.js` | `en`, `hi` or `te` |
 | `frontdesk.theme` | localStorage | `core.js`, an inline script in both pages | `light` or `dark` |
 | `frontdesk.synckey` | localStorage | `sync.js` | The private key: 48 hex characters, made once, sent as the header `x-patient-key`, never shown |
+| `frontdesk.sent` | localStorage | `sync.js` | Chat page only: one short mark for each ticket as the server already holds it (its length and a checksum, never its text), up to 200, so a page opened again sends nothing that has not changed |
 | `frontdesk.msgseen` | localStorage | `shared.js` | The staff replies already sent on as messages (`<ticket id>:<reply time>`), the last 300 |
 | `frontdesk.alldevices` | localStorage | `sync.js` | The staff switch "Show tickets from all devices": `1` or `0` |
 | `frontdesk.notes` | localStorage | `staff/tools.js` | Private staff notes per ticket |

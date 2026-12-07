@@ -1,4 +1,4 @@
-PASS 1280 light the clinic panel is shown on load, with its details, without a click | text 773
+PASS 1280 light the clinic panel is shown on load, with its details, without a click | text 745
 PASS 1280 light the panel is not marked hidden for assistive technology | hidden false
 PASS 1280 light the panel is to the right of the chat and does not overlap it | chat ends 922, panel starts 922
 PASS 1280 light the panel is 300 px or wider and the chat keeps 600 px or more | 358 / 922
@@ -10,13 +10,13 @@ PASS 1280 light Tab from the chat box reaches Send, not the panel | chat-send
 PASS 1280 light Escape leaves the panel shown
 PASS 1280 light Escape does not move focus out of the chat box | chat-input
 PASS 1280 light no sideways scroll | 0
-PASS 1280 light #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1019.046875,"r":1143,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1280 light #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1019.046875,"r":1143,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":null,"hit":true,"inView":true}
 PASS 1280 light #staff-link-top is at least 44 px tall and wide | 124 x 44
-PASS 1280 light #staff-link-top has the accessible name "Staff page" | staff-link-top,staff-link
+PASS 1280 light #staff-link-top has the accessible name "Staff page" | staff-link-top,,staff-link
 PASS 1280 light #staff-link-top has the address and target of #staff-link
 PASS 1280 light #staff-link is still in the drawer, worded as before
 PASS 1280 light no page error | 
-PASS 1440 light the clinic panel is shown on load, with its details, without a click | text 773
+PASS 1440 light the clinic panel is shown on load, with its details, without a click | text 745
 PASS 1440 light the panel is not marked hidden for assistive technology | hidden false
 PASS 1440 light the panel is to the right of the chat and does not overlap it | chat ends 1040, panel starts 1040
 PASS 1440 light the panel is 300 px or wider and the chat keeps 600 px or more | 400 / 1040
@@ -28,13 +28,13 @@ PASS 1440 light Tab from the chat box reaches Send, not the panel | chat-send
 PASS 1440 light Escape leaves the panel shown
 PASS 1440 light Escape does not move focus out of the chat box | chat-input
 PASS 1440 light no sideways scroll | 0
-PASS 1440 light #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1179.046875,"r":1303,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1440 light #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1179.046875,"r":1303,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":null,"hit":true,"inView":true}
 PASS 1440 light #staff-link-top is at least 44 px tall and wide | 124 x 44
-PASS 1440 light #staff-link-top has the accessible name "Staff page" | staff-link-top,staff-link
+PASS 1440 light #staff-link-top has the accessible name "Staff page" | staff-link-top,,staff-link
 PASS 1440 light #staff-link-top has the address and target of #staff-link
 PASS 1440 light #staff-link is still in the drawer, worded as before
 PASS 1440 light no page error | 
-PASS 1280 dark the clinic panel is shown on load, with its details, without a click | text 773
+PASS 1280 dark the clinic panel is shown on load, with its details, without a click | text 745
 PASS 1280 dark the panel is not marked hidden for assistive technology | hidden false
 PASS 1280 dark the panel is to the right of the chat and does not overlap it | chat ends 922, panel starts 922
 PASS 1280 dark the panel is 300 px or wider and the chat keeps 600 px or more | 358 / 922
@@ -46,13 +46,13 @@ PASS 1280 dark Tab from the chat box reaches Send, not the panel | chat-send
 PASS 1280 dark Escape leaves the panel shown
 PASS 1280 dark Escape does not move focus out of the chat box | chat-input
 PASS 1280 dark no sideways scroll | 0
-PASS 1280 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1019.046875,"r":1143,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1280 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1019.046875,"r":1143,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":null,"hit":true,"inView":true}
 PASS 1280 dark #staff-link-top is at least 44 px tall and wide | 124 x 44
-PASS 1280 dark #staff-link-top has the accessible name "Staff page" | staff-link-top,staff-link
+PASS 1280 dark #staff-link-top has the accessible name "Staff page" | staff-link-top,,staff-link
 PASS 1280 dark #staff-link-top has the address and target of #staff-link
 PASS 1280 dark #staff-link is still in the drawer, worded as before
 PASS 1280 dark no page error | 
-PASS 1440 dark the clinic panel is shown on load, with its details, without a click | text 773
+PASS 1440 dark the clinic panel is shown on load, with its details, without a click | text 745
 PASS 1440 dark the panel is not marked hidden for assistive technology | hidden false
 PASS 1440 dark the panel is to the right of the chat and does not overlap it | chat ends 1040, panel starts 1040
 PASS 1440 dark the panel is 300 px or wider and the chat keeps 600 px or more | 400 / 1040
@@ -64,14 +64,14 @@ PASS 1440 dark Tab from the chat box reaches Send, not the panel | chat-send
 PASS 1440 dark Escape leaves the panel shown
 PASS 1440 dark Escape does not move focus out of the chat box | chat-input
 PASS 1440 dark no sideways scroll | 0
-PASS 1440 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1179.046875,"r":1303,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1440 dark #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":1179.0625,"r":1303,"t":14,"b":58,"w":123.9375,"h":44},"href":"/staff","target":null,"hit":true,"inView":true}
 PASS 1440 dark #staff-link-top is at least 44 px tall and wide | 124 x 44
-PASS 1440 dark #staff-link-top has the accessible name "Staff page" | staff-link-top,staff-link
+PASS 1440 dark #staff-link-top has the accessible name "Staff page" | staff-link-top,,staff-link
 PASS 1440 dark #staff-link-top has the address and target of #staff-link
 PASS 1440 dark #staff-link is still in the drawer, worded as before
 PASS 1440 dark no page error | 
 PASS 1023 the panel is not shown on load and the Clinic info button is there
-PASS 1023 #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":762.046875,"r":886,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 1023 #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":762.046875,"r":886,"t":14,"b":58,"w":123.953125,"h":44},"href":"/staff","target":null,"hit":true,"inView":true}
 PASS 1023 #staff-link-top is at least 44 px tall and wide | 124 x 44
 PASS 1023 #staff-link-top has the accessible name "Staff page" | staff-link-top
 PASS 1023 #staff-link-top has the address and target of #staff-link
@@ -84,7 +84,7 @@ PASS 1023 after three messages the chat box and Send are inside the viewport | r
 PASS 1023 no sideways scroll | 0
 PASS 1023 no page error | 
 PASS 375 the panel is not shown on load and the Clinic info button is there
-PASS 375 #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":321,"r":365,"t":6,"b":50,"w":44,"h":44},"href":"/staff","target":"_blank","hit":true,"inView":true}
+PASS 375 #staff-link-top is visible in the top bar and can be pressed | {"shown":true,"inTop":true,"box":{"l":321,"r":365,"t":6,"b":50,"w":44,"h":44},"href":"/staff","target":null,"hit":true,"inView":true}
 PASS 375 #staff-link-top is at least 44 px tall and wide | 44 x 44
 PASS 375 #staff-link-top has the accessible name "Staff page" | staff-link-top
 PASS 375 #staff-link-top has the address and target of #staff-link

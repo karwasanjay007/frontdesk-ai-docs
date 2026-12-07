@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.2.2 | 6 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.2.4 | 7 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.2.2 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.2.4 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -33,6 +33,30 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.2.4 (7 December 2026)
+
+- The chat page no longer stops with an error when the server's word on the clinic file arrives before the page has
+  loaded its own copy of the file, or when that copy cannot be read. The Timings panel is drawn as soon as the file
+  is there. Before, on a slow connection or a busy device, the page could stop with
+  "Cannot read properties of null (reading 'hours')". It was seen once, in the two-browser test during the full
+  run of 1.8.2.3.
+- A new test, `clinic-early`: the clinic file held back for 1.5 seconds while the server answers at once, in three
+  cases; 5 checks. Version 1.8.2.3 fails it and this version passes it.
+
+## Version 1.8.2.3 (7 December 2026)
+
+- A chat page opened again makes one call to the ticket store: it asks for news. Before, every load sent the
+  patient's tickets again and then asked for news, two calls one after the other, because what the store already
+  held was remembered only while the page stayed open. It is now remembered in the browser.
+- After a question the chat sends it once and asks for news on its next round, 2.5 seconds later. It never makes
+  two calls in a row.
+- Why: with a slow connection the second of the two calls was still on its way about three seconds after a load,
+  and a visitor who left then saw a call that had started and never finished.
+- A new test, `review-dec7`: it counts the calls that started and were not finished when the page is left. With a
+  store that takes 1.3 seconds to answer, version 1.8.2.2 fails it and this version passes it; 42 checks on the
+  live link.
+- The full run of every test on the live link was repeated for this version; it found the fault that 1.8.2.4 removes.
 
 ## Version 1.8.2.2 (6 December 2026)
 

@@ -1,11 +1,11 @@
 reply: I am not sure about that, and I will not guess. I have passed your question to our team, a
 staff page: /staff | tickets shown: 1
-GET /api/chat 200 574 ms
-GET /api/clinic 200 1409 ms
-POST /api/messages 200 739 ms
-POST /api/messages 200 140 ms
-POST /api/tickets 200 787 ms
-GET /api/tickets 200 145 ms
-GET /api/clinic 200 136 ms
-GET /api/tickets 200 147 ms
+GET /api/chat 200 270 ms
+GET /api/clinic 200 216 ms
+GET /api/clinic 200 273 ms
+POST /api/messages 200 178 ms
+POST /api/messages 200 157 ms
+POST /api/tickets 200 183 ms
+GET /api/tickets 200 214 ms
+GET /api/clinic 200 174 ms
 EVERY REQUEST ANSWERED, NONE CANCELLED, NO ERROR
