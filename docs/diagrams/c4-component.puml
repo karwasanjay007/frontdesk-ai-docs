@@ -10,7 +10,7 @@ Container_Boundary(chatpage, "Chat page scripts") {
   Component(chatui, "chat.js: chat", "JavaScript", "Questions, replies, quick replies, call-back form, Clinic info")
   Component(client, "chat.js: model step", "JavaScript", "askModel: posts the draft, waits 9 s")
   Component(voice, "chat.js: voice and Listen", "JavaScript", "Browser speech first, the server as backup")
-  Component(addons, "layout.js, compact.js, callback-ask.js, mark-link.js, examples.js", "JavaScript", "Clinic panel, + menu, call-back line, brand mark link, example answers")
+  Component(addons, "layout.js, compact.js, callback-ask.js, mark-link.js, examples.js, briefcard.js", "JavaScript", "Clinic panel, + menu, call-back line, brand mark link, example answers and their checks")
 }
 
 Container_Boundary(core, "core.js (window.FD)") {

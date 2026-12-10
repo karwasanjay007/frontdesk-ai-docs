@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.8.2.4, the version on the live link.
+This page describes version 1.8.3.1, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -48,7 +48,7 @@ hour.
    that a question the file cannot answer goes to the team for a call back within 2 working hours, and eleven
    quick replies: Timings, Prices, Emergency, Toothache, Invisalign, Doctors, Insurance, Location, Book a visit,
    Discounts, Talk to a person. "See example answers" shows twelve example questions in each of English, Hindi and
-   Telugu with their replies, and sends nothing to the clinic; the same button then reads "Clear examples". The message box is not focused yet: the first Tab lands on "Skip to the message
+   Telugu with their replies, and sends nothing to the clinic; the same button then reads "Clear examples". A card above the message box then lists seven checks of the specification read from those replies, each PASS or CHECK, and the status line at the top gives the count. The message box is not focused yet: the first Tab lands on "Skip to the message
    box".
 6. Tap "Timings", or type a question and press Send.
 7. The question goes to the server as a message (`POST /api/messages`) with this browser's private key. This

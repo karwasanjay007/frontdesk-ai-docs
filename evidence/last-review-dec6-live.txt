@@ -3,7 +3,7 @@ PASS no request failed while the question was asked
 PASS page left 2400 ms after a load: no request reported as failed
 PASS page left 2400 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
 PASS page left 2600 ms after a load: no request reported as failed
-PASS page left 2600 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
+PASS page left 2600 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
 PASS page left 2700 ms after a load: no request reported as failed
 PASS page left 2700 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
 PASS page left 2800 ms after a load: no request reported as failed
@@ -13,11 +13,11 @@ PASS page left 2950 ms after a load: the first round with the store ran at once 
 PASS page left 3100 ms after a load: no request reported as failed
 PASS page left 3100 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
 PASS page left 3300 ms after a load: no request reported as failed
-PASS page left 3300 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
+PASS page left 3300 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
 PASS page left 3700 ms after a load: no request reported as failed
-PASS page left 3700 ms after a load: the first round with the store ran at once (1 call in the first 1.5 s)
-PASS after four seconds the chat asks the store for news again and again (GET at 310, 4190, 6709, 9193 ms)
-PASS no gap between two asks is longer than 5 seconds (3880, 2519, 2484 ms)
+PASS page left 3700 ms after a load: the first round with the store ran at once (2 calls in the first 1.5 s)
+PASS after four seconds the chat asks the store for news again and again (GET at 325, 4218, 6728, 9217 ms)
+PASS no gap between two asks is longer than 5 seconds (3893, 2510, 2489 ms)
 PASS nothing is asked between 1.5 and 3.7 seconds after a load
 PASS no page error
 ALL PASS (22)

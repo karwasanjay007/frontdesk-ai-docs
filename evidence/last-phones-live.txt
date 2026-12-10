@@ -1,6 +1,6 @@
 PASS iPhone 14 (chromium, 390 px): a tap on light and dark changes the words | Skip to the message box Dark theme is on. FrontDesk AI Bright Roots De
 PASS iPhone 14 (chromium, 390 px): a tap on the skip link changes the words | Skip to the message box The cursor is in the message box. Type your qu
-PASS iPhone 14 (chromium, 390 px): the Saturday question is answered | We're open on Saturday from 9:00 am to 8:00 pm.
+PASS iPhone 14 (chromium, 390 px): the Saturday question is answered | On Saturday we are open 9:00 am to 8:00 pm.
 PASS iPhone 14 (chromium, 390 px): with Clinic info open, the tap on light and dark lands
 PASS iPhone 14 (chromium, 390 px): Staff page opens with the ticket list
 PASS iPhone 14 (chromium, 390 px): no sideways scroll | 0
@@ -14,14 +14,14 @@ PASS Pixel 7 (chromium, 412 px): no sideways scroll | 0
 PASS Pixel 7 (chromium, 412 px): no failed request or error | 
 PASS Galaxy S9+ (chromium, 320 px): a tap on light and dark changes the words | Skip to the message box Dark theme is on. FrontDesk AI Bright Roots De
 PASS Galaxy S9+ (chromium, 320 px): a tap on the skip link changes the words | Skip to the message box The cursor is in the message box. Type your qu
-PASS Galaxy S9+ (chromium, 320 px): the Saturday question is answered | On Saturday we are open 9:00 am to 8:00 pm.
+PASS Galaxy S9+ (chromium, 320 px): the Saturday question is answered | We're open on Saturday from 9:00 am to 8:00 pm.
 PASS Galaxy S9+ (chromium, 320 px): with Clinic info open, the tap on light and dark lands
 PASS Galaxy S9+ (chromium, 320 px): Staff page opens with the ticket list
 PASS Galaxy S9+ (chromium, 320 px): no sideways scroll | 0
 PASS Galaxy S9+ (chromium, 320 px): no failed request or error | 
 PASS iPhone SE (chromium, 320 px): a tap on light and dark changes the words | Skip to the message box Dark theme is on. FrontDesk AI Bright Roots De
 PASS iPhone SE (chromium, 320 px): a tap on the skip link changes the words | Skip to the message box The cursor is in the message box. Type your qu
-PASS iPhone SE (chromium, 320 px): the Saturday question is answered | On Saturday we are open 9:00 am to 8:00 pm.
+PASS iPhone SE (chromium, 320 px): the Saturday question is answered | We're open on Saturday from 9:00 am to 8:00 pm.
 PASS iPhone SE (chromium, 320 px): with Clinic info open, the tap on light and dark lands
 PASS iPhone SE (chromium, 320 px): Staff page opens with the ticket list
 PASS iPhone SE (chromium, 320 px): no sideways scroll | 0

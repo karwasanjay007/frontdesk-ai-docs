@@ -1,23 +1,5 @@
 PASS / at 1280 px: asked "What time do you open on Saturday?"
-PASS / at 1280 px: asked "Do you do Invisalign?"
-PASS / at 1280 px: asked "My face is swelling and I cannot breathe"
 PASS / at 1280 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
-PASS /staff at 1280 px: no failed requests
-PASS /staff at 1280 px: no console or page errors
-PASS /?q=What time do you open on Saturday? at 1280 px: robot click on link "Skip to the message box" (#chat-input)
-PASS /?q=What time do you open on Saturday? at 1280 px: no failed requests
-PASS /?q=What time do you open on Saturday? at 1280 px: no console or page errors
-PASS / at 375 px: asked "What time do you open on Saturday?"
-PASS / at 375 px: asked "Do you do Invisalign?"
-PASS / at 375 px: asked "My face is swelling and I cannot breathe"
-PASS / at 375 px: robot click on link "Skip to the message box" (#chat-input)
-PASS / at 375 px: no failed requests
-PASS / at 375 px: no console or page errors
-PASS /staff at 375 px: no failed requests
-PASS /staff at 375 px: no console or page errors
-PASS /?q=What time do you open on Saturday? at 375 px: robot click on link "Skip to the message box" (#chat-input)
-PASS /?q=What time do you open on Saturday? at 375 px: no failed requests
-PASS /?q=What time do you open on Saturday? at 375 px: no console or page errors
 ROBOT OK

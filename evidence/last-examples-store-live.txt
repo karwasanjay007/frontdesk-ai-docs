@@ -1,5 +1,5 @@
 PASS the example tickets are on the device, twelve in each of three languages | 36
-PASS none of them is in the shared list on the server (82 tickets there)
+PASS none of them is in the shared list on the server (94 tickets there)
 PASS nothing was posted to the ticket, message or chat service | []
 PASS no failed request and no error | 
 ALL PASS (4 checks)

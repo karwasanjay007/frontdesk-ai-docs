@@ -3,7 +3,7 @@
   #welcome-clinic: 13.68 | text 18,38,58 on 246,241,231
   #greeting: 6.22 | text 62,92,118 on 246,241,231
   #fine-text: 6.22 | text 62,92,118 on 246,241,231
-  #emg-link: 6.51 | text 161,29,29 on 250,231,228
+  #emg-link: 6.89 | text 161,29,29 on 246,241,231
   #emg-label: not visible
   #quick .chip: 12.49 | text 18,38,58 on 236,231,221
   #chat-input: 18.45 | text 18,20,23 on 255,255,255
@@ -14,7 +14,7 @@
   #welcome-clinic: 14.46 | text 230,236,242 on 15,28,42
   #greeting: 7.91 | text 159,178,197 on 15,28,42
   #fine-text: 7.91 | text 159,178,197 on 15,28,42
-  #emg-link: 8.24 | text 255,155,155 on 45,25,29
+  #emg-link: 8.54 | text 255,155,155 on 15,28,42
   #emg-label: not visible
   #quick .chip: 9.26 | text 18,20,23 on 230,173,104
   #chat-input: 12.10 | text 230,236,242 on 24,43,64
@@ -25,7 +25,7 @@
   #welcome-clinic: 14.46 | text 230,236,242 on 15,28,42
   #greeting: 7.91 | text 159,178,197 on 15,28,42
   #fine-text: 7.91 | text 159,178,197 on 15,28,42
-  #emg-link: 8.24 | text 255,155,155 on 45,25,29
+  #emg-link: 8.54 | text 255,155,155 on 15,28,42
   #emg-label: not visible
   #quick .chip: 9.26 | text 18,20,23 on 230,173,104
   #chat-input: 12.10 | text 230,236,242 on 24,43,64
@@ -36,7 +36,7 @@
   #welcome-clinic: 13.68 | text 18,38,58 on 246,241,231
   #greeting: 6.22 | text 62,92,118 on 246,241,231
   #fine-text: 6.22 | text 62,92,118 on 246,241,231
-  #emg-link: 6.51 | text 161,29,29 on 250,231,228
+  #emg-link: 6.89 | text 161,29,29 on 246,241,231
   #emg-label: not visible
   #quick .chip: 12.49 | text 18,38,58 on 236,231,221
   #chat-input: 18.45 | text 18,20,23 on 255,255,255

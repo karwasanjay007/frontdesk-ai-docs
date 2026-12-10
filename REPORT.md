@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.8.2.4, the version on the live link.
+This page describes version 1.8.3.1, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -19,7 +19,7 @@ What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what i
 
 Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.txt`. "Both ways" means the test was run with the model and with every model call blocked, and both records end the same. Only the record of `tools2` holds a date; the others do not say when, or against which version, they were run.
 
-The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. On 7 December 2026, for version 1.8.2.4, the full run was repeated on the live link, with the AI service and with it blocked, all passing, and the strict check of the specification again 21 of 21. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
+The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. On 10 December 2026, for version 1.8.3.1, the full run was repeated on the live link: every test below, with the AI service and, where a test can, with it blocked, all passing, and the strict check of the specification again 21 of 21. The tests that change the shared clinic file were run one at a time, because a second test reading the file while one has changed it sees the changed file. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
 
 | Test | What it covers | Result |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ The full run on the live link on 5 December 2026: 40 test runs, with the AI serv
 | phone-chat | The phone chat and its "+" menu | ALL PASS, 197 checks |
 | starter-cards | The quick-reply row on an empty phone chat | ALL PASS, 37 checks |
 | desk-chat | The desktop chat from 768 px | ALL PASS, 220 checks |
+| briefcard | The checks card after "See example answers" at 1280 px light and 375 px dark: its seven lines, the status line, hiding and clearing it; and no request cut off when the staff page link is pressed | ALL PASS, 38 checks |
 | layout-wide | The pinned clinic panel and the staff link from 1024 px | ALL PASS, 107 checks |
 | brand | Colours, fonts and mark on both pages | ALL PASS, 92 checks |
 | contrast-true | Contrast against the background a person really sees, light and dark | ALL PASS, 10 checks |
@@ -88,6 +89,8 @@ The records that do not end in a plain pass line:
 - **sync-staff-real-store.** The record shows a reply sent from another device reaching the patient's chat after 183 seconds and the ticket turning answered, then "ALL PASS" and the exit line of the runner. It does not name the version or the store it ran against.
 - **audit.** The closing line counts 0 checks although each record holds 47 lines with PASS.
 - **brief with the model blocked.** Ends ALL PASS and holds one information line about the requests it blocked on purpose; it is not a failed check.
+
+Two checks failed once in the run of 10 December and passed on their own twice each, with nothing changed: in `review-dec7`, one of ten visits had a call for news on its way at the moment the visit ended, 3 seconds after the reply (a patient waiting for a staff reply asks every 2.5 seconds, so the moment can fall inside a call); in `two-browser`, one answer after a staff edit used the copy of the clinic file already in the browser, which is what the chat does when the server takes longer than 2 seconds to send the file ([known limits](#known-limits)). The records kept are the later runs.
 
 No record holds a failed check. On 28 November 2026 the health route on the live link answered ok, with the store as Postgres and a model key present.
 
@@ -178,6 +181,12 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 
 ## Known limits
 
+- A staff edit of the clinic file reaches a patient's answer only when the server sends the file within 2 seconds.
+  If it takes longer, the answer uses the copy already in the patient's browser, answers do not wait for the server
+  again for 30 seconds, and after that the page fetches the file again. An emergency answer never waits.
+- A patient waiting for a staff reply has a call for news on its way for a moment every 2.5 seconds. A visit that ends
+  in that moment leaves the call to finish after the page has gone; a log that stops with the page can show it as
+  unfinished.
 - Staff share one desk code. There are no named staff accounts: the name on a reply is what the staff member typed
   on that browser, with no sign-in behind it.
 - Without the desk code the staff page shows the tickets of its own browser, or, in a browser with none, every

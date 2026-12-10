@@ -1,0 +1,6 @@
+PASS 1. the server says the shipped file is back, before this page has its own copy: no page error
+PASS 1. the server says the shipped file is back, before this page has its own copy: the Timings panel shows the hours once the file has loaded | Monday to Saturday 9:00 am to 8:00 pm Sunday 10:00 am to 2:00 pm, emer
+PASS 2. the server holds an edited file, and this browser has nothing saved: no page error
+PASS 2. the server holds an edited file, and this browser has nothing saved: the Timings panel shows the hours once the file has loaded | Monday to Saturday 9:00 am to 8:00 pm Sunday 10:00 am to 2:00 pm, emer
+PASS 3. the clinic file cannot be read: no page error
+ALL PASS (5)

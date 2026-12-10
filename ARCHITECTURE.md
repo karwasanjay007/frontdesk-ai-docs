@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.8.2.4, the version on the live link.
+This page describes version 1.8.3.1, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -61,11 +61,12 @@ reach OpenRouter.
 | `compact.js` | The "+" menu, and on a phone the strip with language, theme and emergency |
 | `callback-ask.js` | One line above the call-back form while no phone number is known |
 | `examples.js`, `examples.css` | "See example answers" and "Clear examples", one button: asks the rules engine twelve questions in each of three languages through `window.FDChat`, a small hook in `chat.js`, shows the replies under a heading for each language, and clears them again; the tickets carry `example: true`, which `sync.js` and `shared.js` leave out of what they send |
+| `briefcard.js`, `briefcard.css` | After "See example answers" has finished, reads the English replies the page has just drawn in the conversation (each reply, its ticket number and status, its label) and puts the card "Brief checks, run just now on this page" right after the conversation: seven lines, PASS or CHECK, each with the fact it read, and "Hide these checks". It writes the summary to the status line through `window.FDSeen`. It holds no prepared reply and stores nothing; "Clear examples" and New chat take the card away |
 | `mark-link.js` | The brand mark in the top bar opens `https://sai4b.com` in a new tab |
-| `sync.js` | Mirrors tickets to `/api/tickets`; on the staff page, the open view without a code, the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
+| `sync.js` | Mirrors tickets to `/api/tickets`, and starts no new round once the page is being left (hidden, or a press on the link to the staff page); on the staff page, the open view without a code, the "Desk code" box and "Show tickets from all devices"; exposes `window.FDSync` |
 | `shared.js` | The clinic file from `/api/clinic`, messages to `/api/messages`; exposes `window.FDShared` |
 | `seen.js`, `seen.css` | Loaded by both pages: the status line `#fd-status` under the top bar, the first text after the skip link, which says in English, Hindi or Telugu what a press did (light and dark, the skip link, Helpful and Not helpful, a phone link, a link that opens a new tab) and stays until the next press; on a phone, the Clinic info panel opened below the top bar |
-| `styles.css`, `brand.css`, `layout.css`, `compact.css` | Base styles; brand palette and fonts; the wide layout; the phone chat and the desktop composer |
+| `styles.css`, `brand.css`, `layout.css`, `compact.css` | Base styles; brand palette and fonts; the wide layout; the phone chat and the desktop composer, where a quick reply changes colour under the pointer and does not move |
 | `reach.css` | Loaded by both pages: the line under a reply that names its ticket, the message box's highlight after the skip link, the first four quick replies whole on a 375 px phone, the link in the empty staff list |
 | `clinic-data.json` | The shipped clinic file |
 | `icon.svg`, `brand-mark.svg` | The page icon and the brand mark |
@@ -85,7 +86,7 @@ reach OpenRouter.
 | `package.json`, `VERSION`, `.vercelignore` | One dependency (`@neondatabase/serverless`), Node 20 or later; the version number; what stays off the site |
 
 The chat page loads `core.js`, `chat.js`, `layout.js`, `sync.js`, `shared.js`, `compact.js`,
-`callback-ask.js`, `mark-link.js`, `examples.js`, `seen.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
+`callback-ask.js`, `mark-link.js`, `examples.js`, `seen.js`, `briefcard.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
 `staff/form.js`, `sync.js`, `shared.js`, `mark-link.js`, `seen.js`.
 
 ## The routes
