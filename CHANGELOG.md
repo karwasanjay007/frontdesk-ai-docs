@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.3.1 | 10 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.3.2 | 19 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.3.1 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.3.2 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -33,6 +33,16 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.3.2 (19 December 2026)
+
+- A question that says today, now, tomorrow or the day after tomorrow is answered for that day. "kal khula rahega?"
+  asked on a Friday gets "Tomorrow is Saturday. On Saturday we are open 9:00 am to 8:00 pm." Before, it got the
+  whole week. It works in English, Hindi and Telugu, and in Hindi and Telugu typed in Roman letters.
+- A question about a doctor with one of those words names the day and says who sees patients on it.
+- A booking for "kal" or "repu" in Roman letters now carries its date. "The day after tomorrow" is no longer booked
+  for tomorrow, and the Hindi word for having a tooth taken out is no longer read as "tomorrow".
+- Two new tests, `day-words` and `day-words-live`.
 
 ## Version 1.8.3.1 (10 December 2026)
 

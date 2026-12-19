@@ -1,0 +1,20 @@
+PASS AI on | kal khula rahega? -> Tomorrow is Sunday, and we're open 10:00 am to 2:00 pm, emergencies only.
+PASS AI on | Are you open tomorrow? -> Tomorrow is Sunday. On Sunday we are open 10:00 am to 2:00 pm, emergencies only. Answered from the clinic file
+PASS AI on | aaj khula hai kya? -> Today is Saturday, and we're open 9:00 am to 8:00 pm.
+PASS AI on | कल खुला रहेगा? -> कल रविवार है। रविवार को हम 10:00 am to 2:00 pm, सिर्फ़ इमरजेंसी खुले रहते हैं।
+PASS AI on | రేపు తెరిచి ఉంటారా? -> రేపు ఆదివారం. ఆదివారం మేము 10:00 am to 2:00 pm, అత్యవసరాలు మాత్రమే తెరిచి ఉంటాము.
+PASS AI on | Are you open the day after tomorrow? -> The day after tomorrow is Monday, and on Monday we are open 9:00 am to 8:00 pm.
+PASS every question is answered, none waits for a person: answered, answered, answered, answered, answered, answered
+PASS no sideways scroll at 375 px
+PASS no page error
+PASS AI blocked | kal khula rahega? -> Tomorrow is Sunday. On Sunday we are open 10:00 am to 2:00 pm, emergencies only. Answered from the clinic file
+PASS AI blocked | the label is shown
+PASS AI blocked | Are you open tomorrow? -> Tomorrow is Sunday. On Sunday we are open 10:00 am to 2:00 pm, emergencies only. Answered from the clinic file
+PASS AI blocked | aaj khula hai kya? -> Today is Saturday. On Saturday we are open 9:00 am to 8:00 pm. Answered from the clinic file
+PASS AI blocked | कल खुला रहेगा? -> कल रविवार है। रविवार को हम 10:00 am to 2:00 pm, सिर्फ़ इमरजेंसी खुले रहते हैं। Answered from the clinic file · क्लिनिक की फ़ाइल से उत्तर
+PASS AI blocked | రేపు తెరిచి ఉంటారా? -> రేపు ఆదివారం. ఆదివారం రోజు మేము 10:00 am to 2:00 pm, అత్యవసరాలు మాత్రమే తెరిచి ఉంటాము. Answered from the clinic file · క్లినిక్ ఫైల్ నుండి సమాధానం
+PASS AI blocked | Are you open the day after tomorrow? -> The day after tomorrow is Monday. On Monday we are open 9:00 am to 8:00 pm. Answered from the clinic file
+PASS every question is answered, none waits for a person: answered, answered, answered, answered, answered, answered
+PASS no sideways scroll at 375 px
+PASS no page error
+ALL PASS 19

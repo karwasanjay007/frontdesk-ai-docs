@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.8.3.1, the version on the live link.
+This page describes version 1.8.3.2, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -19,7 +19,7 @@ What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what i
 
 Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.txt`. "Both ways" means the test was run with the model and with every model call blocked, and both records end the same. Only the record of `tools2` holds a date; the others do not say when, or against which version, they were run.
 
-The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. On 10 December 2026, for version 1.8.3.1, the full run was repeated on the live link: every test below, with the AI service and, where a test can, with it blocked, all passing, and the strict check of the specification again 21 of 21. The tests that change the shared clinic file were run one at a time, because a second test reading the file while one has changed it sees the changed file. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
+The full run on the live link on 5 December 2026: 40 test runs, with the AI service and with it blocked, all passing, and the strict check of the specification 21 of 21. On 10 December 2026, for version 1.8.3.1, the full run was repeated on the live link: every test below, with the AI service and, where a test can, with it blocked, all passing, and the strict check of the specification again 21 of 21. The tests that change the shared clinic file were run one at a time, because a second test reading the file while one has changed it sees the changed file. Version 1.8.3.2 changed the rules engine only. On 19 December 2026 the tests that guard it were run on the live link: day-words, the strict check of the specification (21 of 21), brief with the AI service and with it blocked, questions, bonus, emergency, callback, i18n and the robot visit, all passing; the other rows are from 10 December. The checks of each item, with a screen for each, are on [the test results](TEST-RESULTS.md).
 
 | Test | What it covers | Result |
 | --- | --- | --- |
@@ -73,6 +73,8 @@ The full run on the live link on 5 December 2026: 40 test runs, with the AI serv
 | top-bar | The top bar from 768 to 1280 px in three languages, before and after the examples: one line, nothing over the name, nothing off the page | ALL PASS, 42 checks |
 | examples-store | The same press against the real server: none of its tickets is in the shared list and no request fails | ALL PASS, 4 checks |
 | engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
+| day-words | Today, now, tomorrow and the day after in English, Hindi, Telugu and Roman letters: the hours, the doctors and the date of a booking, on each day of the week; run without a browser | ALL PASS, 70 checks |
+| day-words-live | Six of those questions in the chat at 375 px, with the AI service and with it blocked | ALL PASS, 19 checks, 19 December 2026 |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
 | review-dec4 | Each press says what it did in the status line under the top bar (light and dark, the skip link, Helpful and Not helpful), still there 3 seconds later, at 375 and 1280 px; on a phone the Clinic info panel leaves the top bar in reach; no request reported as failed with a slow store, a store that cannot be reached, or a link pressed during a request ([test results](TEST-RESULTS.md) s24 to s27) | ALL PASS, 45 checks on the live link (49 locally, with a slow and an unreachable store stood in for); the record is `tests/last-review-dec4-live.txt` in the code folder |
 | review-dec6 | A visitor who opens the chat and leaves it 2.4 to 3.7 seconds later, eight times, with a ticket in the browser: no request is reported as failed; the first round with the ticket store runs at once, nothing is asked between 1.5 and 3.7 seconds, and the rounds go on afterwards with no gap over 5 seconds | ALL PASS, 22 checks on the live link on 6 December 2026 and 22 locally |
@@ -192,6 +194,7 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 - Without the desk code the staff page shows the tickets of its own browser, or, in a browser with none, every
   device's tickets of the last 30 minutes as they were when the page loaded; a reload shows newer ones.
 - The chat never confirms a slot. A booking is a ticket with the requested time, and the team confirms it.
+- "Today" and "tomorrow" are taken from the clock of the patient's own device.
 - Tickets and messages are deleted from the server after 7 days. "Clear all tickets" empties this browser's list only.
 - The test runs on the live link leave test tickets in the store until they expire.
 - The request limit per minute is counted inside one server instance, so it is not exact across instances.

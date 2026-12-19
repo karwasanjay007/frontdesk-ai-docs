@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.8.3.1, the version on the live link.
+This page describes version 1.8.3.2, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -19,10 +19,10 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | Epic | Features | Criteria |
 | --- | --- | --- |
 | [E1 Patient chat](#e1-patient-chat) | 6 | 44 |
-| [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 27 |
+| [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 29 |
 | [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 17 |
 | [E4 Safety replies](#e4-safety-replies) | 4 | 21 |
-| [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 16 |
+| [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 17 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
 | [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 34 |
 | [E8 Tickets](#e8-tickets) | 5 | 22 |
@@ -31,9 +31,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 55 |
 | [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **370** |
+| **Total** | **69** | **373** |
 
-56 of the 370 criteria are checked by hand and one more in part; the rest name the script that checks them.
+56 of the 373 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -143,6 +143,7 @@ As a patient, I want correct timings and prices so that I can plan my visit.
 | AC-E2.F1.6 | Questions the tests had not seen before, in English, Hindi, Telugu and Roman script | Each is answered | Each reply is of the expected kind and carries the expected words of the clinic file | `tests/sweep.cjs` |
 | AC-E2.F1.7 | The standard clinic file | The patient asks "cost of a cavity filling", "Price for teeth whitning?" or "Can I come at 7 in the morning?" | The replies give Rs 1,500 to Rs 3,000 for a filling, Rs 8,000 for teeth whitening, and the timings | `tests/hidden-style.cjs` |
 | AC-E2.F1.8 | 200 questions the rules were not written for, each with the status and the words of the clinic file a right reply must hold | Each is answered by the rules engine | 194 hold; the other 6 are judgement calls, such as a knocked-out tooth, which the clinic file's emergency rule does not list and which gets the reply that a dentist must see the patient | `tests/hidden-style.cjs` |
+| AC-E2.F1.9 | The standard clinic file, on any day of the week | The patient asks "kal khula rahega?", "Are you open tomorrow?", "aaj khula hai kya", "कल खुला रहेगा?" or "రేపు తెరిచి ఉంటారా?" | The reply names the day that is meant and gives that day's hours, not the whole week, and no ticket waits for a person | `tests/day-words.cjs`, `tests/day-words-live.mjs` |
 
 ### E2.F2 Doctors, and a doctor who is not in the file
 
@@ -154,6 +155,7 @@ As a patient, I want to know who treats what and when, and never to be told abou
 | AC-E2.F2.2 | The file lists three doctors | The patient asks "Is Dr. Ramesh Gupta available on Monday?" in English, Hindi or Telugu, with the title in Latin letters or in the script ("डॉ.", "డాక్టర్") | In English the reply says "We have no Dr. Ramesh Gupta" at the clinic; in Hindi and Telugu it says the same in that language; each lists the clinic's own doctors, the status is answered, and it never says yes | `tests/engine-doctor.cjs`, `tests/engine-doctor-langs.cjs` |
 | AC-E2.F2.3 | The same question, in any of the three languages | The reply is made | It does not go to the language model for rewording | `tests/engine-doctor.cjs`, `tests/engine-doctor-langs.cjs` |
 | AC-E2.F2.4 | A doctor who is in the file, or a day name after the title, in Hindi or Telugu | The question is sent | The file's doctor is answered; a day name is never taken for a doctor's name | `tests/engine-doctor-langs.cjs` |
+| AC-E2.F2.5 | The standard clinic file, asked on a Saturday | The patient asks "Is Dr. Sneha Rao available tomorrow?" | The reply says tomorrow is Sunday, gives the doctor's days and says "So not on Sunday" | `tests/day-words.cjs` |
 
 ### E2.F3 A question that mixes two subjects, and the phone number
 
@@ -300,6 +302,7 @@ As a patient, I want to ask for a visit so that the team can call me to confirm.
 | AC-E5.F1.2 | The standard clinic file | The patient asks to book and names one weekday, in English, Hindi or Telugu | The reply adds that day's hours from the file | `tests/booking-day.cjs` |
 | AC-E5.F1.3 | The standard clinic file | The booking names no weekday, or two | No day's hours are added, and the requested time is still on the ticket | `tests/booking-day.cjs` |
 | AC-E5.F1.4 | A clinic file where the named day is closed, or its hours are empty or a list | The patient asks to book for that day | The English reply says the day is closed, and no reply prints an empty value | `tests/booking-odd.cjs` |
+| AC-E5.F1.5 | The standard clinic file | The patient asks to book for "kal", "repu" or the day after tomorrow, or uses the Hindi word for having a tooth taken out and names no day | The ticket carries the date that is meant, and no date when none was named | `tests/day-words.cjs` |
 
 ### E5.F2 Call-back details
 
