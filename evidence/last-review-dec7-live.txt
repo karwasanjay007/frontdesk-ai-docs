@@ -1,43 +1,43 @@
 PASS A. left 800 ms after the reply: no call unfinished
-PASS B. fresh load left 1900 ms after it: no call unfinished; calls made: GET ?patient at 181 ms
+PASS B. fresh load left 1900 ms after it: no call unfinished; calls made: GET ?patient at 190 ms
 PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 183 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 186 ms
-PASS A. left 1200 ms after the reply: no call unfinished
-PASS B. fresh load left 1600 ms after it: no call unfinished; calls made: GET ?patient at 192 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 180 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 173 ms
-PASS A. left 1600 ms after the reply: no call unfinished
-PASS B. fresh load left 1800 ms after it: no call unfinished; calls made: GET ?patient at 174 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 176 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 183 ms
-PASS A. left 2000 ms after the reply: no call unfinished
-PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 178 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 177 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 178 ms
-PASS A. left 2500 ms after the reply: no call unfinished
-PASS B. fresh load left 1750 ms after it: no call unfinished; calls made: GET ?patient at 189 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 173 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 188 ms
-PASS A. left 3000 ms after the reply: no call unfinished
-PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 181 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 168 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 223 ms
-PASS A. left 3500 ms after the reply: no call unfinished
-PASS B. fresh load left 1750 ms after it: no call unfinished; calls made: GET ?patient at 178 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 171 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 191 ms
-PASS A. left 4000 ms after the reply: no call unfinished
-PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 176 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 180 ms
 PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 187 ms
-PASS A. left 4500 ms after the reply: no call unfinished
-PASS B. fresh load left 1750 ms after it: no call unfinished; calls made: GET ?patient at 181 ms
+PASS A. left 1200 ms after the reply: no call unfinished
+PASS B. fresh load left 1600 ms after it: no call unfinished; calls made: GET ?patient at 187 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 204 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 189 ms
+PASS A. left 1600 ms after the reply: no call unfinished
+PASS B. fresh load left 1800 ms after it: no call unfinished; calls made: GET ?patient at 183 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 338 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 191 ms
+PASS A. left 2000 ms after the reply: no call unfinished
+PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 196 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 240 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 292 ms
+PASS A. left 2500 ms after the reply: no call unfinished
+PASS B. fresh load left 1750 ms after it: no call unfinished; calls made: GET ?patient at 196 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 215 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 191 ms
+PASS A. left 3000 ms after the reply: no call unfinished
+PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 186 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 191 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 186 ms
+PASS A. left 3500 ms after the reply: no call unfinished
+PASS B. fresh load left 1750 ms after it: no call unfinished; calls made: GET ?patient at 206 ms
 PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 195 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 175 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 190 ms
+PASS A. left 4000 ms after the reply: no call unfinished
+PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 353 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 189 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 183 ms
+PASS A. left 4500 ms after the reply: no call unfinished
+PASS B. fresh load left 1750 ms after it: no call unfinished; calls made: GET ?patient at 221 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 187 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 224 ms
 PASS A. left 5000 ms after the reply: no call unfinished
-PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 176 ms
-PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 184 ms
-PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 176 ms
+PASS B. fresh load left 1500 ms after it: no call unfinished; calls made: GET ?patient at 265 ms
+PASS B. fresh load left 2700 ms after it: no call unfinished; calls made: GET ?patient at 206 ms
+PASS B. fresh load left 3200 ms after it: no call unfinished; calls made: GET ?patient at 213 ms
 PASS C. the question is sent to the store (1 POST)
-PASS C. left alone, the chat asks for news (GET at 4782, 7294, 9783, 12291, 14778 ms after the reply; longest wait 4782 ms)
+PASS C. left alone, the chat asks for news (GET at 4784, 7269, 9781, 12271, 14774 ms after the reply; longest wait 4784 ms)
 ALL PASS (42)

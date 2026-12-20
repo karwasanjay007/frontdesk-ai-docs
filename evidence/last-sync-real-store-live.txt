@@ -2,6 +2,6 @@ PASS the chat answers as before
 PASS the ticket is in the real store, readable with this browser's key | {"status":200,"n":1,"st":"needs human","replies":"0"}
 PASS the small print now says the messages go to the front desk
 PASS a staff device has the switch, and it is on
-PASS with no desk code the staff device lists the last 30 minutes, this patient's question among them, and asks for the code | 96 from other devices in the last 30 minutes, without names or phone numbers. Reload the p
+PASS with no desk code the staff device lists the last 30 minutes, this patient's question among them, and asks for the code | 183 from other devices in the last 30 minutes, without names or phone numbers. Reload the 
 PASS no page errors 
 ALL PASS (6 checks)

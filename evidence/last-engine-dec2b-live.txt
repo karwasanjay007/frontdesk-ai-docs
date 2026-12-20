@@ -27,5 +27,5 @@ PASS ticket number keeps the T- look | T-986273
 PASS same id, same number, whatever else differs | T-986273 T-986273
 PASS different ids, different numbers | T-986273 T-880786
 PASS 60 tickets in a row get 60 different numbers
-PASS a ticket copied to another browser (as JSON) shows the same number | T-616329
+PASS a ticket copied to another browser (as JSON) shows the same number | T-988030
 ALL PASS 30/30

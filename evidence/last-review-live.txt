@@ -1,5 +1,5 @@
 PASS F4 a stranger's load of the staff page logs no console error
-PASS F4 no ticket list request is sent without a desk code | none sent
+PASS F4 a stranger's load asks for the open staff view | GET bare
 PASS F4 the desk code is still asked for at the top of the queue
 PASS F4 the line about the desk code is shown
 PASS F5 375 light en: the fine print is whole | text 0/0 line 137/137 font 12.16 (not shown at this width)
