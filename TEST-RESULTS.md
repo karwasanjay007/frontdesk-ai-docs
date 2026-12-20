@@ -6,7 +6,7 @@ Each check was done in a fresh browser on the live link. "What the page showed" 
 
 - [The whole scope](#the-whole-scope): 17 items, each with the checks that show it.
 - [Every scenario in three languages](#every-scenario-in-three-languages): twelve questions each in English, Hindi and Telugu.
-- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 32 points, each checked again.
+- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 26 points, each checked again.
 - [Each check with its screen](#each-check-with-its-screen).
 
 To see the 36 example replies yourself, press **See example answers** in the app; **Clear examples** takes them away again.
@@ -124,12 +124,6 @@ The questions were typed into the chat one after another and answered by the liv
 | 24 | The must-do questions, the question in the link, the staff reply and the answers without the language model had not been seen | [Opening hours](#opening-hours), [A price](#a-price), [A question the clinic file cannot answer](#a-question-the-clinic-file-cannot-answer), [No medical advice](#no-medical-advice), [An emergency](#an-emergency), [A trick question](#a-trick-question), [Asked by the link](#asked-by-the-link), [The staff page](#the-staff-page), [A staff reply reaches the patient](#a-staff-reply-reaches-the-patient), [With the language model unavailable](#with-the-language-model-unavailable) | Holds |
 | 25 | A call to the tickets service for one patient was reported as failed again, after the change of 6 December | [A page opened again makes one call, and none is left unfinished](#a-page-opened-again-makes-one-call-and-none-is-left-unfinished), [A visitor who leaves three seconds after opening the page](#a-visitor-who-leaves-three-seconds-after-opening-the-page) | Holds |
 | 26 | "kal khula rahega?" got the whole week, not tomorrow | [A question about tomorrow](#a-question-about-tomorrow) | Holds |
-| 27 | A date that is a public holiday got the whole week | [A date that is a public holiday](#a-date-that-is-a-public-holiday) | Holds |
-| 28 | "Can I cancel my appointment for free?" was refused as a discount | [Cancelling for free](#cancelling-for-free) | Holds |
-| 29 | "What happens if I cancel 2 hours before?" brought the opening hours | [Cancelling two hours before](#cancelling-two-hours-before) | Holds |
-| 30 | A child of 15 was sent to the doctor for children under 14 | [A child of 15](#a-child-of-15) | Holds |
-| 31 | "My tooth broke" got "not sure" | [A broken tooth](#a-broken-tooth) | Holds |
-| 32 | A doctor named without "Dr." got the opening hours | [A doctor named without the title](#a-doctor-named-without-the-title) | Holds |
 
 ## Each check with its screen
 
