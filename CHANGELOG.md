@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.3.2 | 19 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.3.3 | 20 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.3.2 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.3.3 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -33,6 +33,20 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.3.3 (20 December 2026)
+
+- "Can I cancel my appointment for free?" and "Is the parking free of charge?" get the clinic's rule. Before, the word
+  "free" brought the discount refusal. Asking for a free treatment is still refused.
+- "What happens if I cancel 2 hours before?" and "Is there parking for 3 hours?" get the rule alone, without the
+  opening hours in front of it.
+- A child of 14 or more is no longer sent to the doctor who sees children under 14. The reply says so and names the
+  other doctors.
+- "My tooth broke" gets the reply that a dentist must see the patient, in place of the not-sure reply.
+- A doctor named without "Dr.", such as "When does Imran Qureshi come?", gets that doctor's days.
+- A date, such as "25 December" or "December 25", is worked out to its weekday. On a national holiday the reply, or the
+  booking request, carries the clinic's holiday line.
+- Two new tests, `fresh-questions` and `fresh-questions-live`.
 
 ## Version 1.8.3.2 (19 December 2026)
 

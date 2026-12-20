@@ -1,18 +1,14 @@
-PASS / at 1280 px: asked "kal khula rahega?"
 PASS / at 1280 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
-PASS / at 1280 px: asked "kal khula rahega?"
 PASS / at 1280 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
 PASS /staff at 1280 px: no failed requests
 PASS /staff at 1280 px: no console or page errors
-PASS / at 375 px: asked "kal khula rahega?"
 PASS / at 375 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
-PASS / at 375 px: asked "kal khula rahega?"
 PASS / at 375 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
