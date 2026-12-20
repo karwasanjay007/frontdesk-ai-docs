@@ -21,6 +21,8 @@ Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.tx
 
 On 20 December 2026 every test below was run again on version 1.8.3.3, and the results here are from that day: on the live link, with the AI service and, where a test can, with it blocked, all passing; the strict check of the specification 21 of 21; and the checks of each item, with a screen for each, on [the test results](TEST-RESULTS.md). Version 1.8.3.4 of the same day changed the rules engine only; the tests that guard it were run again on it and pass: the tests of the engine, fresh-questions-live, day-words-live, the strict check (21 of 21), brief and questions both ways, emergency, and the checks of each item, 79 of 79. The tests marked "run without a browser" and three that stand in for the store or the server (`sync`, `sync-scale`, `clinic-early`) were run on the same files on a computer. One record is older: `sync-staff-real-store` needs a person at the staff page and was not repeated. The tests that change the shared clinic file are run one at a time, because a second test reading the file while one has changed it sees the changed file.
 
+The same day the full test, 78 suites, also ran on a local copy of version 1.8.3.4, with an empty store and no AI key. 76 pass; the other two, `sweep` on a Sunday and `hidden-style`, are explained below. The last line of each suite is in [the record](evidence/last-full-local.txt). The voice test is not part of it, because it needs the real speech service.
+
 | Test | What it covers | Result |
 | --- | --- | --- |
 | brief | Every "Done when" of the specification, in order, and no failed request in the browser log | ALL PASS: 30 checks with the model, 29 with it blocked, 31 with the key removed and the model blocked |
@@ -99,7 +101,7 @@ Two checks can fail now and then for a reason named in the [known limits](#known
 
 One test that needs no browser, `sweep`, ends with 2 of its 386 checks failed when it is run on a Sunday, as it was on 20 December: it asks "are you open right now" and expects a weekday's hours, while the reply rightly gives Sunday's.
 
-No record holds a failed check. On 28 November 2026 the health route on the live link answered ok, with the store as Postgres and a model key present.
+No record of the live run holds a failed check. On 28 November 2026 the health route on the live link answered ok, with the store as Postgres and a model key present.
 
 The staff page with the clinic's real desk code was tried by the clinic owner on the live link on 28 November 2026: every device's tickets showed and a staff reply went through (the server log shows the ticket and message saves at the time).
 

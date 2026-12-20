@@ -60,17 +60,18 @@ Two flags matter for the tests of the specification:
 
 `tests/desk-chat.mjs` also saves pictures of the page when `FD_SHOTS` is set.
 
-**Tests that only make sense on the live link.** `tests/sync-live.mjs`, `tests/sync-wait-live.mjs`,
-`tests/sync-watch-live.mjs`, `tests/tickets-api-live.mjs`, `tests/two-browser-live.mjs` and
-`tests/staff-first-live.mjs` use the real store; the wait and watch tests need a person to reply on the staff page
-while they run, and the two-browser test plays the patient in one browser and the staff in a second one with no
-desk code. They leave test tickets in the store, which are
+**Tests that need the `/api` routes.** `tests/sync-live.mjs`, `tests/tickets-api-live.mjs`,
+`tests/two-browser-live.mjs`, `tests/staff-first-live.mjs` and `tests/examples-live.mjs` have no default address. They
+run on a local copy whose server also runs the `/api` routes, with an empty store, and on the live link with the real
+store. The two-browser test plays the patient in one browser and the staff in a second one with no desk code.
+`tests/sync-wait-live.mjs` and `tests/sync-watch-live.mjs` only make sense on the live link, because they need a person to
+reply on the staff page while they run. On the live link all of these but the examples test leave test tickets in the store, which are
 removed after the keeping time in [the data model](docs/data-model.md#where-data-is-kept).
 `tests/review-dec4.mjs` runs both ways: against the local site it stands in for a slow store and one that cannot
 be reached; with `live` after the address it only watches the real requests.
 `tests/review-dec6.mjs` opens the chat again and again and leaves it after 2.4 to 3.7 seconds; it runs the same
 two ways.
-`tests/spec-strict.mjs` takes the live link and checks each must-do of the specification on a fresh browser at
+`tests/spec-strict.mjs` checks each must-do of the specification on a fresh browser at
 375 px; it ends "STRICT OK". `tests/hidden-style.cjs` asks the rules engine 200 questions it was not written for
 and prints a count. `node tests/probe.cjs "<question>"` prints the engine's reply to any question.
 
