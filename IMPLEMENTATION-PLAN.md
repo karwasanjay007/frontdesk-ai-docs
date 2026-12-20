@@ -78,9 +78,11 @@ What to run when:
 
 - After a change: the test of the part that changed, then `tests/brief.mjs` and `tests/questions.mjs`, each
   with and without `--block-api`.
-- Before a release: every file in `tests/` against the local site.
-- After a release: the browser tests again against the live link. The output of each run is saved as
-  `tests/last-<name>-live.txt`.
+- Before a release: every test that needs no real store, against the local site. They are listed in
+  `tests/full-suites.txt`.
+- After a release: the short check on the live link, the eight tests listed in `tests/live-suites.txt`. Each opens the
+  live page many times, and the hosting counts every request, so the full set is not run there. The output of each is
+  saved as `tests/last-<name>-live.txt`.
 
 The saved results are summarised in [the report](REPORT.md#latest-results-on-the-live-link), with what was
 [not tested](REPORT.md#not-tested).
@@ -96,8 +98,7 @@ The saved results are summarised in [the report](REPORT.md#latest-results-on-the
 5. Call `GET /api/health` on the live link. It must answer `ok: true`, with the store named `postgres`.
 6. Open `/` and `/staff` on the live link, each loaded afresh, on a phone width and a desktop width, in light
    and dark.
-7. Run the browser tests against the live link, the tests of the specification both with and without `--block-api`,
-   and save the results.
+7. Run the tests listed in `tests/live-suites.txt` against the live link and save the results.
 8. Bring the documents in line with the code, add one entry to [the changelog](CHANGELOG.md), and write the
    results into [the report](REPORT.md#latest-results-on-the-live-link).
 
