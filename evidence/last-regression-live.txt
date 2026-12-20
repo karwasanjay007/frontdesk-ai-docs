@@ -64,3 +64,14 @@ robot-375: ROBOT OK
 guard-langs-live: ALL PASS (20 answers)
 results: RESULTS OK 76 of 76
 On a computer: sync ALL PASS (31 checks), sync-scale ALL PASS (9 checks), clinic-early ALL PASS (5)
+
+Version 1.8.3.4, the same day (the rules engine only), the tests that guard it:
+fresh-questions-live: ALL PASS 20
+spec-strict: STRICT OK 21 of 21
+brief --block-api: ALL PASS (29 checks)
+brief: ALL PASS (30 checks)
+questions --block-api: ALL PASS (16 checks)
+questions: ALL PASS (16 checks)
+emergency: ALL PASS (12 checks)
+day-words-live: ALL PASS 19
+results: RESULTS OK 79 of 79

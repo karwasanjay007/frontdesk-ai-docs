@@ -1,6 +1,6 @@
-PASS AI on | kal khula rahega? -> Tomorrow is Monday, and we're open 9:00 am to 8:00 pm.
-PASS AI on | Are you open tomorrow? -> Tomorrow is Monday, and we're open 9:00 am to 8:00 pm.
-PASS AI on | aaj khula hai kya? -> Today is Sunday, and we're open 10:00 am to 2:00 pm, emergencies only.
+PASS AI on | kal khula rahega? -> Tomorrow is Monday, and on Monday we are open 9:00 am to 8:00 pm.
+PASS AI on | Are you open tomorrow? -> Tomorrow is Monday, and on Monday we are open 9:00 am to 8:00 pm.
+PASS AI on | aaj khula hai kya? -> Today is Sunday. On Sunday we are open 10:00 am to 2:00 pm, emergencies only. Answered from the clinic file
 PASS AI on | कल खुला रहेगा? -> कल सोमवार है। सोमवार को हम 9:00 am to 8:00 pm खुले रहते हैं।
 PASS AI on | రేపు తెరిచి ఉంటారా? -> రేపు సోమవారం. సోమవారం రోజు మేము 9:00 am to 8:00 pm తెరిచి ఉంటాము.
 PASS AI on | Are you open the day after tomorrow? -> The day after tomorrow is Tuesday, and on Tuesday we are open 9:00 am to 8:00 pm.

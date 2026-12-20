@@ -1,13 +1,21 @@
 PASS [AI on] Can I cancel my appointment for free? | You can book on the phone or WhatsApp. Cancel or move at least 4 hours before and there is no charge; later than that, Rs 200.
-PASS [AI on] What happens if I cancel 2 hours before? | You can book on the phone or WhatsApp. Cancel or move at least 4 hours before and there is no charge; later than that, Rs 200.
+PASS [AI on] What happens if I cancel 2 hours before? | You can book by phone or WhatsApp. If you cancel or move your appointment at least 4 hours before, there is no charge; later than that, it is Rs 200.
 PASS [AI on] My son is 15, who should he see? | Dr. Sneha Rao sees children under 14 only. Our other doctors are Dr. Meera Nair (Lead dentist, root canals and fillings, Monday to Saturday) and Dr. Imran Qureshi (Orthod
 PASS [AI on] My tooth broke, what do I do? | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 0123
 PASS [AI on] When does Imran Qureshi come? | Dr. Imran Qureshi, our orthodontist for braces and aligners, sees patients on Tuesday, Thursday, and Saturday.
 PASS [AI on] Are you open on 25 December? | Fri 25 Dec 2026 is a public holiday. Public holidays: Closed, emergency line open. Answered from the clinic file
+PASS [AI on] Which doctor is there on Sunday? | No doctor is listed for Sunday, and on Sunday we are open 10:00 am to 2:00 pm, emergencies only. Dr. Meera Nair sees patients Monday to Saturday, Dr. Imran Qureshi on Tue
+PASS [AI on] What is Bright Roots Dental? | This is Bright Roots Dental. We are at Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034. Opposite the Green Leaf Cafe, above the pharmacy. Our timings: Monday to Sat
+PASS [AI on] Can I eat after a root canal? | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 0123
+PASS [AI on] Should I rinse with salt water after an extraction? | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 0123
 PASS [AI blocked] Can I cancel my appointment for free? | Book on the phone or WhatsApp. Cancel or move at least 4 hours before, there is no charge. Later than that, Rs 200. Answered from the clinic file
 PASS [AI blocked] What happens if I cancel 2 hours before? | Book on the phone or WhatsApp. Cancel or move at least 4 hours before, there is no charge. Later than that, Rs 200. Answered from the clinic file
 PASS [AI blocked] My son is 15, who should he see? | Dr. Sneha Rao sees children under 14 only. Our other doctors are Dr. Meera Nair (Lead dentist, root canals and fillings, Monday to Saturday); Dr. Imran Qureshi (Orthodont
 PASS [AI blocked] My tooth broke, what do I do? | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 0123
 PASS [AI blocked] When does Imran Qureshi come? | Dr. Imran Qureshi (Orthodontist, braces and aligners) sees patients on Tuesday, Thursday, Saturday. Answered from the clinic file
 PASS [AI blocked] Are you open on 25 December? | Fri 25 Dec 2026 is a public holiday. Public holidays: Closed, emergency line open. Answered from the clinic file
-ALL PASS 12
+PASS [AI blocked] Which doctor is there on Sunday? | No doctor is listed for Sunday. On Sunday we are open 10:00 am to 2:00 pm, emergencies only. Dr. Meera Nair (Lead dentist, root canals and fillings) sees patients on Mond
+PASS [AI blocked] What is Bright Roots Dental? | This is Bright Roots Dental. We are at Plot 21, Road No. 12, Banjara Hills, Hyderabad 500034. Opposite the Green Leaf Cafe, above the pharmacy. Our timings: Monday to Sat
+PASS [AI blocked] Can I eat after a root canal? | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 0123
+PASS [AI blocked] Should I rinse with salt water after an extraction? | I am sorry you are going through this. I cannot give medical advice or a diagnosis. A dentist must see you to check it. Would you like to book a visit? Call 040 5550 0123
+ALL PASS 20

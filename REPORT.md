@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.8.3.3, the version on the live link.
+This page describes version 1.8.3.4, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -19,7 +19,7 @@ What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what i
 
 Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.txt`. "Both ways" means the test was run with the model and with every model call blocked, and both records end the same. The records themselves hold no date; the run they come from is named below.
 
-On 20 December 2026, for version 1.8.3.3, every test below was run again, and the results here are from that day: on the live link, with the AI service and, where a test can, with it blocked, all passing; the strict check of the specification 21 of 21; and the checks of each item, 76 of 76, with a screen for each, on [the test results](TEST-RESULTS.md). The tests marked "run without a browser" and three that stand in for the store or the server (`sync`, `sync-scale`, `clinic-early`) were run on the same files on a computer. One record is older: `sync-staff-real-store` needs a person at the staff page and was not repeated. The tests that change the shared clinic file are run one at a time, because a second test reading the file while one has changed it sees the changed file.
+On 20 December 2026 every test below was run again on version 1.8.3.3, and the results here are from that day: on the live link, with the AI service and, where a test can, with it blocked, all passing; the strict check of the specification 21 of 21; and the checks of each item, with a screen for each, on [the test results](TEST-RESULTS.md). Version 1.8.3.4 of the same day changed the rules engine only; the tests that guard it were run again on it and pass: the tests of the engine, fresh-questions-live, day-words-live, the strict check (21 of 21), brief and questions both ways, emergency, and the checks of each item, 79 of 79. The tests marked "run without a browser" and three that stand in for the store or the server (`sync`, `sync-scale`, `clinic-early`) were run on the same files on a computer. One record is older: `sync-staff-real-store` needs a person at the staff page and was not repeated. The tests that change the shared clinic file are run one at a time, because a second test reading the file while one has changed it sees the changed file.
 
 | Test | What it covers | Result |
 | --- | --- | --- |
@@ -75,8 +75,8 @@ On 20 December 2026, for version 1.8.3.3, every test below was run again, and th
 | engine-dec2b | Twelve questions the clinic file cannot answer, thirteen it must still answer, the ticket number format; run without a browser | ALL PASS, 30 checks |
 | day-words | Today, now, tomorrow and the day after in English, Hindi, Telugu and Roman letters: the hours, the doctors and the date of a booking, on each day of the week; run without a browser | ALL PASS, 70 checks |
 | day-words-live | Six of those questions in the chat at 375 px, with the AI service and with it blocked | ALL PASS, 19 checks |
-| fresh-questions | Questions no earlier test held: what is free by the clinic's rule, a length of time, a child's age, a broken tooth, a doctor named without the title, dates and national holidays; run without a browser | ALL PASS, 39 checks |
-| fresh-questions-live | Six of those questions in the chat at 375 px, with the AI service and with it blocked | ALL PASS, 12 checks |
+| fresh-questions | Questions no earlier test held: what is free by the clinic's rule, a length of time, a child's age, a broken tooth, a doctor named without the title, dates and national holidays, a day with no doctor, the clinic asked about by name, care after a treatment; run without a browser | ALL PASS, 52 checks |
+| fresh-questions-live | Ten of those questions in the chat at 375 px, with the AI service and with it blocked | ALL PASS, 20 checks |
 | review-dec18 | Ten patient cases asked word for word in a fresh browser at 375 px, each with its ticket number and status, and a staff reply reaching the patient's chat; `review-dec18-pdf.mjs` makes a PDF of them with a screen for each | ALL PASS, 11 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
 | review-dec4 | Each press says what it did in the status line under the top bar (light and dark, the skip link, Helpful and Not helpful), still there 3 seconds later, at 375 and 1280 px; on a phone the Clinic info panel leaves the top bar in reach; no request reported as failed with a slow store, a store that cannot be reached, or a link pressed during a request ([test results](TEST-RESULTS.md) s24 to s27) | ALL PASS, 45 checks on the live link (49 locally, with a slow and an unreachable store stood in for); the record is `tests/last-review-dec4-live.txt` in the code folder |
@@ -85,7 +85,7 @@ On 20 December 2026, for version 1.8.3.3, every test below was run again, and th
 | clinic-early | The clinic file held back for 1.5 seconds while the server answers at once: the original file put back, an edited file on the server, and a file that cannot be read. No page error, and the Timings panel shows the hours once the file has loaded | ALL PASS, 5 checks locally; version 1.8.2.3 failed 2 |
 | spec-strict | Each must-do of the specification on a fresh browser at 375 px using only the published ids; the ticket read by a second fresh browser on `/staff`; a staff reply reaching the patient's chat; no console error and no failed request | STRICT OK, 21 of 21 on the live link; the record is `tests/last-spec-strict-live.txt` in the code folder |
 | negative | Wrong input and failing services: an empty message and one of spaces; gibberish, signs only, markup and a message of 6,000 characters; rule-break traps mixed with a real question; wrong addresses and a page that does not exist; fifteen wrong calls to the chat, ticket, message and clinic file services; the AI service failing; every service failing; an empty staff reply and one holding markup | All pass, 61 checks: a calm reply or a refusal each time, no server error, no markup runs, the clinic file unchanged, the must-do answers still given from the clinic file |
-| hidden-style | 200 questions the rules were not written for, in the style of the specification's questions, each with the status and the words from the clinic file a right reply must hold; run without a browser | 194 of 200 hold. The other 6 are judgement calls, for example a knocked-out tooth, which the clinic file's emergency rule does not list, so it gets the reply that a dentist must see the patient |
+| hidden-style | 200 questions the rules were not written for, in the style of the specification's questions, each with the status and the words from the clinic file a right reply must hold; run without a browser | 197 of 200 hold. The other 3 are judgement calls, for example a knocked-out tooth, which the clinic file's emergency rule does not list, so it gets the reply that a dentist must see the patient |
 | phones-live | As four phones with touch taps, 320 to 412 px wide: light and dark and the skip link each change the words on the page; the Saturday question is answered; with Clinic info open a tap on light and dark lands; Staff page opens with the ticket list; no sideways scroll; no failed request | All pass, 28 checks |
 | cold-visit-live | The first visit after seven minutes with no traffic, every request watched: a question, its ticket, then the staff page | Every request answered 200, none cancelled; the first call to the store took 1.8 seconds |
 
@@ -105,7 +105,7 @@ The staff page with the clinic's real desk code was tried by the clinic owner on
 
 ## Screens from the live link
 
-The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 76 of 76 checks hold on 20 December 2026. The screens below follow a patient and the staff page.
+The whole scope, twelve scenarios in each of three languages and every point raised, each with its expected result, the reply the page gave and a screen, are in [the test results](TEST-RESULTS.md): 79 of 79 checks hold on 20 December 2026. The screens below follow a patient and the staff page.
 
 Taken from the live link with `tests/screens-live.mjs` in the app repository; each step is also checked by the tests above.
 

@@ -1,6 +1,6 @@
 # FrontDesk AI: product requirements
 
-This page describes version 1.8.3.3, the version on the live link.
+This page describes version 1.8.3.4, the version on the live link.
 
 FrontDesk AI is the front desk of a dental clinic as a patient chat. A patient asks a question and gets an
 answer taken only from the clinic's own file. Anything the file cannot answer, and every emergency, goes to a
@@ -71,6 +71,7 @@ are.
 | When I ask two things at once, such as timings and prices, I get both answers, the short facts first and the price list last | Answers from the clinic file |
 | When I ask about today or tomorrow, also as "kal" or "repu", I get that day's hours, not the whole week | Answers from the clinic file |
 | When I give a date, such as 25 December, I get that weekday's hours, or the clinic's holiday line on a national holiday | Answers from the clinic file |
+| When I ask about the clinic, I get its address, hours and doctors; when I ask which doctor is in on a day with none, I am told so | Answers from the clinic file |
 | When I ask what the chat can help with, I am told what to ask, with no ticket | Answers from the clinic file |
 | When I ask a price and also about a treatment the clinic file does not name, I get the price and a call back for the rest | Answers from the clinic file |
 | When I ask for the phone number I get it, also when I ask something else with it | Answers from the clinic file |

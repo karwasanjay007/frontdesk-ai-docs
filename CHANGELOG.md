@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.3.3 | 20 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.3.4 | 20 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.3.3 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.3.4 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -33,6 +33,16 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.3.4 (20 December 2026)
+
+- "Which doctor is there on Sunday?" says that no doctor is listed for Sunday and gives Sunday's hours, emergencies
+  only. Before, it listed every doctor's days and left the patient to work it out. "Is the braces doctor there on
+  Monday?" names that doctor and says not on Monday.
+- "Tell me about the clinic" and "What is Bright Roots Dental?" get the address, the hours and the doctors. Before, the
+  first got the not-sure reply and the second the price of a root canal, read from the word "Roots".
+- "Can I eat after a root canal?" and "Should I rinse with salt water after an extraction?" get the reply that a dentist
+  must see the patient. Before, the first got the price of a root canal.
 
 ## Version 1.8.3.3 (20 December 2026)
 
