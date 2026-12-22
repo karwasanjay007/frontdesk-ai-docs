@@ -487,7 +487,7 @@ As front-desk staff, I want a short number on each ticket so that I can refer to
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E8.F3.1 | Two tickets have been opened | The staff page is read | Each carries "T-" and six digits, taken from its stored id, so the number does not depend on the order or the browser | `tests/extras3.mjs`, `tests/engine-dec2b.cjs` |
-| AC-E8.F3.2 | The numbers show | The queue is read | Each ticket still has its status, and the open one its reply box and "Send reply" button | `tests/extras3.mjs` |
+| AC-E8.F3.2 | The numbers show | The queue is read | Each ticket still has its status, its reply box and its "Send reply" button | `tests/extras3.mjs` |
 | AC-E8.F3.3 | A numbered ticket | The stored ticket is read | The number is for display only; the stored id is a separate code that starts with T | `tests/tickets-api-live.mjs` |
 | AC-E8.F3.4 | A patient's ticket, and the staff page open in a second browser | The number is read in the chat and on the staff page | It is the same number in both | `tests/review-dec2b.mjs` |
 | AC-E8.F3.5 | A reply that opened a ticket, at 375 or 1280 px, light or dark | The chat is read | Under the reply, outside it, one line reads "Ticket", the number, the status (Needs a person, Urgent, Answered or Closed) and "Staff page", a link to `/staff` in the same tab | `tests/review-dec2.mjs` |
@@ -539,7 +539,7 @@ As front-desk staff, I want to type a reply on a ticket so that the patient gets
 | AC-E9.F2.2 | An Urgent or Needs human ticket | A staff reply is sent | The status becomes Answered | `tests/brief.mjs` |
 | AC-E9.F2.3 | An Answered ticket | A staff reply is sent | The status becomes Closed, and the closed card shows "Team replied" with the last reply | checked by hand |
 | AC-E9.F2.4 | The reply box is empty | Staff press "Send reply" | The page says "Type a reply first." and nothing is sent | checked by hand |
-| AC-E9.F2.5 | Several tickets | Staff tap another ticket | That ticket opens and the reply box moves to it; one ticket is open at a time | `tests/brief.mjs` |
+| AC-E9.F2.5 | Several tickets | Staff tap another ticket | That ticket opens and shows the patient's chat; one ticket is open at a time, and every ticket, open or not, keeps its own reply box and "Send reply" button | `tests/brief.mjs` |
 
 ### E9.F3 Search
 
@@ -917,7 +917,7 @@ As someone who runs the automated tests, I want the exact names so that a script
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E13.F1.1 | The chat page | It is read | `#chat-input` and `#chat-send` each exist once | `tests/brief.mjs` |
-| AC-E13.F1.2 | The staff page | It is read | `#ticket-queue` exists once and holds one `[data-ticket]` per ticket; `#staff-reply` and `#staff-send` each exist once, inside the open ticket | `tests/brief.mjs` |
+| AC-E13.F1.2 | The staff page | It is read | `#ticket-queue` exists once and holds one `[data-ticket]` per ticket; every ticket holds its own `#staff-reply` and `#staff-send` | `tests/brief.mjs` |
 | AC-E13.F1.3 | Tickets on the staff page | Statuses are read | Every `data-status` is exactly "answered", "needs human", "urgent" or "closed" | `tests/brief.mjs` |
 | AC-E13.F1.4 | The queue tools, the figures or the form are loaded | The queue is read | `#ticket-queue` is still exactly what the staff page drew | `tests/tools.mjs` |
 
