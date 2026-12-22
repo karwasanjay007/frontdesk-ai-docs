@@ -1,6 +1,6 @@
 # FrontDesk AI: implementation plan
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 How to run the product, test it and release it, and the order it was built in. The parts are described in
 [the architecture](ARCHITECTURE.md) and the reasons for each in [the tech stack](TECH-STACK.md#choices).
@@ -42,6 +42,11 @@ line. Which test proves which acceptance criterion is in [the epics](docs/epics.
 node tests/engine.cjs
 node tests/store.cjs
 ```
+
+`tests/practices.cjs` covers the emergencies said in other words, complaints, the clinic's clock and holidays, hidden
+numbers, the clinic file after a change made with no code, the voice routes' limit, the private log and instructions
+planted in the clinic file. `tests/practices.mjs` covers the same subjects where they show in the browser, with a stand-in
+for the store that can be switched off and on.
 
 **Browser tests** (`tests/*.mjs`) use Playwright, which must be installed. Each takes the address of the site
 as its first argument, and uses `http://localhost:4173/` when none is given:

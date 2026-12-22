@@ -1,14 +1,8 @@
-PASS / at 375 px: asked "What time do you open on Saturday?"
-PASS / at 375 px: robot click on link "Skip to the message box" (#chat-input)
-PASS / at 375 px: no failed requests
-PASS / at 375 px: no console or page errors
+PASS / at 375 px: asked "My throat is closing up after the injection"
 PASS / at 375 px: asked "What time do you open on Saturday?"
 PASS / at 375 px: robot click on link "Skip to the message box" (#chat-input)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
 PASS /staff at 375 px: no failed requests
 PASS /staff at 375 px: no console or page errors
-PASS /?q=Do%20you%20do%20Invisalign%3F at 375 px: robot click on link "Skip to the message box" (#chat-input)
-PASS /?q=Do%20you%20do%20Invisalign%3F at 375 px: no failed requests
-PASS /?q=Do%20you%20do%20Invisalign%3F at 375 px: no console or page errors
 ROBOT OK

@@ -1,6 +1,6 @@
 # FrontDesk AI: tech stack
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 The rule behind every choice: the cheapest ready-made part that meets [the requirements](PRD.md#requirements),
 and nothing that can stop an answer. The answer is worked out in the browser from the clinic file. Every
@@ -44,6 +44,31 @@ Only an answer taken from the clinic file is sent for rewording. Emergency, medi
 and ask-for-a-person replies never reach the model, so they cost nothing. With no key at all the product costs
 nothing to run.
 
+## The models, their price and what was tried
+
+List prices per million tokens, read from the provider's public list on 22 December 2026.
+
+| Model | Job | Price in, out | Time limit | Tried by |
+| --- | --- | --- | --- | --- |
+| `deepseek/deepseek-v4.1-flash` | Rewords an answer | $0.13, $0.59 | 8 seconds, then the clinic's own text | `guard-langs-live`: 20 of 20 Hindi and Telugu answers worded and passed by the guard |
+| `google/gemini-2.5-flash-lite` | Turns a recorded clip into text | $0.10 ($0.30 for sound), $0.40 | 12 seconds | `voice`: one recorded question |
+| `openai/gpt-audio-mini` | Reads a reply aloud | $0.60, $2.40 | 15 seconds | checked by hand |
+
+One reworded answer sends the clinic file and the draft, about 1,500 tokens, and gets back about 150. That is about
+$0.0003, or 3,000 reworded answers for a dollar. It is an estimate from the size of the file, not a bill. No second
+model was compared; `OPENROUTER_MODEL` changes the model without a change to the code, and `guard-langs-live` is the
+test to run on the new one.
+
+## How many people it is sized for
+
+It is sized for one clinic with one or two staff pages open in the day and some hundreds of questions a day. What
+gives way first is the hosting's free plan, 1,000,000 requests in 30 days. An open staff page asks for news every 5
+seconds, 720 requests an hour, so one page open 10 hours a day for 26 days uses about 187,000. Five such pages would
+use nearly all of it. The step then is a paid hosting plan or a longer gap between asks; nothing else has to change.
+
+The hardest choice to take back is the shape of a ticket and of the clinic file, because browsers and the store both
+hold them. New fields are added; none is renamed.
+
 ## Security in brief
 
 - **Secrets.** `OPENROUTER_API_KEY`, `DATABASE_URL`, the Redis address and token, and `FRONTDESK_DESK_CODE`
@@ -57,13 +82,17 @@ nothing to run.
   a caller may only add staff replies and move a recent ticket's status forward. A clinic file saved with the
   desk code stays; one saved without it serves for 2 hours. A file with a part missing is refused.
 - **SQL.** Every query passes its values as parameters and has a 6 second limit.
-- **Limits.** Each route has a size limit on what it accepts. The chat, ticket, message and clinic routes
-  count requests per caller per minute. The two voice routes have no such count; see
-  [known limits](REPORT.md#known-limits).
+- **Limits.** Each route has a size limit on what it accepts, and counts requests per caller per minute. The two
+  voice routes start at most 20 paid calls a minute for one caller.
+- **Private numbers.** A payment card, Aadhaar or PAN number, a one-time code, a CVV or a UPI or ATM PIN in a
+  patient's question is replaced by "[number hidden]" in the browser, and again on the server.
+- **Errors.** When a service behind a calm answer fails, the server writes one line to the host's private log: the
+  route and the kind of error, never a patient's words or a key.
 - **The model's text.** It is shown only after the guard passes it, on the server and again in the browser:
-  no number, name or promise that is not in the draft or the clinic file. A reply in Hindi or Telugu holds only the
+  no number, name or promise that is not in the draft or the clinic file, and no link, payment address or amount of
+  money that is not in the draft itself. A reply in Hindi or Telugu holds only the
   draft's own numbers and names the same days as the draft.
-- **Dependencies.** One package on the server. None in the pages.
+- **Dependencies.** One package on the server, its version fixed by `package-lock.json`. None in the pages.
 
 What the product keeps about a patient, and for how long, is in [the README](README.md#privacy).
 

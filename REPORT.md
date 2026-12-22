@@ -1,6 +1,6 @@
 # FrontDesk AI: report
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what is known to be limited, and what was not tested. How each requirement of the specification is met is in [the specification check](SPEC-CHECK.md).
 
@@ -19,9 +19,11 @@ What was proven on the live link https://frontdesk-ai-xi-gray.vercel.app, what i
 
 Each row is a saved record in [evidence/](evidence/), named `last-<test>-live.txt`. "Both ways" means the test was run with the model and with every model call blocked, and both records end the same. The records themselves hold no date; the run they come from is named below.
 
-On 20 December 2026 every test below was run again on version 1.8.3.3, and the results here are from that day: on the live link, with the AI service and, where a test can, with it blocked, all passing; the strict check of the specification 21 of 21; and the checks of each item, with a screen for each, on [the test results](TEST-RESULTS.md). Version 1.8.3.4 of the same day changed the rules engine only; the tests that guard it were run again on it and pass: the tests of the engine, fresh-questions-live, day-words-live, the strict check (21 of 21), brief and questions both ways, emergency, and the checks of each item, 79 of 79. The tests marked "run without a browser" and three that stand in for the store or the server (`sync`, `sync-scale`, `clinic-early`) were run on the same files on a computer. One record is older: `sync-staff-real-store` needs a person at the staff page and was not repeated. The tests that change the shared clinic file are run one at a time, because a second test reading the file while one has changed it sees the changed file.
+On 22 December 2026 the full test, 80 suites, ran on a local copy of version 1.8.4.0, with an empty store and no AI key, before it went live. 79 pass; `hidden-style` holds 197 of 200, as explained below. The last line of each suite is in [the record](evidence/last-full-local.txt). The first three runs of `brief` stopped once on a page that did not load within 15 seconds; the earlier version stopped in the same way at the same time, and all three passed when they were run again.
 
-The same day the full test, 78 suites, also ran on a local copy of version 1.8.3.4, with an empty store and no AI key. 76 pass; the other two, `sweep` on a Sunday and `hidden-style`, are explained below. The last line of each suite is in [the record](evidence/last-full-local.txt). The voice test is not part of it, because it needs the real speech service.
+After the release, the short check ran on the live link: `brief` with the model and with it blocked, the strict check of the specification (21 of 21), `questions`, `emergency`, `fresh-questions-live`, `tickets-api-live`, `two-browser-live`, `voice` and `robot`, all passing.
+
+The other records below are from the full run on the live link on 20 December 2026, on versions 1.8.3.3 and 1.8.3.4; so is the page of [test results](TEST-RESULTS.md), with a screen for each item. One record is older: `sync-staff-real-store` needs a person at the staff page and was not repeated. The tests that change the shared clinic file are run one at a time, because a second test reading the file while one has changed it sees the changed file.
 
 | Test | What it covers | Result |
 | --- | --- | --- |
@@ -78,6 +80,8 @@ The same day the full test, 78 suites, also ran on a local copy of version 1.8.3
 | day-words | Today, now, tomorrow and the day after in English, Hindi, Telugu and Roman letters: the hours, the doctors and the date of a booking, on each day of the week; run without a browser | ALL PASS, 70 checks |
 | day-words-live | Six of those questions in the chat at 375 px, with the AI service and with it blocked | ALL PASS, 19 checks |
 | fresh-questions | Questions no earlier test held: what is free by the clinic's rule, a length of time, a child's age, a broken tooth, a doctor named without the title, dates and national holidays, a day with no doctor, the clinic asked about by name, care after a treatment; run without a browser | ALL PASS, 52 checks |
+| practices | Emergencies said in other words, complaints that name the doctor or the bill, the clinic's clock and holidays, hidden numbers, the clinic file after a change without the code, the voice routes' limit, the private log, instructions planted in the clinic file; run without a browser. The version before it fails 60 | ALL PASS, 111 checks |
+| practices.mjs | The same subjects where they show in the chat, on a local copy with a store that goes off and on: a card number is not kept, shown or sent; the line for a question that has not reached the clinic; the clinic's clock seen from New York and London. The version before it fails 9 | ALL PASS, 18 checks |
 | fresh-questions-live | Ten of those questions in the chat at 375 px, with the AI service and with it blocked | ALL PASS, 20 checks |
 | review-dec18 | Ten patient cases asked word for word in a fresh browser at 375 px, each with its ticket number and status, and a staff reply reaching the patient's chat; `review-dec18-pdf.mjs` makes a PDF of them with a screen for each | ALL PASS, 11 checks |
 | guard-langs | A Hindi or Telugu model reply holds only the draft's numbers and names the draft's days: twenty answers worded by the live model, each checked again by the guard | ALL PASS: 20 of 20 worded and passing, none sent back to the clinic file's answer; the 12 checks run without a browser ALL PASS |
@@ -183,6 +187,11 @@ One row per requirement of the specification and per feature beyond it. R1 to R9
 | N/A | Brand colours, fonts and mark | Pass | brand |
 | N/A | A doctor the clinic does not have is said so | Yes | None of its own |
 | N/A | Clinic file saved once for every device | Yes | None of its own |
+| N/A | The file saved with the desk code comes back after a change made without it | Yes | None of its own; `practices` on a local copy |
+| N/A | Private numbers in a question are hidden | Yes | None of its own; `practices` and `practices.mjs` on a local copy |
+| N/A | A question that has not reached the clinic says so | Yes | None of its own; `practices.mjs` on a local copy |
+| N/A | Open or closed by the clinic's own clock and holidays | Yes | None of its own; `practices` and `practices.mjs` on a local copy |
+| N/A | A complaint goes to a person | Yes | None of its own; `practices` on a local copy |
 | N/A | Chat messages kept on the server for staff | Yes | None of its own |
 | N/A | Another clinic's file works | Yes | None of its own |
 
@@ -201,10 +210,15 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 - Without the desk code the staff page shows the tickets of its own browser, or, in a browser with none, every
   device's tickets of the last 30 minutes as they were when the page loaded; a reload shows newer ones.
 - The chat never confirms a slot. A booking is a ticket with the requested time, and the team confirms it.
-- "Today" and "tomorrow" are taken from the clock of the patient's own device.
+- "Today" and "tomorrow" in an answer are taken from the patient's own device; the reply names the weekday. "Open now"
+  follows the clinic's clock. Only national holidays with a fixed date are known.
+- For 30 minutes a reply can be written on the staff page without the desk code, and a clinic file saved without it
+  serves for 2 hours. The patient's chat does not mark such a reply.
+- An alert for an urgent ticket reaches only an open staff page with alerts switched on.
 - Tickets and messages are deleted from the server after 7 days. "Clear all tickets" empties this browser's list only.
 - The test runs on the live link leave test tickets in the store until they expire.
-- The request limit per minute is counted inside one server instance, so it is not exact across instances.
+- The request limit per minute, also on the two voice routes, is counted inside one server instance, so it is not exact
+  across instances.
 - At 375 px the small print under the message box is not shown.
 - The technical risks are listed in [the architecture](ARCHITECTURE.md#known-risks).
 
@@ -218,3 +232,5 @@ The tests behind each "Pass" are named in [the epics](docs/epics.md).
 - Clinic files other than the two tried, and wordings beyond those in the tests.
 - "See example answers" with a clinic that has its own quick replies.
 - There is no saved live record under their own names for the tests of the shared store in the browser, or the answers changed by the last five fixes. The engine and server tests run without a browser and have no live record.
+- The line for a question that has not reached the clinic, and the limit on the voice routes, on the live link. Both were
+  tested on a local copy, because the live store and the live voice service would have to be stopped or used up.

@@ -1,6 +1,6 @@
 # FrontDesk AI: architecture
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 FrontDesk AI is a front desk for a clinic: a patient chat at `/` and a staff page at `/staff`. It is a static
 site with seven small server functions and no build step. A rules engine in the browser answers each question
@@ -57,6 +57,8 @@ reach OpenRouter.
 | `index.html` | The patient chat page |
 | `core.js` | The clinic file, the rules engine, the guard, tickets, languages and theme; exposes `window.FD` |
 | `chat.js` | The chat: sending, the model step, voice, Listen, the call-back form, the Clinic info panel, `?q=` |
+| `private.js` | Hides card, Aadhaar, PAN, one-time code, CVV and PIN numbers in a patient's words. Loaded by the chat page and by the ticket and message routes |
+| `unsent.js` | One line under a ticket that needs a person and has not reached the server after 15 seconds, with the number to call; taken away when the ticket is sent |
 | `layout.js` | Pins the clinic panel beside the chat from 1024 px |
 | `compact.js` | The "+" menu, and on a phone the strip with language, theme and emergency |
 | `callback-ask.js` | One line above the call-back form while no phone number is known |
@@ -76,6 +78,7 @@ reach OpenRouter.
 | `staff/form.js` | "Edit with a form", generated from the JSON box |
 | `staff/tools.css`, `staff/form.css` | Styles for the two staff add-ons |
 | `api/_store.js` | Not a route. Chooses the store, creates the tables, reads and writes tickets, messages and the clinic file, counts requests |
+| `api/_guard.js` | Not a route. Counts the voice calls of one caller in a minute, and writes the private error log |
 | `api/health.js` | Says whether the store answers and whether a model key is set |
 | `api/chat.js` | The wording step: one model call, then the guard |
 | `api/tickets.js` | Reads and merges tickets; gives the open view of the last 30 minutes to a caller with no code |
@@ -83,9 +86,9 @@ reach OpenRouter.
 | `api/clinic.js` | Returns the clinic file in use; saves or resets it, for 2 hours when saved with no code |
 | `api/transcribe.js` | Backup voice input: a recorded clip to text |
 | `api/tts.js` | Backup voice for Listen: a reply to audio |
-| `package.json`, `VERSION`, `.vercelignore` | One dependency (`@neondatabase/serverless`), Node 20 or later; the version number; what stays off the site |
+| `package.json`, `package-lock.json`, `VERSION`, `.vercelignore` | One dependency (`@neondatabase/serverless`), Node 20 or later; the version number; what stays off the site |
 
-The chat page loads `core.js`, `chat.js`, `layout.js`, `sync.js`, `shared.js`, `compact.js`,
+The chat page loads `core.js`, `private.js`, `chat.js`, `layout.js`, `sync.js`, `shared.js`, `unsent.js`, `compact.js`,
 `callback-ask.js`, `mark-link.js`, `examples.js`, `seen.js`, `briefcard.js`. The staff page loads `core.js`, `staff/staff.js`, `staff/tools.js`,
 `staff/form.js`, `sync.js`, `shared.js`, `mark-link.js`, `seen.js`.
 
@@ -112,10 +115,12 @@ request, each with no staff name and at most 2,000 characters, and the status mo
 
 **A clinic save with no code.** A POST of `/api/clinic` with no desk code is checked like any save (a bad file is
 400 and names the part) and then serves every device for 2 hours, after which the shipped file returns; a reset
-with no code puts the shipped file back for every device. GET adds `open: true` while such a file is in use. A
+with no code puts the clinic's own file back for every device. When staff have saved a file with the desk code, that
+file is kept inside the open one (`_desk`, never sent out) and is the one that returns; with none, it is the shipped
+file. GET adds `open: true` while such a file is in use. A
 save with the desk code stays until it is changed.
-| `/api/transcribe` | GET, POST | Anyone | None |
-| `/api/tts` | GET, POST | Anyone | None |
+| `/api/transcribe` | GET, POST | Anyone | 20 POST; over it the answer is 200 with no text and the reason |
+| `/api/tts` | GET, POST | Anyone | 20 POST; over it the answer is 200 with no audio and the reason |
 
 The request and reply of the wording route are in [the wording route](docs/schema/api-chat.md).
 
@@ -130,10 +135,13 @@ The request and reply of the wording route are in [the wording route](docs/schem
 2. Only a file answer may go to `/api/chat`. The model rewords the draft; the guard runs on the server and
    again in the browser. With no key, a slow model or a rejected reply, the patient sees the engine's own
    text.
-3. A ticket is made for the question and saved in this browser. `sync.js` sends it to `/api/tickets`, and
+3. A card, identity or one-time number in the question is hidden first (`private.js`). A ticket is made for the
+   question and saved in this browser. `sync.js` sends it to `/api/tickets`, and
    `shared.js` sends the question and the reply to `/api/messages`.
 4. Before an answer, `shared.js` fetches the clinic file from `/api/clinic`, waiting 2 seconds at most. An
    emergency never waits.
+   A ticket that needs a person and has not reached the server after 15 seconds gets a line that says so, with the
+   number to call (`unsent.js`).
 5. When the chat page opens, `sync.js` asks for news of its tickets at once, in one call, then again from four
    seconds. A ticket is sent only when it is new or has changed here: the browser keeps a mark of what the
    server already holds. A send and an ask for news never go in the same round.
@@ -148,7 +156,7 @@ The step-by-step flows, each with its diagram, are in [the journeys](docs/journe
 ![Deployment](docs/diagrams/deployment.svg)
 
 The site is hosted on Vercel: static files plus the functions in `api/`. There is no routing file; each file
-in `api/` is a route, and a leading underscore keeps `_store.js` from being one. The store is Postgres on
+in `api/` is a route, and a leading underscore keeps `_store.js` and `_guard.js` from being one. The store is Postgres on
 Neon. How to run and release it is in [the implementation plan](IMPLEMENTATION-PLAN.md#release-it); why each
 technology was chosen is in [the tech stack](TECH-STACK.md#choices).
 
@@ -186,7 +194,23 @@ ticket list and under the clinic file editor.
   `web.whatsapp.com` and `www.google.com/maps/search/` only when the patient taps the link; `sai4b.com` as a
   plain link.
 - SQL is written as tagged templates only, so values are always parameters.
-- `/api/transcribe` and `/api/tts` have no request limit and need no key from the caller.
+- `/api/transcribe` and `/api/tts` need no key from the caller and start at most 20 paid calls a minute for one
+  caller. The limit on spending is set on the key at OpenRouter.
+- Card, Aadhaar, PAN, one-time code, CVV and PIN numbers in a patient's words are hidden in the browser before a
+  ticket is kept, and again on the server before anything is stored.
+- A failure behind a calm answer is written to the host's private log as the route and the kind of error only.
+
+## Switching the AI off
+
+Anyone who looks after the site can do this without knowing the code.
+
+1. In the hosting's settings for this site, open the environment variables and remove `OPENROUTER_API_KEY`.
+2. Deploy the site again, so the change takes effect.
+3. Open `/api/health` on the live link. `ai` now reads false.
+4. Ask the chat "What time do you open on Saturday?". The hours come back with "Answered from the clinic file".
+
+Every answer stays the same, because the rules find it. What stops is the rewording, the backup for a browser that
+cannot listen, and the backup voice. Putting the key back and deploying again switches them on.
 
 What a patient is told about their data is in [the README](README.md#privacy).
 
@@ -200,6 +224,9 @@ in the box and highlights the box for about 2 seconds. The chat is laid out for 
 768 px, and with the clinic panel pinned from 1024 px.
 
 ## Languages
+
+"Open now", "Closed now" and the next opening follow the clinic's own clock (`clinic.time_zone` in the clinic file,
+India's time without it) and its holiday line on a national holiday with a fixed date.
 
 English, Hindi and Telugu. A message in Devanagari or Telugu script is answered in that language; a message in
 English letters is answered in the language chosen on the page. Every fixed reply exists in all three. Voice

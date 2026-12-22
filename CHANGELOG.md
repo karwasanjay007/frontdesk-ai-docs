@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes today's
 
 | Version | Date | Where | What it is |
 | --- | --- | --- | --- |
-| 1.8.3.4 | 20 December 2026 | branch `main` | Today's version, the one on the live link |
+| 1.8.4.0 | 22 December 2026 | branch `main` | Today's version, the one on the live link |
 | 1.0.0.0 | 21 November 2026 | branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) | The first release, with its documents as they stood then |
 
 What today's version has that the first release did not:
 
-| In the user's words | First release 1.0.0.0 | Today 1.8.3.4 |
+| In the user's words | First release 1.0.0.0 | Today 1.8.4.0 |
 | --- | --- | --- |
 | Where tickets live | In one browser | In Postgres, shared across devices; with the desk code staff see every ticket in full, and with no code a fresh browser sees those of the last 30 minutes without names or phone numbers |
 | The clinic file after a staff edit | Changed in that browser | Saved for every device: kept with the desk code, for 2 hours with no code |
@@ -21,6 +21,9 @@ What today's version has that the first release did not:
 | Who replied | Not recorded | An optional staff name on each reply, seen by staff only |
 | Editing the clinic file | A JSON box | A form as well, with the assistant's name and quick replies |
 | Tickets | No numbers | Ticket numbers ("T-" and six digits, the same on every device), a line under the reply that opened one with a link to the staff page in the same tab, the chat thread, Helpful and Not helpful |
+| Card, identity and one-time numbers in a question | Kept as typed | Hidden before the question is kept or sent |
+| A question that could not be sent to the clinic | Not said | A line under the ticket says so and gives the number to call |
+| Open or closed | By the visitor's clock and the weekday | By the clinic's clock and its public holidays |
 | Quick replies | Six | Eleven, with Emergency, Toothache, Invisalign and Discounts; a clinic's own set is kept as it is |
 | Seeing what it can do | By typing questions | Also "See example answers": twelve example questions in each of English, Hindi and Telugu answered in one press, kept on the device, and cleared with the same button; then seven checks of the specification read from those replies, in a card and in the status line |
 | Phone chat | Controls round the message box | The quick replies as one row above a slim message box from the first visit, a "+" menu |
@@ -33,6 +36,23 @@ What today's version has that the first release did not:
 | The skip link | Off-screen until the keyboard reached it | Also a transparent 44 px square over the message box, so a pointer or an automated test can click it |
 
 The versions follow, newest first.
+
+## Version 1.8.4.0 (22 December 2026)
+
+- More ways of telling an emergency are heard, in English, Hindi, Telugu and Roman letters: a throat that is closing,
+  choking, someone who collapsed, an allergic reaction, chest pain, a swelling that reaches the eye, too many tablets, a
+  seizure. Before, "My throat is closing up" got the opening hours, read from the word "closing".
+- A complaint that names the doctor or the bill goes to a person. Before, it got the list of doctors.
+- "Open now" and the next opening follow the clinic's own clock and its public holidays. Before, 25 December read as open,
+  and a visitor abroad saw the state for their own time.
+- A payment card, Aadhaar or PAN number, a one-time code, a CVV or a PIN in a question is hidden before it is kept.
+- A question that needs a person and has not reached the clinic after 15 seconds says so, with the number to call.
+- A clinic file saved with the desk code comes back 2 hours after a change made without the code, or on a reset without
+  it. Before, the shipped file took its place.
+- A reworded reply with a link, a payment address or an amount of money that the answer did not hold is refused.
+- The two voice routes start at most 20 paid calls a minute for one caller.
+- Failures behind a calm answer are written to a private log, with no words of the patient.
+- Two new tests, `practices` (111 checks) and `practices.mjs` (18 checks).
 
 ## Version 1.8.3.4 (20 December 2026)
 

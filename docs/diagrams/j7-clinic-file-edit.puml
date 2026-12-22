@@ -26,7 +26,7 @@ alt the right desk code and a right file
   Clinic --> SP : 200
   SP --> Staff : "Saved for every device.\nThe chat answers from this\nfile from the very next question."
 else no desk code and a right file
-  Clinic -> Store : the one row, marked open\n(the mark never leaves the server)
+  Clinic -> Store : the one row, marked open;\nthe file saved with the desk code\nis kept inside it (neither mark\nleaves the server)
   Clinic --> SP : 200, open
   SP --> Staff : "Saved for every device for 2 hours.\nThe chat answers from this file from\nthe very next question. Save it with\nthe desk code to keep it."
 else wrong code (401) or a bad file (400)
@@ -36,7 +36,7 @@ end
 Patient -> Chat : asks a question
 Chat -> Clinic : shared.js: GET /api/clinic\n(the answer waits\ntwo seconds at most)
 Clinic -> Store : read the saved file
-Clinic --> Chat : the saved file; an open\nfile older than 2 hours\ngives way to the shipped one
+Clinic --> Chat : the saved file; an open\nfile older than 2 hours gives way\nto the one saved with the desk\ncode, or to the shipped one
 Chat -> Core : FD.saveClinic, then\nFD.answer from the new file
 Chat --> Patient : the answer holds\nthe new value
 note over Core, Chat : the chat answers from the file it holds\nwhen the server is slower than two seconds
@@ -44,7 +44,12 @@ note over Core, Chat : the chat answers from the file it holds\nwhen the server 
 opt the staff member presses "Use the original file"
   Staff -> SP : presses "Use the\noriginal file"
   SP -> Clinic : shared.js: POST /api/clinic\n(reset, with the desk code\nor with none)
-  Clinic -> Store : the saved row\nis deleted
-  SP --> Staff : "Back to the original\nclinic file, on every device."
+  alt no desk code, and a file was saved with it before
+    Clinic -> Store : that file\nis put back
+    SP --> Staff : "Back to the clinic's own\nsaved file, on every device."
+  else any other case
+    Clinic -> Store : the saved row\nis deleted
+    SP --> Staff : "Back to the original\nclinic file, on every device."
+  end
 end
 @enduml

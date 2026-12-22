@@ -1,10 +1,22 @@
 # FrontDesk AI: product requirements
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 FrontDesk AI is the front desk of a dental clinic as a patient chat. A patient asks a question and gets an
 answer taken only from the clinic's own file. Anything the file cannot answer, and every emergency, goes to a
 person at the clinic as a ticket. The clinic in the shipped file, Bright Roots Dental, is fictional.
+
+## In five lines
+
+- **Problem.** A patient with a simple question cannot get through to the clinic's phone, and the patient with a real
+  need is lost among the calls.
+- **Root cause.** Calls are missed because they come when the desk is busy or closed. The desk is busy because it answers
+  the same few questions by voice, one caller at a time. It does so because the answers are not anywhere a patient can
+  ask at any hour, and nothing sorts the urgent from the simple before a person picks up.
+- **Who.** Patients of one dental clinic, its front-desk staff and its owner.
+- **What the product does, and what a person does.** The product answers what the clinic has written down and sorts the
+  rest. A person answers everything else, confirms every booking and decides everything medical.
+- **Done when.** Every line under [success measures](#success-measures) holds, with the AI model and without it.
 
 ## Who it is for
 
@@ -62,6 +74,10 @@ are.
 | Outside opening hours I am told when the clinic opens next and that the team will call back | Booking, call-back and asking for a person |
 | I can carry my question on to the clinic's WhatsApp with one tap | Booking, call-back and asking for a person |
 | I can speak my question and listen to the reply in English, Hindi or Telugu, and typing always works | Languages and voice |
+| A card, identity or one-time number I type by mistake is hidden before it is kept or sent | Tickets |
+| I am told, with the number to call, when a question that needs a person has not reached the clinic | Tickets and clinic file shared across devices |
+| "Open now" is right on a public holiday, and when I am in another country | Patient chat |
+| A complaint goes to a person, also when it names the doctor or the bill | Booking, call-back and asking for a person |
 | I can ask for a person and get a call-back ticket, unless the clinic file already answers my question | Booking, call-back and asking for a person |
 | I can leave my name and phone number for the call back, and I am told when the clinic has no number for me | Booking, call-back and asking for a person |
 | When I ask to book on a named day I am also told that day's hours | Booking, call-back and asking for a person |
@@ -105,11 +121,23 @@ are.
 | --- | --- |
 | The same product works for another clinic or booking-based business by changing the file | Clinic file editing |
 | I can edit the clinic file through a form instead of raw text | Clinic file editing |
+| The file saved with the desk code comes back after a change made without the code | Clinic file editing |
 | A saved clinic file reaches every device (for 2 hours when saved without the desk code, with no limit when saved with it), and a file with a part missing is refused with the part named | Clinic file editing |
 | I can give the assistant a name and set my own quick replies in the clinic file | Clinic file editing |
 | I see the queue at a glance as figures, and can export the tickets as a CSV file | Staff page and queue tools |
 | Tickets, messages and the clinic file are kept in one shared store, and every page still works when the store cannot be reached | Tickets and clinic file shared across devices |
 | The pages carry the brand's look in light and dark | Layout, themes and accessibility |
+
+## Where AI is used, and where it is not
+
+| Question | Answer |
+| --- | --- |
+| Is the answer fixed? | Yes. Hours, prices, doctors and policies are in the clinic file, so fixed rules find them. |
+| Does a wrong answer harm someone? | Yes. A wrong price, or advice on a symptom, does. So no model decides an answer. |
+| Does the wording vary? | Yes. Patients ask in many ways and in three languages. A model may reword an answer that the rules have found. |
+| Can a person check it? | Not before the patient reads it. So a guard in code checks every reworded answer, and the clinic's own text is shown when it fails. |
+
+The verdict: rules decide, the model only rewords, and the product is complete with the model switched off.
 
 ## Out of scope
 
@@ -149,3 +177,16 @@ The results of the last run of each are in [the report](REPORT.md#latest-results
 - A field missing from the clinic file leads to the not-sure reply for that question, never to a failure.
 - The AI model is optional. It may only reword an answer the rules already found, and it is never sent the
   patient's message.
+- The clinic keeps India's time unless its file names another time zone. "Open now" follows the clinic's clock; "today"
+  and "tomorrow" in an answer follow the patient's own day, and the reply names the weekday.
+
+## Open questions for a real clinic
+
+The clinic in the shipped file is fictional. A real clinic answers these before it goes live.
+
+| Question | Until it is answered |
+| --- | --- |
+| Which phone number do staff really pick up, and until what time? | The number in the clinic file is shown |
+| Where should an alert for an urgent ticket go when nobody has the staff page open? | Alerts reach an open staff page only |
+| Should a message about an overdose or chest pain also show the public ambulance number? | The clinic's emergency number is shown first |
+| Who may change the clinic file? | Anyone for 2 hours; for good, only with the desk code |

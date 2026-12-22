@@ -1,6 +1,6 @@
 # FrontDesk AI: user journeys
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 Nine journeys a patient and the clinic's staff take, each one written so that you can follow it yourself.
 Open the patient chat at https://frontdesk-ai-xi-gray.vercel.app in one tab and the staff page at
@@ -308,21 +308,24 @@ from the next question. A save with the desk code stays; a save with no code ser
 7. It answers that the file is saved.
 8. The line under the editor reads "Saved for every device. The chat answers from this file from the very next
    question."
-9. With no desk code, it saves the file in the same row, marked open with the time it was saved. The mark never
-   leaves the server. It allows 20 such saves or resets a minute from one address.
+9. With no desk code, it saves the file in the same row, marked open with the time it was saved. A file saved with
+   the desk code before is kept inside that row. Neither mark leaves the server. It allows 20 such saves or resets a minute from one address.
 10. It answers that the file is saved and open.
 11. The line reads "Saved for every device for 2 hours. The chat answers from this file from the very next
     question. Save it with the desk code to keep it."
 12. A patient, on any device, asks a question.
 13. Before answering, the chat asks the server for the clinic file. The answer waits two seconds at most.
 14. The server reads the saved file.
-15. It returns it. A file saved with no code more than 2 hours ago gives way to the file shipped with the app.
+15. It returns it. A file saved with no code more than 2 hours ago gives way to the one last saved with the
+    desk code, or to the file shipped with the app when there is none.
 16. The chat takes the new file into use and the rules engine answers from it.
 17. The answer holds the new value.
 18. To go back, staff press "Use the original file".
 19. The page sends the reset to the server, with the desk code or with none.
-20. The server deletes the saved row, so the file shipped with the app is used again.
-21. The line reads "Back to the original clinic file, on every device."
+20. With no desk code, and when a file had been saved with it before, the server puts that file back.
+21. The line reads "Back to the clinic's own saved file, on every device."
+22. In any other case the server deletes the saved row, so the file shipped with the app is used again.
+23. The line reads "Back to the original clinic file, on every device."
 
 A wrong desk code keeps the save in that browser only, and the line reads "Saved on this device only. Enter the
 desk code at the top of the ticket list, then save again to share it with every device." A file the server

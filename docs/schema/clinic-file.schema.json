@@ -17,6 +17,7 @@
         "phone": { "type": "string", "minLength": 1 },
         "emergency_phone": { "type": "string", "minLength": 1, "description": "First thing in an emergency reply." },
         "whatsapp": { "type": "string", "description": "Used for the WhatsApp links." },
+        "time_zone": { "type": "string", "description": "Optional. The clinic's time zone, such as Asia/Kolkata (used when absent)." },
         "languages": { "type": "array", "items": { "type": "string" } },
         "parking": { "type": "string" }
       },

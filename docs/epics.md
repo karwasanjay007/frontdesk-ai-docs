@@ -1,6 +1,6 @@
 # FrontDesk AI: epics, features and acceptance criteria
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 Everything FrontDesk AI does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -18,22 +18,22 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 
 | Epic | Features | Criteria |
 | --- | --- | --- |
-| [E1 Patient chat](#e1-patient-chat) | 6 | 44 |
+| [E1 Patient chat](#e1-patient-chat) | 6 | 46 |
 | [E2 Answers from the clinic file](#e2-answers-from-the-clinic-file) | 5 | 35 |
-| [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 17 |
-| [E4 Safety replies](#e4-safety-replies) | 4 | 24 |
-| [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 18 |
+| [E3 The model step and its guard](#e3-the-model-step-and-its-guard) | 3 | 18 |
+| [E4 Safety replies](#e4-safety-replies) | 4 | 25 |
+| [E5 Booking, call-back and asking for a person](#e5-booking-call-back-and-asking-for-a-person) | 4 | 19 |
 | [E6 Languages and voice](#e6-languages-and-voice) | 3 | 16 |
 | [E7 Layout, themes and accessibility](#e7-layout-themes-and-accessibility) | 4 | 34 |
 | [E8 Tickets](#e8-tickets) | 5 | 22 |
 | [E9 Staff page and queue tools](#e9-staff-page-and-queue-tools) | 11 | 49 |
 | [E10 Clinic file editing](#e10-clinic-file-editing) | 6 | 25 |
-| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 55 |
-| [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 29 |
+| [E11 Tickets and clinic file shared across devices](#e11-tickets-and-clinic-file-shared-across-devices) | 8 | 57 |
+| [E12 Server routes and limits](#e12-server-routes-and-limits) | 6 | 31 |
 | [E13 Links and robustness](#e13-links-and-robustness) | 4 | 15 |
-| **Total** | **69** | **383** |
+| **Total** | **69** | **392** |
 
-56 of the 383 criteria are checked by hand and one more in part; the rest name the script that checks them.
+54 of the 392 criteria are checked by hand and one more in part; the rest name the script that checks them.
 
 ## E1 Patient chat
 
@@ -124,6 +124,8 @@ As a patient, I want the clinic's hours, doctors and address in one place so tha
 | AC-E1.F6.3 | The panel is open on a window narrower than 1024 px | The patient presses its close button, Escape, or the dimmed area beside it | The panel closes | `tests/layout-wide.mjs` |
 | AC-E1.F6.4 | The clinic is closed | The Today line is read | It says "Closed now" and when the clinic opens next | checked by hand |
 | AC-E1.F6.5 | The panel is open | Directions is pressed | A map search for the clinic's name and address opens in a new tab | checked by hand |
+| AC-E1.F6.6 | The standard clinic file | "Open now" is worked out at 11 am on 25 December, or on the evening of the 24th | The clinic is closed on the 25th, and on the 24th the next opening is Saturday, not tomorrow; a clinic whose holiday line gives hours is open in those hours | `tests/practices.cjs` |
+| AC-E1.F6.7 | A visitor whose device is set to another country's time | The chat page opens | The sign follows the clinic's clock: India's, or the one named by `time_zone` in the clinic file; a zone nobody knows breaks nothing | `tests/practices.cjs`, `tests/practices.mjs` |
 
 ## E2 Answers from the clinic file
 
@@ -229,6 +231,7 @@ As the clinic owner, I want the model's text checked so that a wrong price or na
 | AC-E3.F2.8 | A model reply in Hindi or Telugu holds a number that is in the clinic file but not in the draft, such as another service's price or another day's time | It is checked | It is rejected; a true rewording of the same draft passes | `tests/guard-langs.cjs` |
 | AC-E3.F2.9 | A model reply in Hindi or Telugu names a day the draft does not name, or leaves out a day the draft names | It is checked | It is rejected; an English reply is held instead to every fact of the draft, word for word | `tests/guard-langs.cjs` |
 | AC-E3.F2.10 | Twenty Hindi and Telugu answers are sent to the live model step | The model words them | Every reply the server returns also passes the guard in the browser | `tests/guard-langs-live.cjs` |
+| AC-E3.F2.11 | A line planted in the clinic file, or a model that adds a link, a payment address or an amount of money the draft does not hold, or repeats its own instructions | The reply is checked | It is rejected and the clinic's own text is shown; an honest rewording still passes | `tests/practices.cjs` |
 
 ### E3.F3 Limits, timeouts and the run without the model
 
@@ -257,6 +260,7 @@ As a patient in an emergency, I want the emergency number first so that I can ca
 | AC-E4.F1.4 | An emergency reply shows | The buttons under it are read | A "Call" button with the emergency number is there | checked by hand |
 | AC-E4.F1.5 | Either theme | An urgent question has been asked | The emergency line and the urgent ticket are readable at 4.5:1 or more | `tests/contrast-true.mjs` |
 | AC-E4.F1.6 | A fresh browser on the chat page | The patient sends "Blood is not stopping after tooth removal" or "It is urgent, my child is bleeding from the mouth after a fall" | The reply begins with 98000 00123 and the ticket is urgent | `tests/hidden-style.cjs`, check s30 in [the test results](../TEST-RESULTS.md) |
+| AC-E4.F1.7 | The standard clinic file | The patient writes that the throat is closing, that they are choking, that someone has collapsed or has a seizure, or tells of an allergic reaction, chest pain, a swelling that reaches the eye, not being able to swallow or too many tablets, in English, Hindi, Telugu or Roman letters | The emergency number comes first and the ticket is urgent; "What time are you closing?" and "I am allergic to penicillin" keep the replies they had | `tests/practices.cjs` |
 
 ### E4.F2 No medical advice
 
@@ -335,6 +339,7 @@ As a patient, I want to ask for a person and know my request has gone to the tea
 | AC-E5.F3.1 | The standard clinic file | The patient sends "Can I speak to a human?" or "Please have someone call me back" | The reply says the request was passed to the team, gives the clinic's phone number, and keeps "not sure" and "2 working hours" | `tests/person.cjs` |
 | AC-E5.F3.2 | The chat page | The patient taps the quick reply "Talk to a person" | A needs-human ticket opens | `tests/person.mjs` |
 | AC-E5.F3.3 | A question the clinic file answers, such as "What is the phone number to call back?" | It is sent | The answer from the file is given; it is not treated as a request for a person | `tests/person.cjs` |
+| AC-E5.F3.4 | A complaint that names the doctor, the staff or the bill | It is sent | The talk-to-a-person reply is given and the ticket needs a person; "Which doctor does braces?" is unchanged | `tests/practices.cjs` |
 
 ### E5.F4 Continue on WhatsApp, and after hours
 
@@ -803,6 +808,7 @@ As the clinic owner, I want one saved file for every device so that a patient's 
 | AC-E11.F6.4 | With the desk code entered | Staff press "Use the original file" | The line says "Back to the original clinic file, on every device." and the saved file is removed from the server | `tests/store.cjs` |
 | AC-E11.F6.5 | A patient sends an emergency message | The chat is about to answer | The answer never waits for the server's file; any other answer waits two seconds at most | checked by hand |
 | AC-E11.F6.6 | The server's word on the clinic file (an edited file, or the original put back) arrives before the page has loaded its own copy, or that copy cannot be read | The chat page opens | No page error; the Timings panel shows the hours as soon as the file is there | `tests/clinic-early.mjs` |
+| AC-E11.F6.7 | A file saved with the desk code, then another saved with none | 2 hours pass, or "Use the original file" is pressed without the code | The file saved with the desk code is back for every device; a reset with the desk code still gives the shipped file | `tests/practices.cjs` |
 
 ### E11.F7 How long things are kept
 
@@ -812,7 +818,7 @@ As a patient, I want to know my messages are not kept for ever.
 | --- | --- | --- | --- | --- |
 | AC-E11.F7.1 | A ticket or a chat message on the server | Seven days pass since it was made | It is deleted at the next write | checked by hand |
 | AC-E11.F7.2 | More tickets than the list holds | Staff with the desk code ask for the list | It holds the newest 300, newest first; a patient's own list holds 60 at most and a chat 400 messages | `tests/tickets-redis.cjs` |
-| AC-E11.F7.3 | A clinic file saved for every device | Time passes | Saved with the desk code, it has no expiry and stays until staff save another or press "Use the original file"; saved with no code, it serves for 2 hours and then the shipped file returns | checked by hand |
+| AC-E11.F7.3 | A clinic file saved for every device | Time passes | Saved with the desk code, it has no expiry and stays until staff save another or press "Use the original file"; saved with no code, it serves for 2 hours and then the file last saved with the desk code returns, or the shipped file when there is none | `tests/practices.cjs` |
 | AC-E11.F7.4 | The patient has sent a message and the server holds the chat | The fine print on the chat page is read | It says the messages are kept on the clinic's server for 7 days, and adds "For 30 minutes your questions also show on the clinic's staff page to anyone who opens it, without your name or phone number." (Hindi and Telugu say the same); before a message it claims nothing about storage | `tests/review-look.mjs` |
 
 ### E11.F8 When the store cannot be reached or the tab is in the background
@@ -830,6 +836,7 @@ As a patient, I want both pages to work from this browser when the store is away
 | AC-E11.F8.7 | A patient with a ticket in the browser opens the chat page | The page is left 2.4 to 3.7 seconds after it opened | No request is reported as failed: the first round with the ticket store runs at once after the load, nothing is asked between 1.5 and 3.7 seconds, and the rounds every 2.5 seconds start at four seconds, with no gap between two asks longer than 5 seconds | `tests/review-dec6.mjs` |
 | AC-E11.F8.8 | A patient with a ticket the server already holds opens the chat page again, or has just asked a question | The page is left 1.5 to 3.5 seconds after it opened, or 0.8 to 5 seconds after the reply | A load makes one call to the ticket store (it asks for news; nothing is sent again), a question is sent once and news is asked on the next round, and no call is left started and unfinished, also when the store takes 1.3 seconds to answer | `tests/review-dec7.mjs`, check s33 in [the test results](../TEST-RESULTS.md) |
 | AC-E11.F8.9 | A patient with a ticket on the chat page | The link to the staff page is pressed, or the page is hidden, while a round with the ticket store is due | No new round starts after that, so none is cut off on the way out; rounds start again if the page is shown again from the browser's history, or after 8 seconds if the page stayed | `tests/briefcard.mjs` |
+| AC-E11.F8.10 | The store cannot be reached | A question that needs a person has waited 15 seconds | A line under its ticket, outside the reply, says it has not reached the clinic yet and gives the clinic's number, or the emergency number for an urgent one, in the question's language; an answered question gets none; the line goes once the ticket is sent; a site with no store shows nothing | `tests/practices.mjs` |
 
 ## E12 Server routes and limits
 
@@ -846,6 +853,7 @@ As the clinic, I want the ticket route strict so that the shared list holds only
 | AC-E12.F1.3 | No browser key, or one shorter than 16 characters | A patient's tickets are asked for, or a ticket is posted with a wrong desk code | It is refused with 401; another browser's ticket is refused with 403; a post with no key and no code at all goes on the visitor path (AC-E11.F4.7) | `tests/tickets-api-live.mjs`, `tests/open-view.cjs` |
 | AC-E12.F1.4 | A copy of a stored ticket arrives | It is merged | The status that is further along wins and the staff replies of both copies are kept | `tests/sync.mjs` |
 | AC-E12.F1.5 | One address | It sends more than 240 reads or 120 writes in a minute | The next is refused with 429 | `tests/sync.mjs` |
+| AC-E12.F1.6 | A patient types a card, Aadhaar or PAN number, a one-time code, a CVV or a PIN | The question is sent | "[number hidden]" stands in its place in the chat, the browser's copy, the request and the store, also when a page sends it unhidden; phone numbers, prices, dates and postal codes stay | `tests/practices.cjs`, `tests/practices.mjs` |
 
 ### E12.F2 The message route
 
@@ -893,8 +901,9 @@ As a patient on a device without speech support, I want voice to work through th
 | AC-E12.F5.1 | A recorded clip of about 30 seconds or less | It is posted to `/api/transcribe` | The words come back as text, cut to 500 characters | `tests/voice.mjs` |
 | AC-E12.F5.2 | A clip over 1,500,000 characters of base64, or one that is not base64 | It is posted | It is refused with 413 or 400 | checked by hand |
 | AC-E12.F5.3 | A reply of up to 700 characters | It is posted to `/api/tts` | Audio comes back; longer or empty text is refused | checked by hand |
-| AC-E12.F5.4 | Either voice route | Many requests come from one address | The code sets no requests-per-minute limit on these two routes; each call is ended after 12 or 15 seconds | checked by hand |
+| AC-E12.F5.4 | Either voice route | More than 20 requests in a minute come from one address | No further paid call is made; the answer is 200 with no text or audio and the reason, and another caller is not held back; each call is ended after 12 or 15 seconds | `tests/practices.cjs` |
 | AC-E12.F5.5 | No model key, a service error or a timeout | Text is posted to `/api/tts`, or a clip to `/api/transcribe` | 200 with no audio or text and the reason; Listen says there is no voice, and the microphone says it could not hear | `tests/decline.cjs` |
+| AC-E12.F5.6 | The AI service refuses a call or a route fails | The host's private log is read | It holds one line with the route and the kind of error, and no words of the patient and no key | `tests/practices.cjs` |
 
 ### E12.F6 The health route
 

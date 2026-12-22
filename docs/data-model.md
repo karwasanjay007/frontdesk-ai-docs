@@ -1,6 +1,6 @@
 # FrontDesk AI: the data model
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 The server keeps the shared copy of everything that must reach more than one device: chat messages, tickets
 and the edited clinic file, in three Postgres tables on Neon. Each browser also keeps its own copy of its
@@ -83,13 +83,13 @@ older than 7 days are deleted after every write.
 | Column | Type | Holds |
 | --- | --- | --- |
 | `id` | `INTEGER PRIMARY KEY CHECK (id = 1)` | Always 1: there is one row |
-| `data` | `JSONB NOT NULL` | The edited clinic file, under 100,000 characters; a file saved with no desk code also holds `_open`, the time it was saved |
+| `data` | `JSONB NOT NULL` | The edited clinic file, under 100,000 characters; a file saved with no desk code also holds `_open`, the time it was saved, and `_desk`, the file last saved with the desk code, when there is one |
 | `updated_at` | `BIGINT NOT NULL` | Milliseconds since 1970 |
 
-The `_open` mark never leaves the server: a read returns the file without it, with `open: true` beside it, and
-once the mark is more than 2 hours old the shipped file is returned instead. A save with the desk code carries
-no mark and has no time limit. A reset, with the desk code or with none, deletes the row, and the shipped file
-is used again.
+Neither mark leaves the server: a read returns the file without them, with `open: true` beside it. Once `_open` is
+more than 2 hours old, the file in `_desk` is returned instead, or the shipped file when there is none. A save with
+the desk code carries no mark and has no time limit. A reset with the desk code deletes the row, and the shipped
+file is used again. A reset with none puts the file in `_desk` back, or deletes the row when there is none.
 
 ## The browser's keys
 
@@ -128,6 +128,9 @@ One ticket is made per question. Its fields and limits are in
 | `medical`, `booking`, `notsure`, `human` | needs human |
 | `answer`, `refuse` | answered |
 
+The question is kept with any payment card, Aadhaar or PAN number, one-time code, CVV or PIN replaced by "[number
+hidden]"; phone numbers, prices and dates stay as typed. The same is done to a patient's message in `messages`.
+
 A staff reply moves urgent and needs human to answered, and answered to closed. "Close ticket" sets closed.
 A staff reply holds its text, its time and, when the staff member typed a name, `by` with that name. `by` is
 for staff: the server removes it from every ticket it sends to a patient's browser or in the open view.
@@ -150,7 +153,7 @@ Every answer comes from this file. Its full shape is in
 | Section | Fields |
 | --- | --- |
 | `note` | Says the clinic in the shipped file is fictional |
-| `clinic` | `name`, `address`, `landmark`, `phone`, `emergency_phone`, `whatsapp`, `languages`, `parking` |
+| `clinic` | `name`, `address`, `landmark`, `phone`, `emergency_phone`, `whatsapp`, `languages`, `parking`, and optionally `time_zone` (such as `Asia/Kolkata`, which is used without it) |
 | `hours` | `monday_to_saturday`, `sunday`, `lunch_break`, `public_holidays` |
 | `doctors` | `name`, `role`, `days` |
 | `services` | `name`, `price`, and `note` or `duration` |

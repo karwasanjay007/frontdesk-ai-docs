@@ -8,11 +8,11 @@ Container(addons, "sync.js, shared.js", "Browser, both pages", "Tickets, message
 
 Container_Boundary(api, "api/, server functions") {
   Component(chatr, "api/chat.js", "Node.js", "Loads core.js; one model call, temperature 0, 8 s; runs the guard")
-  Component(ttsr, "api/tts.js", "Node.js", "Reply text to audio/wav")
-  Component(sttr, "api/transcribe.js", "Node.js", "A recorded WAV clip to text")
+  Component(ttsr, "api/tts.js", "Node.js", "Reply text to audio/wav; 20 calls a minute (_guard.js)")
+  Component(sttr, "api/transcribe.js", "Node.js", "A recorded WAV clip to text; 20 calls a minute (_guard.js)")
   Component(ticketsr, "api/tickets.js core()", "Node.js", "Browser key, desk code, or the open view of the last 30 minutes; clean, merge, request limit")
   Component(msgr, "api/messages.js core()", "Node.js", "POST and GET a chat's messages")
-  Component(clinicr, "api/clinic.js core()", "Node.js", "GET the file in use; save or reset, kept with the desk code, 2 hours without")
+  Component(clinicr, "api/clinic.js core()", "Node.js", "GET the file in use; save or reset, kept with the desk code, 2 hours without, then the desk-code file returns")
   Component(healthr, "api/health.js", "Node.js", "{ ok, store, ai }")
   Component(storemod, "api/_store.js", "Node.js", "mode(): postgres, redis or none; creates the tables; seven-day clean-up; hit()")
 }

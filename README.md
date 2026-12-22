@@ -1,6 +1,6 @@
 # FrontDesk AI
 
-This page describes version 1.8.3.4, the version on the live link.
+This page describes version 1.8.4.0, the version on the live link.
 
 FrontDesk AI is the front desk chat of a dental clinic: patients get answers from the clinic's own file at any hour, and anything the file cannot answer goes to a person as a ticket.
 
@@ -93,7 +93,10 @@ One row per requirement of the specification and per feature beyond it. "Require
 | N/A | Continue on WhatsApp under a reply | Yes |
 | N/A | Clinic info: today's hours with Call, WhatsApp and Directions, the week's timings, the doctors and the address, with an Open now or Closed now sign | Yes; on a phone it opens below the top bar, so the language box, the light and dark button and the staff page link stay in reach |
 | N/A | Every press says what it did: one status line under the top bar for the light and dark button, the skip link, Helpful and Not helpful, phone links and links that open a new tab | Yes, in English, Hindi and Telugu, on the chat and the staff page |
-| N/A | A note after hours saying when the clinic opens next | Yes |
+| N/A | A note after hours saying when the clinic opens next | Yes, by the clinic's own clock and its holiday line on a national holiday |
+| N/A | A card, identity or one-time number typed by mistake is hidden before it is kept | Yes |
+| N/A | A question that needs a person and has not reached the clinic says so, with the number to call | Yes, in English, Hindi and Telugu |
+| N/A | A complaint goes to a person, also when it names the doctor or the bill | Yes |
 | N/A | New chat | Yes |
 | N/A | Phone layout: "FrontDesk AI" above the clinic name in the header, the language box as a round control, the quick replies as one row above the message box from the first visit, a "+" menu as a bottom sheet, a slim message box | Yes, up to 767 px |
 | N/A | Desktop layout: answers in a column, the note under the message box as one sentence ending in the emergency number, the clinic information pinned on the right | Yes, from 768 px; the panel from 1024 px |
@@ -114,7 +117,7 @@ One row per requirement of the specification and per feature beyond it. "Require
 | N/A | Urgent alerts: a sound, a count in the tab title and a browser notification | Yes, off until staff turn them on |
 | N/A | "To call back" and "Passed to the team" lists | Yes |
 | N/A | Clear all tickets, with Undo for 10 seconds | Yes, for this browser's list |
-| N/A | Edit the clinic file with a form as well as the JSON box; "Use the original file" puts the shipped file back | Yes |
+| N/A | Edit the clinic file with a form as well as the JSON box; "Use the original file" puts the shipped file back, or, pressed without the desk code, the file staff last saved with it | Yes |
 | N/A | The clinic's own assistant name and quick replies, set in the clinic file | Yes, up to eight quick replies |
 | N/A | Another clinic's file, also with its facts in other shapes or a part left out | Yes |
 | N/A | "See example answers": twelve example questions in each of three languages answered in one press, kept on the device; "Clear examples" takes them away | Yes |
@@ -144,9 +147,9 @@ The acceptance criteria and the test behind each row are in [the epics](docs/epi
 
 ## Privacy
 
-- **What is kept.** Each question with its reply as a ticket, every message of the chat, and a name and phone number only if the patient chooses to leave them for a call back. The chat asks patients not to type medical records.
+- **What is kept.** Each question with its reply as a ticket, every message of the chat, and a name and phone number only if the patient chooses to leave them for a call back. The chat asks patients not to type medical records. A payment card, Aadhaar or PAN number, a one-time code, a CVV or a PIN is hidden before the question is kept or sent.
 - **Where.** On the clinic's server in Postgres, and a working copy in the patient's own browser. A private staff note stays in the staff member's browser and is never sent. A staff member's name, if they type one, stays in their browser and is kept on each reply they send for staff to read; the server removes it from every ticket it gives a patient's browser, so a patient never receives it. The full table is in [the data model](docs/data-model.md#where-data-is-kept).
 - **Who can read it.** A patient's tickets and chat can be read in full only from the browser that made them, which holds a private key the server stores only as a hash, or by staff who enter the clinic's desk code. For 30 minutes a patient's questions and replies also show on the staff page to anyone who opens it, without the patient's name or phone number; the chat's small print says so. A ticket number or a patient id alone opens nothing. Until the clinic sets a desk code, nobody can list every device's tickets in full.
-- **How long.** Tickets and messages are deleted from the server after 7 days. A clinic file saved with the desk code stays until staff change it or put the original back; one saved without the code serves for 2 hours, then the shipped file returns.
+- **How long.** Tickets and messages are deleted from the server after 7 days. A clinic file saved with the desk code stays until staff change it or put the original back; one saved without the code serves for 2 hours, then the file staff last saved with the desk code returns, or the shipped file when there is none.
 - **What the model sees.** Only the answer the rules drafted and the clinic file, never the patient's message. The model key stays on the server.
 - **Voice.** Speaking uses the browser's own speech service. Only if that fails does a short clip, about 30 seconds at most, go to the server to be turned into text. Listen sends the reply's text to a server voice only when the browser has no voice for the language.
